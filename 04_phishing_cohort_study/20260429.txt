@@ -1,0 +1,1761 @@
+nohup: ignoring input
+2026-04-29 19:47:49,715 - INFO - ======================================================================
+2026-04-29 19:47:49,716 - INFO - 钓鱼邮件中招风险预测系统 - 全流程主控脚本 V2.0
+2026-04-29 19:47:49,716 - INFO - 输出根目录: ./output
+2026-04-29 19:47:49,716 - INFO - 日志目录: ./output/LOG
+2026-04-29 19:47:49,716 - INFO - 使用CPU核心数: 9 (config中设置)
+2026-04-29 19:47:49,716 - INFO - 起始模块索引: 0 (对应模块 1 - 数据预处理)
+2026-04-29 19:47:49,716 - INFO - ======================================================================
+2026-04-29 19:47:49,716 - INFO - ======================================================================
+2026-04-29 19:47:49,716 - INFO - 运行前配置检查
+2026-04-29 19:47:49,716 - INFO - ======================================================================
+2026-04-29 19:47:49,716 - INFO - 输出根目录: ./output
+2026-04-29 19:47:49,716 - INFO - 使用CPU核心数: 9
+2026-04-29 19:47:49,716 - INFO - 相关性过滤开关: False
+2026-04-29 19:47:49,716 - INFO - 已排除的泄漏特征: ['RISK_LEVEL', 'MULTI_HIT']
+2026-04-29 19:47:49,716 - INFO - 核心变量分析模块(08)启用状态: True
+2026-04-29 19:47:49,717 - INFO - 已配置排除特征: ['RISK_LEVEL', 'MULTI_HIT']，可有效防止数据泄漏。
+2026-04-29 19:47:49,717 - INFO - ======================================================================
+2026-04-29 19:47:49,717 - INFO - 开始运行模块 1: 数据预处理 (01_data_preprocessing.py)
+2026-04-29 19:47:51,333 - INFO - ======================================================================
+2026-04-29 19:47:51,334 - INFO - 模块1：数据预处理（队列分析版，结局: IS_HIT_2026）开始运行
+2026-04-29 19:47:51,334 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 19:47:51,335 - INFO - 正在加载数据集（队列分析版，结局: IS_HIT_2026）: ./input/risk_data_2023_2025_2026.csv
+2026-04-29 19:47:51,340 - INFO - 原始数据集形状: (535, 15)
+2026-04-29 19:47:51,340 - INFO - 原始列名: ['SSXKMLMC', 'SSYJXKMC', 'PYCCMC', 'RXNF', 'XWLX', 'XSLX', 'XSLBMC', 'SZXYMC', 'S_HIT_YEARS', 'S_MAX_TYPE', 'MULTI_HIT', 'T_HIT_YEARS', 'T_MAX_TYPE', 'RISK_LEVEL', 'IS_HIT_2026']
+2026-04-29 19:47:51,342 - INFO - 保留有效列: ['SSXKMLMC', 'SSYJXKMC', 'PYCCMC', 'RXNF', 'XWLX', 'XSLX', 'XSLBMC', 'SZXYMC', 'S_HIT_YEARS', 'S_MAX_TYPE', 'T_HIT_YEARS', 'T_MAX_TYPE', 'IS_HIT_2026']
+2026-04-29 19:47:51,344 - INFO - 结局变量 IS_HIT_2026 已编码为 0/1，映射规则: {'N': 0, 'Y': 1}
+2026-04-29 19:47:51,344 - INFO - 正在排除泄漏/共线特征: ['RISK_LEVEL', 'MULTI_HIT']
+2026-04-29 19:47:51,344 - INFO - 没有找到需要排除的特征列
+2026-04-29 19:47:51,345 - INFO - 编码前的原始特征（已排除泄漏/共线特征）: ['SSXKMLMC', 'SSYJXKMC', 'PYCCMC', 'RXNF', 'XWLX', 'XSLX', 'XSLBMC', 'SZXYMC', 'S_HIT_YEARS', 'S_MAX_TYPE', 'T_HIT_YEARS', 'T_MAX_TYPE']
+2026-04-29 19:47:51,347 - INFO - 无序变量 'SSXKMLMC' 已独热编码，生成 9 个新特征
+2026-04-29 19:47:51,348 - INFO - 无序变量 'SSYJXKMC' 已独热编码，生成 46 个新特征
+2026-04-29 19:47:51,349 - INFO - 有序变量 'PYCCMC' 已按映射编码，映射表: {'硕士': 0, '博士': 1}
+2026-04-29 19:47:51,351 - INFO - 无序变量 'RXNF' 已独热编码，生成 5 个新特征
+2026-04-29 19:47:51,352 - INFO - 无序变量 'XWLX' 已独热编码，生成 2 个新特征
+2026-04-29 19:47:51,353 - INFO - 无序变量 'XSLX' 已独热编码，生成 2 个新特征
+2026-04-29 19:47:51,354 - INFO - 无序变量 'XSLBMC' 已独热编码，生成 10 个新特征
+2026-04-29 19:47:51,355 - INFO - 无序变量 'SZXYMC' 已独热编码，生成 33 个新特征
+2026-04-29 19:47:51,357 - INFO - 有序变量 'S_MAX_TYPE' 已按映射编码，映射表: {'1': 1, '2': 2}
+2026-04-29 19:47:51,358 - INFO - 有序变量 'T_MAX_TYPE' 已按映射编码，映射表: {'0': 0, '1': 1, '2': 2}
+2026-04-29 19:47:51,359 - INFO - 编码后特征矩阵形状: (535, 112)
+2026-04-29 19:47:51,359 - INFO - 编码后特征名数量: 112
+2026-04-29 19:47:51,359 - INFO - 开始生成交互特征...
+2026-04-29 19:47:51,362 - INFO - 已生成交互特征: ['T_MAX_TYPE_x_S_MAX_TYPE', 'T_HIT_YEARS_x_S_HIT_YEARS']
+2026-04-29 19:47:51,362 - INFO - 交互特征生成后，特征总数: 114
+2026-04-29 19:47:51,363 - INFO - 数据中无缺失值。
+2026-04-29 19:47:51,409 - INFO - 编码后特征矩阵已保存至 ./output/intermediate
+2026-04-29 19:47:51,409 - INFO - 相关性过滤已禁用，保留所有编码特征。
+2026-04-29 19:47:51,410 - INFO - 开始数据泄漏检测（结局变量: IS_HIT_2026）...
+2026-04-29 19:47:51,438 - INFO -   特征 'SSXKMLMC' 与 IS_HIT_2026 无显著相关 (p=3.1900e-01)
+2026-04-29 19:47:51,438 - INFO -   特征 'SSYJXKMC' 唯一值数量过多 (46)，跳过卡方检验
+2026-04-29 19:47:51,462 - INFO -   特征 'PYCCMC' 与 IS_HIT_2026 无显著相关 (p=4.5195e-01)
+2026-04-29 19:47:51,486 - INFO -   特征 'RXNF' 与 IS_HIT_2026 无显著相关 (p=1.3409e-01)
+2026-04-29 19:47:51,510 - INFO -   特征 'XWLX' 与 IS_HIT_2026 无显著相关 (p=4.2390e-01)
+2026-04-29 19:47:51,533 - INFO -   特征 'XSLX' 与 IS_HIT_2026 无显著相关 (p=1.0000e+00)
+2026-04-29 19:47:51,558 - INFO -   特征 'XSLBMC' 与 IS_HIT_2026 无显著相关 (p=1.7814e-01)
+2026-04-29 19:47:51,558 - INFO -   特征 'SZXYMC' 唯一值数量过多 (33)，跳过卡方检验
+2026-04-29 19:47:51,581 - INFO -   特征 'S_HIT_YEARS' 与 IS_HIT_2026 显著相关 (p=5.0873e-03)，请检查是否泄漏
+2026-04-29 19:47:51,605 - INFO -   特征 'S_MAX_TYPE' 与 IS_HIT_2026 无显著相关 (p=1.1298e-01)
+2026-04-29 19:47:51,628 - INFO -   特征 'T_HIT_YEARS' 与 IS_HIT_2026 无显著相关 (p=6.0776e-01)
+2026-04-29 19:47:51,651 - INFO -   特征 'T_MAX_TYPE' 与 IS_HIT_2026 无显著相关 (p=9.0877e-01)
+2026-04-29 19:47:51,652 - INFO - 原始特征交叉表检验完成，编码后特征的相关系数将在主流程中计算。
+2026-04-29 19:47:51,652 - INFO - 数据泄漏检测（原始特征）完成，结果保存在 leakage_detection/ 目录
+2026-04-29 19:47:52,992 - INFO - 编码后特征与 IS_HIT_2026 的相关系数已计算并保存（输出文件可能仍包含 MULTI_HIT 字样，但实际是 IS_HIT_2026）。
+2026-04-29 19:47:52,993 - INFO - 划分训练集和测试集（分层抽样，按IS_HIT_2026分层）...
+2026-04-29 19:47:52,996 - INFO - 训练集: 374 样本, 测试集: 161 样本
+2026-04-29 19:47:52,996 - INFO - 训练集阳性率（2026年再次中招）: 0.110, 测试集阳性率: 0.106
+2026-04-29 19:47:52,998 - INFO - 保存预处理结果...
+2026-04-29 19:47:53,014 - INFO - 数据预处理信息已保存至: ./output/data_info.txt
+2026-04-29 19:47:53,014 - INFO - 预处理结果已保存至: ./output
+2026-04-29 19:47:53,341 - INFO - 训练集/测试集描述统计已保存至 ./output/intermediate
+2026-04-29 19:47:53,342 - INFO - 模块1运行结束，耗时 2.01 秒 (0.03 分钟)
+2026-04-29 19:47:53,342 - INFO - ======================================================================
+2026-04-29 19:47:53,667 - INFO - 模块 1 运行结束，耗时 3.95 秒 (0.07 分钟)
+2026-04-29 19:47:53,667 - INFO - 模块 1 成功完成。
+2026-04-29 19:47:53,669 - INFO - 开始运行模块 2: 超参数优化与模型训练 (02_model_hyperopt.py)
+2026-04-29 19:47:55,447 - INFO - ======================================================================
+2026-04-29 19:47:55,447 - INFO - 模块2：超参数优化与模型训练（队列分析版，结局: IS_HIT_2026）开始运行
+2026-04-29 19:47:55,448 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 19:47:55,449 - INFO - 加载预处理数据...
+2026-04-29 19:47:55,452 - INFO - 训练集大小: 374 样本, 114 特征
+2026-04-29 19:47:55,452 - INFO - 训练集阳性率（2026年中招）: 0.110
+2026-04-29 19:47:55,452 - INFO - 特征列表前5个: ['SSXKMLMC_医学', 'SSXKMLMC_哲学', 'SSXKMLMC_工学', 'SSXKMLMC_教育学', 'SSXKMLMC_文学']...
+2026-04-29 19:47:55,452 - INFO - 待优化模型列表（共12个）: ['Logistic', 'DecisionTree', 'RandomForest', 'SVM', 'NeuralNet', 'XGBoost', 'LightGBM', 'NaiveBayes', 'KNN', 'GBDT', 'AdaBoost', 'ExtraTrees']
+2026-04-29 19:47:55,453 - INFO - 处理模型: Logistic
+2026-04-29 19:47:55,453 - INFO -   对 LogisticRegression 进行超参数搜索...
+2026-04-29 19:48:15,924 - INFO -     最佳参数: {'solver': 'lbfgs', 'penalty': 'l2', 'max_iter': 3000, 'C': np.float64(2.154434690031882)}
+2026-04-29 19:48:15,925 - INFO -     最佳交叉验证 AUC: 0.6949 (std=0.0617)
+2026-04-29 19:48:15,925 - INFO -     各折AUC: [np.float64(0.681), np.float64(0.6381), np.float64(0.7304), np.float64(0.6296), np.float64(0.7955)]
+2026-04-29 19:48:15,928 - INFO -     模型已保存至: ./output/models/Logistic.joblib
+2026-04-29 19:48:15,990 - INFO -     Logistic - CV AUC: 0.6949 (std=0.0617), CV Brier: 0.1125 (std=0.0136)
+2026-04-29 19:48:15,990 - INFO - 处理模型: DecisionTree
+2026-04-29 19:48:15,990 - INFO -   对 DecisionTreeClassifier 进行超参数搜索...
+2026-04-29 19:48:17,167 - INFO -     最佳参数: {'min_samples_split': 20, 'min_samples_leaf': 1, 'max_features': 'sqrt', 'max_depth': 10, 'criterion': 'entropy'}
+2026-04-29 19:48:17,168 - INFO -     最佳交叉验证 AUC: 0.6255 (std=0.0649)
+2026-04-29 19:48:17,168 - INFO -     各折AUC: [np.float64(0.5205), np.float64(0.6138), np.float64(0.7136), np.float64(0.6103), np.float64(0.6695)]
+2026-04-29 19:48:17,171 - INFO -     模型已保存至: ./output/models/DecisionTree.joblib
+2026-04-29 19:48:17,199 - INFO -     DecisionTree - CV AUC: 0.6255 (std=0.0649), CV Brier: 0.1039 (std=0.0109)
+2026-04-29 19:48:17,199 - INFO - 处理模型: RandomForest
+2026-04-29 19:48:17,199 - INFO -   对 RandomForestClassifier 进行超参数搜索...
+2026-04-29 19:48:54,269 - INFO -     最佳参数: {'n_estimators': 300, 'min_samples_split': 2, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': None, 'criterion': 'entropy', 'bootstrap': False}
+2026-04-29 19:48:54,270 - INFO -     最佳交叉验证 AUC: 0.6734 (std=0.1165)
+2026-04-29 19:48:54,270 - INFO -     各折AUC: [np.float64(0.6157), np.float64(0.5597), np.float64(0.7043), np.float64(0.601), np.float64(0.8864)]
+2026-04-29 19:48:54,416 - INFO -     模型已保存至: ./output/models/RandomForest.joblib
+2026-04-29 19:48:56,798 - INFO -     RandomForest - CV AUC: 0.6734 (std=0.1165), CV Brier: 0.0963 (std=0.0089)
+2026-04-29 19:48:56,798 - INFO - 处理模型: SVM
+2026-04-29 19:48:56,798 - INFO -   对 SVC 进行超参数搜索...
+2026-04-29 19:48:57,191 - INFO -     最佳参数: {'probability': True, 'kernel': 'rbf', 'gamma': 'scale', 'C': 1}
+2026-04-29 19:48:57,191 - INFO -     最佳交叉验证 AUC: 0.5730 (std=0.0936)
+2026-04-29 19:48:57,191 - INFO -     各折AUC: [np.float64(0.4552), np.float64(0.5019), np.float64(0.7229), np.float64(0.564), np.float64(0.6212)]
+2026-04-29 19:48:57,195 - INFO -     模型已保存至: ./output/models/SVM.joblib
+2026-04-29 19:48:57,353 - INFO -     SVM - CV AUC: 0.5730 (std=0.0936), CV Brier: 0.1065 (std=0.0178)
+2026-04-29 19:48:57,353 - INFO - 处理模型: NeuralNet
+2026-04-29 19:48:57,353 - INFO -   对 MLPClassifier 进行超参数搜索...
+2026-04-29 20:00:39,166 - INFO -     最佳参数: {'max_iter': 2000, 'learning_rate': 'adaptive', 'hidden_layer_sizes': (100,), 'batch_size': 'auto', 'alpha': 0.0001, 'activation': 'relu'}
+2026-04-29 20:00:39,167 - INFO -     最佳交叉验证 AUC: 0.6481 (std=0.1154)
+2026-04-29 20:00:39,167 - INFO -     各折AUC: [np.float64(0.6007), np.float64(0.4664), np.float64(0.736), np.float64(0.6364), np.float64(0.8011)]
+2026-04-29 20:00:39,258 - INFO -     模型已保存至: ./output/models/NeuralNet.joblib
+2026-04-29 20:56:23,579 - INFO -     NeuralNet - CV AUC: 0.6481 (std=0.1154), CV Brier: 0.1784 (std=0.0294)
+2026-04-29 20:56:23,602 - INFO - 处理模型: XGBoost
+2026-04-29 20:56:23,602 - INFO -   对 XGBClassifier 进行超参数搜索...
+2026-04-29 20:56:44,525 - INFO -     最佳参数: {'verbosity': 0, 'subsample': 0.8, 'reg_lambda': 2, 'reg_alpha': 0.5, 'n_estimators': 200, 'max_depth': 7, 'learning_rate': 0.2, 'gamma': 0, 'colsample_bytree': 0.8}
+2026-04-29 20:56:44,526 - INFO -     最佳交叉验证 AUC: 0.6814 (std=0.0996)
+2026-04-29 20:56:44,526 - INFO -     各折AUC: [np.float64(0.6101), np.float64(0.5961), np.float64(0.639), np.float64(0.6928), np.float64(0.8693)]
+2026-04-29 20:56:44,532 - INFO -     模型已保存至: ./output/models/XGBoost.joblib
+2026-04-29 20:56:46,020 - INFO -     XGBoost - CV AUC: 0.6814 (std=0.0996), CV Brier: 0.1043 (std=0.0096)
+2026-04-29 20:56:46,020 - INFO - 处理模型: LightGBM
+2026-04-29 20:56:46,020 - INFO -   对 LGBMClassifier 进行超参数搜索...
+2026-04-29 20:56:48,428 - INFO -     最佳参数: {'verbose': -1, 'subsample': 0.6, 'reg_lambda': 0.1, 'reg_alpha': 0.1, 'num_leaves': 63, 'n_estimators': 50, 'max_depth': 7, 'learning_rate': 0.01, 'colsample_bytree': 0.8}
+2026-04-29 20:56:48,428 - INFO -     最佳交叉验证 AUC: 0.6499 (std=0.0728)
+2026-04-29 20:56:48,428 - INFO -     各折AUC: [np.float64(0.6772), np.float64(0.6427), np.float64(0.5793), np.float64(0.5766), np.float64(0.7737)]
+2026-04-29 20:56:48,433 - INFO -     模型已保存至: ./output/models/LightGBM.joblib
+2026-04-29 20:56:48,506 - INFO -     LightGBM - CV AUC: 0.6499 (std=0.0728), CV Brier: 0.0946 (std=0.0043)
+2026-04-29 20:56:48,507 - INFO - 处理模型: NaiveBayes
+2026-04-29 20:56:48,507 - INFO -   对 GaussianNB 进行超参数搜索...
+2026-04-29 20:56:59,466 - INFO -     最佳参数: {'var_smoothing': np.float64(1e-12)}
+2026-04-29 20:56:59,467 - INFO -     最佳交叉验证 AUC: 0.6558 (std=0.0943)
+2026-04-29 20:56:59,467 - INFO -     各折AUC: [np.float64(0.5457), np.float64(0.7062), np.float64(0.6586), np.float64(0.5657), np.float64(0.803)]
+2026-04-29 20:56:59,470 - INFO -     模型已保存至: ./output/models/NaiveBayes.joblib
+2026-04-29 20:56:59,498 - INFO -     NaiveBayes - CV AUC: 0.6558 (std=0.0943), CV Brier: 0.3879 (std=0.0385)
+2026-04-29 20:56:59,498 - INFO - 处理模型: KNN
+2026-04-29 20:56:59,498 - INFO -   对 KNeighborsClassifier 进行超参数搜索...
+2026-04-29 20:57:00,716 - INFO -     最佳参数: {'weights': 'uniform', 'p': 2, 'n_neighbors': 11}
+2026-04-29 20:57:00,716 - INFO -     最佳交叉验证 AUC: 0.6681 (std=0.0737)
+2026-04-29 20:57:00,716 - INFO -     各折AUC: [np.float64(0.5933), np.float64(0.5905), np.float64(0.7174), np.float64(0.6574), np.float64(0.7822)]
+2026-04-29 20:57:00,719 - INFO -     模型已保存至: ./output/models/KNN.joblib
+2026-04-29 20:57:00,748 - INFO -     KNN - CV AUC: 0.6681 (std=0.0737), CV Brier: 0.0985 (std=0.0081)
+2026-04-29 20:57:00,748 - INFO - 处理模型: GBDT
+2026-04-29 20:57:00,748 - INFO -   对 GradientBoostingClassifier 进行超参数搜索...
+2026-04-29 20:57:37,393 - INFO -     最佳参数: {'subsample': 1.0, 'n_estimators': 200, 'min_samples_split': 10, 'min_samples_leaf': 2, 'max_depth': 7, 'learning_rate': 0.05}
+2026-04-29 20:57:37,393 - INFO -     最佳交叉验证 AUC: 0.6814 (std=0.1316)
+2026-04-29 20:57:37,393 - INFO -     各折AUC: [np.float64(0.7164), np.float64(0.4944), np.float64(0.7043), np.float64(0.6019), np.float64(0.8902)]
+2026-04-29 20:57:37,403 - INFO -     模型已保存至: ./output/models/GBDT.joblib
+2026-04-29 20:57:40,147 - INFO -     GBDT - CV AUC: 0.6814 (std=0.1316), CV Brier: 0.1205 (std=0.0216)
+2026-04-29 20:57:40,148 - INFO - 处理模型: AdaBoost
+2026-04-29 20:57:40,148 - INFO -   对 AdaBoostClassifier 进行超参数搜索...
+2026-04-29 20:58:06,344 - INFO -     最佳参数: {'n_estimators': 150, 'learning_rate': 1.5}
+2026-04-29 20:58:06,344 - INFO -     最佳交叉验证 AUC: 0.7126 (std=0.0963)
+2026-04-29 20:58:06,344 - INFO -     各折AUC: [np.float64(0.5951), np.float64(0.666), np.float64(0.7285), np.float64(0.6886), np.float64(0.8845)]
+2026-04-29 20:58:06,415 - INFO -     模型已保存至: ./output/models/AdaBoost.joblib
+2026-04-29 20:58:08,267 - INFO -     AdaBoost - CV AUC: 0.7126 (std=0.0963), CV Brier: 0.2101 (std=0.0042)
+2026-04-29 20:58:08,267 - INFO - 处理模型: ExtraTrees
+2026-04-29 20:58:08,267 - INFO -   对 ExtraTreesClassifier 进行超参数搜索...
+2026-04-29 20:58:44,096 - INFO -     最佳参数: {'n_estimators': 100, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_features': 'log2', 'max_depth': 5, 'criterion': 'gini', 'bootstrap': False}
+2026-04-29 20:58:44,097 - INFO -     最佳交叉验证 AUC: 0.6840 (std=0.1335)
+2026-04-29 20:58:44,097 - INFO -     各折AUC: [np.float64(0.5998), np.float64(0.5317), np.float64(0.8125), np.float64(0.6027), np.float64(0.8731)]
+2026-04-29 20:58:44,144 - INFO -     模型已保存至: ./output/models/ExtraTrees.joblib
+2026-04-29 20:58:44,828 - INFO -     ExtraTrees - CV AUC: 0.6840 (std=0.1335), CV Brier: 0.0952 (std=0.0047)
+2026-04-29 20:58:44,884 - INFO - 交叉验证每折AUC详情已保存至: ./output/cv_fold_details.csv
+2026-04-29 20:58:44,887 - INFO - 模型交叉验证性能汇总表已保存: ./output/model_cv_performance.csv
+2026-04-29 20:58:44,887 - INFO - 最佳交叉验证AUC模型: AdaBoost (AUC=0.7126 ± 0.0963)
+2026-04-29 20:58:44,888 - INFO - 模块2运行结束，耗时 4249.44 秒 (70.82 分钟)
+2026-04-29 20:58:44,888 - INFO - ======================================================================
+2026-04-29 20:58:47,135 - INFO - 模块 2 运行结束，耗时 4253.47 秒 (70.89 分钟)
+2026-04-29 20:58:47,136 - INFO - 模块 2 成功完成。
+2026-04-29 20:58:47,139 - INFO - 开始运行模块 3: 模型测试与全面评估 (03_model_evaluation.py)
+2026-04-29 20:58:48,751 - INFO - ======================================================================
+2026-04-29 20:58:48,752 - INFO - 模块3：模型测试与全面评估（扩展版 V2.0）开始运行
+2026-04-29 20:58:48,752 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 20:58:48,903 - INFO - 加载测试数据...
+2026-04-29 20:58:48,908 - INFO - 测试集大小: 161 样本, 114 特征
+2026-04-29 20:58:48,908 - INFO - 测试集阳性率（多次中招）: 0.106
+2026-04-29 20:58:48,909 - INFO - 已加载交叉验证AUC和Brier分数，将计算ABscore。
+2026-04-29 20:58:48,909 - INFO - 评估模型: Logistic
+2026-04-29 20:58:48,942 - INFO -   Logistic - ABscore: 0.7753 (CV AUC=0.6949, Test AUC=0.6413)
+2026-04-29 20:58:48,963 - INFO -   分类报告已保存: ./output/classification_reports/Logistic_classification_report.txt
+2026-04-29 20:58:48,967 - INFO -   Logistic - AUC: 0.6413, AP: 0.1836, Brier: 0.1226
+2026-04-29 20:58:49,253 - INFO -   概率分布图已保存: ./output/probability_distributions/Logistic_prob_dist.png
+2026-04-29 20:58:49,254 - INFO - 评估模型: DecisionTree
+2026-04-29 20:58:49,288 - INFO -   DecisionTree - ABscore: 0.7416 (CV AUC=0.6255, Test AUC=0.5584)
+2026-04-29 20:58:49,307 - INFO -   分类报告已保存: ./output/classification_reports/DecisionTree_classification_report.txt
+2026-04-29 20:58:49,312 - INFO -   DecisionTree - AUC: 0.5584, AP: 0.1400, Brier: 0.1135
+2026-04-29 20:58:49,548 - INFO -   概率分布图已保存: ./output/probability_distributions/DecisionTree_prob_dist.png
+2026-04-29 20:58:49,548 - INFO - 评估模型: RandomForest
+2026-04-29 20:58:49,740 - INFO -   RandomForest - ABscore: 0.7633 (CV AUC=0.6734, Test AUC=0.5743)
+2026-04-29 20:58:49,759 - INFO -   分类报告已保存: ./output/classification_reports/RandomForest_classification_report.txt
+2026-04-29 20:58:49,808 - INFO -   RandomForest - AUC: 0.5743, AP: 0.1979, Brier: 0.0981
+2026-04-29 20:58:50,056 - INFO -   概率分布图已保存: ./output/probability_distributions/RandomForest_prob_dist.png
+2026-04-29 20:58:50,056 - INFO - 评估模型: SVM
+2026-04-29 20:58:50,097 - INFO -   SVM - ABscore: 0.7422 (CV AUC=0.5730, Test AUC=0.6001)
+2026-04-29 20:58:50,116 - INFO -   分类报告已保存: ./output/classification_reports/SVM_classification_report.txt
+2026-04-29 20:58:50,120 - INFO -   SVM - AUC: 0.6001, AP: 0.2131, Brier: 0.0980
+2026-04-29 20:58:50,423 - INFO -   概率分布图已保存: ./output/probability_distributions/SVM_prob_dist.png
+2026-04-29 20:58:50,424 - INFO - 评估模型: NeuralNet
+2026-04-29 20:58:50,543 - INFO -   NeuralNet - ABscore: 0.7419 (CV AUC=0.6481, Test AUC=0.6311)
+2026-04-29 20:58:50,592 - INFO -   分类报告已保存: ./output/classification_reports/NeuralNet_classification_report.txt
+2026-04-29 20:58:50,596 - INFO -   NeuralNet - AUC: 0.6311, AP: 0.1952, Brier: 0.1334
+2026-04-29 20:58:50,838 - INFO -   概率分布图已保存: ./output/probability_distributions/NeuralNet_prob_dist.png
+2026-04-29 20:58:50,838 - INFO - 评估模型: XGBoost
+2026-04-29 20:58:50,925 - INFO -   XGBoost - ABscore: 0.7678 (CV AUC=0.6814, Test AUC=0.5993)
+2026-04-29 20:58:50,944 - INFO -   分类报告已保存: ./output/classification_reports/XGBoost_classification_report.txt
+2026-04-29 20:58:50,950 - INFO -   XGBoost - AUC: 0.5993, AP: 0.1803, Brier: 0.1053
+2026-04-29 20:58:51,200 - INFO -   概率分布图已保存: ./output/probability_distributions/XGBoost_prob_dist.png
+2026-04-29 20:58:51,200 - INFO - 评估模型: LightGBM
+2026-04-29 20:58:51,236 - INFO -   LightGBM - ABscore: 0.7578 (CV AUC=0.6499, Test AUC=0.5701)
+2026-04-29 20:58:51,255 - INFO -   分类报告已保存: ./output/classification_reports/LightGBM_classification_report.txt
+2026-04-29 20:58:51,259 - INFO -   LightGBM - AUC: 0.5701, AP: 0.1648, Brier: 0.0940
+2026-04-29 20:58:51,515 - INFO -   概率分布图已保存: ./output/probability_distributions/LightGBM_prob_dist.png
+2026-04-29 20:58:51,515 - INFO - 评估模型: NaiveBayes
+2026-04-29 20:58:51,546 - INFO -   NaiveBayes - ABscore: 0.6127 (CV AUC=0.6558, Test AUC=0.6238)
+2026-04-29 20:58:51,565 - INFO -   分类报告已保存: ./output/classification_reports/NaiveBayes_classification_report.txt
+2026-04-29 20:58:51,569 - INFO -   NaiveBayes - AUC: 0.6238, AP: 0.1397, Brier: 0.4410
+2026-04-29 20:58:51,823 - INFO -   概率分布图已保存: ./output/probability_distributions/NaiveBayes_prob_dist.png
+2026-04-29 20:58:51,823 - INFO - 评估模型: KNN
+2026-04-29 20:58:52,207 - INFO -   KNN - ABscore: 0.7514 (CV AUC=0.6681, Test AUC=0.5425)
+2026-04-29 20:58:52,251 - INFO -   分类报告已保存: ./output/classification_reports/KNN_classification_report.txt
+2026-04-29 20:58:52,255 - INFO -   KNN - AUC: 0.5425, AP: 0.1488, Brier: 0.1066
+2026-04-29 20:58:52,493 - INFO -   概率分布图已保存: ./output/probability_distributions/KNN_prob_dist.png
+2026-04-29 20:58:52,493 - INFO - 评估模型: GBDT
+2026-04-29 20:58:52,536 - INFO -   GBDT - ABscore: 0.7730 (CV AUC=0.6814, Test AUC=0.6524)
+2026-04-29 20:58:52,556 - INFO -   分类报告已保存: ./output/classification_reports/GBDT_classification_report.txt
+2026-04-29 20:58:52,562 - INFO -   GBDT - AUC: 0.6524, AP: 0.1876, Brier: 0.1212
+2026-04-29 20:58:52,794 - INFO -   概率分布图已保存: ./output/probability_distributions/GBDT_prob_dist.png
+2026-04-29 20:58:52,795 - INFO - 评估模型: AdaBoost
+2026-04-29 20:58:52,942 - INFO -   AdaBoost - ABscore: 0.7361 (CV AUC=0.7126, Test AUC=0.6518)
+2026-04-29 20:58:52,961 - INFO -   分类报告已保存: ./output/classification_reports/AdaBoost_classification_report.txt
+2026-04-29 20:58:52,979 - INFO -   AdaBoost - AUC: 0.6518, AP: 0.2511, Brier: 0.2099
+2026-04-29 20:58:53,210 - INFO -   概率分布图已保存: ./output/probability_distributions/AdaBoost_prob_dist.png
+2026-04-29 20:58:53,210 - INFO - 评估模型: ExtraTrees
+2026-04-29 20:58:53,289 - INFO -   ExtraTrees - ABscore: 0.7667 (CV AUC=0.6840, Test AUC=0.5719)
+2026-04-29 20:58:53,308 - INFO -   分类报告已保存: ./output/classification_reports/ExtraTrees_classification_report.txt
+2026-04-29 20:58:53,328 - INFO -   ExtraTrees - AUC: 0.5719, AP: 0.1624, Brier: 0.0937
+2026-04-29 20:58:53,587 - INFO -   概率分布图已保存: ./output/probability_distributions/ExtraTrees_prob_dist.png
+2026-04-29 20:58:53,591 - INFO - 基础模型指标已保存至: ./output/base_metrics.csv
+2026-04-29 20:58:53,774 - INFO - 评估结果字典已保存至: ./output/results.pkl
+2026-04-29 20:58:53,774 - INFO - 生成单模型曲线图...
+2026-04-29 20:58:54,524 - INFO -   Logistic 单模型曲线图已生成
+2026-04-29 20:58:55,267 - INFO -   DecisionTree 单模型曲线图已生成
+2026-04-29 20:58:56,025 - INFO -   RandomForest 单模型曲线图已生成
+2026-04-29 20:58:56,767 - INFO -   SVM 单模型曲线图已生成
+2026-04-29 20:58:57,655 - INFO -   NeuralNet 单模型曲线图已生成
+2026-04-29 20:58:58,397 - INFO -   XGBoost 单模型曲线图已生成
+2026-04-29 20:58:59,134 - INFO -   LightGBM 单模型曲线图已生成
+2026-04-29 20:58:59,887 - INFO -   NaiveBayes 单模型曲线图已生成
+2026-04-29 20:59:00,640 - INFO -   KNN 单模型曲线图已生成
+2026-04-29 20:59:01,511 - INFO -   GBDT 单模型曲线图已生成
+2026-04-29 20:59:02,236 - INFO -   AdaBoost 单模型曲线图已生成
+2026-04-29 20:59:02,997 - INFO -   ExtraTrees 单模型曲线图已生成
+2026-04-29 20:59:02,998 - INFO - 生成组合叠加图...
+2026-04-29 20:59:04,150 - INFO - 组合叠加图已生成
+2026-04-29 20:59:04,153 - INFO - 生成ABscore气泡图...
+2026-04-29 20:59:04,643 - INFO - ABscore气泡图已生成
+2026-04-29 20:59:04,644 - INFO - 生成九宫格深度分析图...
+2026-04-29 20:59:06,026 - INFO -   Logistic 九宫格图已生成
+2026-04-29 20:59:07,600 - INFO -   DecisionTree 九宫格图已生成
+2026-04-29 20:59:09,275 - INFO -   RandomForest 九宫格图已生成
+2026-04-29 20:59:10,619 - INFO -   SVM 九宫格图已生成
+2026-04-29 20:59:12,016 - INFO -   NeuralNet 九宫格图已生成
+2026-04-29 20:59:13,708 - INFO -   XGBoost 九宫格图已生成
+2026-04-29 20:59:15,211 - INFO -   LightGBM 九宫格图已生成
+2026-04-29 20:59:16,706 - INFO -   NaiveBayes 九宫格图已生成
+2026-04-29 20:59:18,064 - INFO -   KNN 九宫格图已生成
+2026-04-29 20:59:19,566 - INFO -   GBDT 九宫格图已生成
+2026-04-29 20:59:21,186 - INFO -   AdaBoost 九宫格图已生成
+2026-04-29 20:59:22,731 - INFO -   ExtraTrees 九宫格图已生成
+2026-04-29 20:59:22,736 - INFO - 模型性能排名已保存至: ./output/model_ranking.txt
+2026-04-29 20:59:22,737 - INFO - 所有模型分类报告汇总已保存至: ./output/classification_reports/all_models_classification_reports.txt
+2026-04-29 20:59:22,737 - INFO - 模块3运行结束，耗时 33.99 秒 (0.57 分钟)
+2026-04-29 20:59:22,737 - INFO - ======================================================================
+2026-04-29 20:59:23,071 - INFO - 模块 3 运行结束，耗时 35.93 秒 (0.60 分钟)
+2026-04-29 20:59:23,071 - INFO - 模块 3 成功完成。
+2026-04-29 20:59:23,074 - INFO - 开始运行模块 4: 加权软投票集成模型构建 (04_ensemble_model.py)
+2026-04-29 20:59:24,685 - INFO - ======================================================================
+2026-04-29 20:59:24,686 - INFO - 模块4：加权软投票集成模型构建（扩展版 V2.0）开始运行
+2026-04-29 20:59:24,686 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 20:59:24,687 - INFO - 加载基础模型结果和交叉验证分数...
+2026-04-29 20:59:24,886 - INFO - 共加载 12 个基础模型的结果。
+2026-04-29 20:59:24,886 - INFO - 测试集样本数: 161，阳性率: 0.106
+2026-04-29 20:59:24,886 - INFO - 集成模型权重（基于交叉验证AUC归一化）: {'Logistic': np.float64(0.08742811421555166), 'DecisionTree': np.float64(0.0787017257014075), 'RandomForest': np.float64(0.08472347159082018), 'SVM': np.float64(0.07209648450200734), 'NeuralNet': np.float64(0.08154376594179841), 'XGBoost': np.float64(0.08573476862273136), 'LightGBM': np.float64(0.08176659745019742), 'NaiveBayes': np.float64(0.08251159522069686), 'KNN': np.float64(0.08406133916401869), 'GBDT': np.float64(0.08573192346071598), 'AdaBoost': np.float64(0.08964836800716476), 'ExtraTrees': np.float64(0.08605184612288982)}
+2026-04-29 20:59:24,914 - INFO - 集成模型 - AUC: 0.6221, AP: 0.1960, Brier: 0.1021
+2026-04-29 20:59:24,956 - INFO - 已更新 results.pkl，添加集成模型结果。
+2026-04-29 20:59:24,964 - INFO - 最终指标表已保存至: ./output/metrics_final.csv
+2026-04-29 20:59:24,965 - INFO - 集成模型权重已保存至: ./output/ensemble_model_weights.pkl
+2026-04-29 20:59:24,966 - INFO - 生成集成模型的单模型曲线图...
+2026-04-29 20:59:25,829 - INFO - 集成模型单模型曲线图已生成
+2026-04-29 20:59:25,829 - INFO - 生成集成模型的九宫格图...
+2026-04-29 20:59:27,271 - INFO - 集成模型九宫格图已生成
+2026-04-29 20:59:27,520 - INFO - 集成模型概率分布图已保存: ./output/probability_distributions/Ensemble_prob_dist.png
+2026-04-29 20:59:27,524 - INFO - 集成模型对比报告已保存至: ./output/ensemble_comparison.txt
+2026-04-29 20:59:27,525 - INFO - 集成模型分析报告已保存至: ./output/ensemble_analysis_report.txt
+2026-04-29 20:59:27,526 - INFO - 模块4运行结束，耗时 2.84 秒 (0.05 分钟)
+2026-04-29 20:59:27,526 - INFO - ======================================================================
+2026-04-29 20:59:27,794 - INFO - 模块 4 运行结束，耗时 4.72 秒 (0.08 分钟)
+2026-04-29 20:59:27,794 - INFO - 模块 4 成功完成。
+2026-04-29 20:59:27,797 - INFO - 开始运行模块 5: SHAP模型可解释性分析 (05_shap_analysis.py)
+2026-04-29 20:59:30,093 - INFO - ======================================================================
+2026-04-29 20:59:30,094 - INFO - 模块5：SHAP可解释性分析（扩展版 V2.0）开始运行
+2026-04-29 20:59:30,094 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 20:59:30,095 - INFO - 加载训练和测试数据...
+2026-04-29 20:59:30,100 - INFO - 训练集: 374 样本, 114 特征
+2026-04-29 20:59:30,101 - INFO - 测试集: 161 样本
+2026-04-29 20:59:30,101 - INFO - 已排除泄漏特征: ['RISK_LEVEL', 'MULTI_HIT']
+2026-04-29 20:59:30,405 - INFO - 共加载 12 个模型进行SHAP分析。
+2026-04-29 20:59:30,581 - INFO - 开始串行处理 KNN 的 SHAP 分析...
+2026-04-29 20:59:30,583 - INFO -   使用 PermutationExplainer 分析 KNN
+2026-04-29 20:59:30,628 - INFO -   计算 KNN 的 SHAP 值（样本数 161）...
+
+PermutationExplainer explainer:  29%|██▉       | 47/161 [00:00<?, ?it/s]
+PermutationExplainer explainer:  30%|███       | 49/161 [00:10<00:07, 14.87it/s]
+PermutationExplainer explainer:  32%|███▏      | 51/161 [00:10<00:12,  9.05it/s]
+PermutationExplainer explainer:  33%|███▎      | 53/161 [00:10<00:12,  8.44it/s]
+PermutationExplainer explainer:  34%|███▎      | 54/161 [00:10<00:12,  8.31it/s]
+PermutationExplainer explainer:  34%|███▍      | 55/161 [00:10<00:12,  8.24it/s]
+PermutationExplainer explainer:  35%|███▍      | 56/161 [00:11<00:13,  7.83it/s]
+PermutationExplainer explainer:  35%|███▌      | 57/161 [00:11<00:13,  7.96it/s]
+PermutationExplainer explainer:  36%|███▌      | 58/161 [00:11<00:13,  7.85it/s]
+PermutationExplainer explainer:  37%|███▋      | 59/161 [00:11<00:12,  8.00it/s]
+PermutationExplainer explainer:  37%|███▋      | 60/161 [00:11<00:13,  7.41it/s]
+PermutationExplainer explainer:  38%|███▊      | 61/161 [00:11<00:14,  7.01it/s]
+PermutationExplainer explainer:  39%|███▊      | 62/161 [00:11<00:14,  7.06it/s]
+PermutationExplainer explainer:  39%|███▉      | 63/161 [00:12<00:13,  7.14it/s]
+PermutationExplainer explainer:  40%|███▉      | 64/161 [00:12<00:13,  7.06it/s]
+PermutationExplainer explainer:  40%|████      | 65/161 [00:12<00:13,  6.92it/s]
+PermutationExplainer explainer:  41%|████      | 66/161 [00:12<00:13,  7.11it/s]
+PermutationExplainer explainer:  42%|████▏     | 67/161 [00:12<00:12,  7.38it/s]
+PermutationExplainer explainer:  42%|████▏     | 68/161 [00:12<00:12,  7.49it/s]
+PermutationExplainer explainer:  43%|████▎     | 69/161 [00:12<00:12,  7.26it/s]
+PermutationExplainer explainer:  43%|████▎     | 70/161 [00:12<00:12,  7.43it/s]
+PermutationExplainer explainer:  44%|████▍     | 71/161 [00:13<00:12,  7.37it/s]
+PermutationExplainer explainer:  45%|████▍     | 72/161 [00:13<00:11,  7.53it/s]
+PermutationExplainer explainer:  45%|████▌     | 73/161 [00:13<00:11,  7.41it/s]
+PermutationExplainer explainer:  46%|████▌     | 74/161 [00:13<00:11,  7.45it/s]
+PermutationExplainer explainer:  47%|████▋     | 75/161 [00:13<00:11,  7.65it/s]
+PermutationExplainer explainer:  47%|████▋     | 76/161 [00:13<00:11,  7.35it/s]
+PermutationExplainer explainer:  48%|████▊     | 77/161 [00:13<00:11,  7.32it/s]
+PermutationExplainer explainer:  48%|████▊     | 78/161 [00:14<00:10,  7.59it/s]
+PermutationExplainer explainer:  49%|████▉     | 79/161 [00:14<00:11,  7.26it/s]
+PermutationExplainer explainer:  50%|████▉     | 80/161 [00:14<00:11,  7.25it/s]
+PermutationExplainer explainer:  50%|█████     | 81/161 [00:14<00:10,  7.53it/s]
+PermutationExplainer explainer:  51%|█████     | 82/161 [00:14<00:10,  7.65it/s]
+PermutationExplainer explainer:  52%|█████▏    | 83/161 [00:14<00:10,  7.55it/s]
+PermutationExplainer explainer:  52%|█████▏    | 84/161 [00:14<00:10,  7.49it/s]
+PermutationExplainer explainer:  53%|█████▎    | 85/161 [00:15<00:10,  7.40it/s]
+PermutationExplainer explainer:  53%|█████▎    | 86/161 [00:15<00:10,  7.11it/s]
+PermutationExplainer explainer:  54%|█████▍    | 87/161 [00:15<00:10,  7.21it/s]
+PermutationExplainer explainer:  55%|█████▍    | 88/161 [00:15<00:10,  7.03it/s]
+PermutationExplainer explainer:  55%|█████▌    | 89/161 [00:15<00:10,  7.12it/s]
+PermutationExplainer explainer:  56%|█████▌    | 90/161 [00:15<00:09,  7.48it/s]
+PermutationExplainer explainer:  57%|█████▋    | 91/161 [00:15<00:09,  7.40it/s]
+PermutationExplainer explainer:  57%|█████▋    | 92/161 [00:15<00:09,  7.33it/s]
+PermutationExplainer explainer:  58%|█████▊    | 93/161 [00:16<00:08,  7.59it/s]
+PermutationExplainer explainer:  58%|█████▊    | 94/161 [00:16<00:09,  7.36it/s]
+PermutationExplainer explainer:  59%|█████▉    | 95/161 [00:16<00:08,  7.50it/s]
+PermutationExplainer explainer:  60%|█████▉    | 96/161 [00:16<00:08,  7.48it/s]
+PermutationExplainer explainer:  60%|██████    | 97/161 [00:16<00:08,  7.70it/s]
+PermutationExplainer explainer:  61%|██████    | 98/161 [00:16<00:08,  7.23it/s]
+PermutationExplainer explainer:  61%|██████▏   | 99/161 [00:16<00:08,  7.29it/s]
+PermutationExplainer explainer:  62%|██████▏   | 100/161 [00:17<00:08,  7.47it/s]
+PermutationExplainer explainer:  63%|██████▎   | 101/161 [00:17<00:07,  7.72it/s]
+PermutationExplainer explainer:  63%|██████▎   | 102/161 [00:17<00:07,  7.73it/s]
+PermutationExplainer explainer:  64%|██████▍   | 103/161 [00:17<00:07,  7.56it/s]
+PermutationExplainer explainer:  65%|██████▍   | 104/161 [00:17<00:07,  7.40it/s]
+PermutationExplainer explainer:  65%|██████▌   | 105/161 [00:17<00:07,  7.22it/s]
+PermutationExplainer explainer:  66%|██████▌   | 106/161 [00:17<00:07,  7.16it/s]
+PermutationExplainer explainer:  66%|██████▋   | 107/161 [00:18<00:07,  7.00it/s]
+PermutationExplainer explainer:  67%|██████▋   | 108/161 [00:18<00:07,  6.85it/s]
+PermutationExplainer explainer:  68%|██████▊   | 109/161 [00:18<00:08,  6.48it/s]
+PermutationExplainer explainer:  68%|██████▊   | 110/161 [00:18<00:07,  6.43it/s]
+PermutationExplainer explainer:  69%|██████▉   | 111/161 [00:18<00:07,  6.73it/s]
+PermutationExplainer explainer:  70%|██████▉   | 112/161 [00:18<00:07,  6.87it/s]
+PermutationExplainer explainer:  70%|███████   | 113/161 [00:18<00:06,  7.25it/s]
+PermutationExplainer explainer:  71%|███████   | 114/161 [00:19<00:06,  7.38it/s]
+PermutationExplainer explainer:  71%|███████▏  | 115/161 [00:19<00:06,  7.60it/s]
+PermutationExplainer explainer:  72%|███████▏  | 116/161 [00:19<00:06,  7.28it/s]
+PermutationExplainer explainer:  73%|███████▎  | 117/161 [00:19<00:06,  7.28it/s]
+PermutationExplainer explainer:  73%|███████▎  | 118/161 [00:19<00:05,  7.24it/s]
+PermutationExplainer explainer:  74%|███████▍  | 119/161 [00:19<00:05,  7.28it/s]
+PermutationExplainer explainer:  75%|███████▍  | 120/161 [00:19<00:05,  7.25it/s]
+PermutationExplainer explainer:  75%|███████▌  | 121/161 [00:20<00:05,  6.94it/s]
+PermutationExplainer explainer:  76%|███████▌  | 122/161 [00:20<00:05,  7.15it/s]
+PermutationExplainer explainer:  76%|███████▋  | 123/161 [00:20<00:05,  7.00it/s]
+PermutationExplainer explainer:  77%|███████▋  | 124/161 [00:20<00:05,  7.04it/s]
+PermutationExplainer explainer:  78%|███████▊  | 125/161 [00:20<00:05,  6.99it/s]
+PermutationExplainer explainer:  78%|███████▊  | 126/161 [00:20<00:04,  7.12it/s]
+PermutationExplainer explainer:  79%|███████▉  | 127/161 [00:20<00:04,  7.30it/s]
+PermutationExplainer explainer:  80%|███████▉  | 128/161 [00:21<00:04,  6.82it/s]
+PermutationExplainer explainer:  80%|████████  | 129/161 [00:21<00:04,  6.65it/s]
+PermutationExplainer explainer:  81%|████████  | 130/161 [00:21<00:04,  6.57it/s]
+PermutationExplainer explainer:  81%|████████▏ | 131/161 [00:21<00:04,  6.98it/s]
+PermutationExplainer explainer:  82%|████████▏ | 132/161 [00:21<00:04,  7.04it/s]
+PermutationExplainer explainer:  83%|████████▎ | 133/161 [00:21<00:04,  6.94it/s]
+PermutationExplainer explainer:  83%|████████▎ | 134/161 [00:21<00:03,  7.05it/s]
+PermutationExplainer explainer:  84%|████████▍ | 135/161 [00:22<00:03,  6.74it/s]
+PermutationExplainer explainer:  84%|████████▍ | 136/161 [00:22<00:03,  6.76it/s]
+PermutationExplainer explainer:  85%|████████▌ | 137/161 [00:22<00:03,  7.13it/s]
+PermutationExplainer explainer:  86%|████████▌ | 138/161 [00:22<00:03,  7.46it/s]
+PermutationExplainer explainer:  86%|████████▋ | 139/161 [00:22<00:02,  7.50it/s]
+PermutationExplainer explainer:  87%|████████▋ | 140/161 [00:22<00:02,  7.41it/s]
+PermutationExplainer explainer:  88%|████████▊ | 141/161 [00:22<00:02,  7.54it/s]
+PermutationExplainer explainer:  88%|████████▊ | 142/161 [00:22<00:02,  7.46it/s]
+PermutationExplainer explainer:  89%|████████▉ | 143/161 [00:23<00:02,  7.35it/s]
+PermutationExplainer explainer:  89%|████████▉ | 144/161 [00:23<00:02,  7.05it/s]
+PermutationExplainer explainer:  90%|█████████ | 145/161 [00:23<00:02,  7.04it/s]
+PermutationExplainer explainer:  91%|█████████ | 146/161 [00:23<00:02,  7.39it/s]
+PermutationExplainer explainer:  91%|█████████▏| 147/161 [00:23<00:01,  7.56it/s]
+PermutationExplainer explainer:  92%|█████████▏| 148/161 [00:23<00:01,  7.00it/s]
+PermutationExplainer explainer:  93%|█████████▎| 149/161 [00:23<00:01,  7.35it/s]
+PermutationExplainer explainer:  93%|█████████▎| 150/161 [00:24<00:01,  7.01it/s]
+PermutationExplainer explainer:  94%|█████████▍| 151/161 [00:24<00:01,  7.24it/s]
+PermutationExplainer explainer:  94%|█████████▍| 152/161 [00:24<00:01,  6.93it/s]
+PermutationExplainer explainer:  95%|█████████▌| 153/161 [00:24<00:01,  7.29it/s]
+PermutationExplainer explainer:  96%|█████████▌| 154/161 [00:24<00:00,  7.40it/s]
+PermutationExplainer explainer:  96%|█████████▋| 155/161 [00:24<00:00,  7.20it/s]
+PermutationExplainer explainer:  97%|█████████▋| 156/161 [00:24<00:00,  7.16it/s]
+PermutationExplainer explainer:  98%|█████████▊| 157/161 [00:25<00:00,  7.22it/s]
+PermutationExplainer explainer:  98%|█████████▊| 158/161 [00:25<00:00,  7.13it/s]
+PermutationExplainer explainer:  99%|█████████▉| 159/161 [00:25<00:00,  7.30it/s]
+PermutationExplainer explainer:  99%|█████████▉| 160/161 [00:25<00:00,  7.35it/s]
+PermutationExplainer explainer: 100%|██████████| 161/161 [00:25<00:00,  7.50it/s]
+PermutationExplainer explainer: 162it [00:25,  7.53it/s]                         
+PermutationExplainer explainer: 162it [00:25,  4.47it/s]
+2026-04-29 20:59:56,344 - INFO -   KNN SHAP 值计算完成，耗时 25.7 秒。
+2026-04-29 20:59:58,547 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/KNN/KNN_shap_summary.csv
+2026-04-29 20:59:59,450 - INFO -     瀑布图已保存: ./output/shap_analysis/KNN/KNN_waterfall_sample105.png
+2026-04-29 21:00:00,296 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/KNN/KNN_force_sample105.png
+2026-04-29 21:00:01,068 - INFO -     瀑布图已保存: ./output/shap_analysis/KNN/KNN_waterfall_sample108.png
+2026-04-29 21:00:01,885 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/KNN/KNN_force_sample108.png
+2026-04-29 21:00:02,669 - INFO -     瀑布图已保存: ./output/shap_analysis/KNN/KNN_waterfall_sample142.png
+2026-04-29 21:00:03,635 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/KNN/KNN_force_sample142.png
+2026-04-29 21:00:04,429 - INFO -     瀑布图已保存: ./output/shap_analysis/KNN/KNN_waterfall_sample55.png
+2026-04-29 21:00:05,128 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/KNN/KNN_force_sample55.png
+2026-04-29 21:00:05,928 - INFO -     瀑布图已保存: ./output/shap_analysis/KNN/KNN_waterfall_sample94.png
+2026-04-29 21:00:06,830 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/KNN/KNN_force_sample94.png
+2026-04-29 21:00:06,832 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/KNN/KNN_shap_descriptions.txt
+2026-04-29 21:00:06,832 - INFO -   KNN SHAP 分析完成
+2026-04-29 21:00:06,832 - INFO - 开始处理非树模型（共 5 个），使用 8 个进程...
+2026-04-29 21:00:06,935 - INFO -   使用 PermutationExplainer 分析 Logistic
+2026-04-29 21:00:06,940 - INFO -   计算 Logistic 的 SHAP 值（样本数 161）...
+2026-04-29 21:00:06,960 - INFO -   使用 PermutationExplainer 分析 SVM
+2026-04-29 21:00:06,986 - INFO -   使用 PermutationExplainer 分析 NeuralNet
+2026-04-29 21:00:07,001 - INFO -   使用 PermutationExplainer 分析 NaiveBayes
+2026-04-29 21:00:07,016 - INFO -   计算 SVM 的 SHAP 值（样本数 161）...
+2026-04-29 21:00:07,030 - INFO -   计算 NaiveBayes 的 SHAP 值（样本数 161）...
+2026-04-29 21:00:07,338 - INFO -   计算 NeuralNet 的 SHAP 值（样本数 161）...
+2026-04-29 21:00:07,382 - INFO -   使用 PermutationExplainer 分析 AdaBoost
+2026-04-29 21:00:08,079 - INFO -   计算 AdaBoost 的 SHAP 值（样本数 161）...
+
+PermutationExplainer explainer:   2%|▏         | 4/161 [00:00<?, ?it/s]
+PermutationExplainer explainer:   2%|▏         | 3/161 [00:00<?, ?it/s]
+PermutationExplainer explainer:   2%|▏         | 3/161 [00:00<?, ?it/s]
+PermutationExplainer explainer:   4%|▎         | 6/161 [00:13<03:06,  1.20s/it]
+PermutationExplainer explainer:   1%|          | 2/161 [00:00<?, ?it/s]
+PermutationExplainer explainer:   3%|▎         | 5/161 [00:14<03:53,  1.50s/it]
+PermutationExplainer explainer:   4%|▍         | 7/161 [00:15<03:52,  1.51s/it]
+PermutationExplainer explainer:   3%|▎         | 5/161 [00:15<04:15,  1.64s/it]
+PermutationExplainer explainer:   5%|▍         | 8/161 [00:17<04:29,  1.76s/it]
+PermutationExplainer explainer:   4%|▎         | 6/161 [00:17<05:08,  1.99s/it]
+PermutationExplainer explainer:   6%|▌         | 9/161 [00:19<04:43,  1.87s/it]
+PermutationExplainer explainer:   4%|▎         | 6/161 [00:19<06:11,  2.40s/it]
+PermutationExplainer explainer:   4%|▍         | 7/161 [00:20<06:10,  2.41s/it]
+PermutationExplainer explainer:   6%|▌         | 10/161 [00:21<04:46,  1.89s/it]
+PermutationExplainer explainer:   4%|▍         | 7/161 [00:22<07:09,  2.79s/it]
+PermutationExplainer explainer:   7%|▋         | 11/161 [00:23<04:58,  1.99s/it]
+PermutationExplainer explainer:   5%|▍         | 8/161 [00:23<06:41,  2.62s/it]
+PermutationExplainer explainer:   7%|▋         | 12/161 [00:25<04:52,  1.96s/it]
+PermutationExplainer explainer:   6%|▌         | 9/161 [00:26<06:36,  2.61s/it]
+PermutationExplainer explainer:   5%|▍         | 8/161 [00:27<08:34,  3.36s/it]
+PermutationExplainer explainer:   8%|▊         | 13/161 [00:27<04:48,  1.95s/it]
+PermutationExplainer explainer:   1%|          | 1/161 [00:00<?, ?it/s]
+PermutationExplainer explainer:   6%|▌         | 10/161 [00:29<06:38,  2.64s/it]
+PermutationExplainer explainer:   2%|▏         | 4/161 [00:29<19:47,  7.57s/it]
+PermutationExplainer explainer:   9%|▊         | 14/161 [00:30<05:08,  2.10s/it]
+PermutationExplainer explainer:   6%|▌         | 9/161 [00:30<08:38,  3.41s/it]
+PermutationExplainer explainer:   7%|▋         | 11/161 [00:32<06:53,  2.75s/it]
+PermutationExplainer explainer:   9%|▉         | 15/161 [00:32<05:04,  2.08s/it]
+PermutationExplainer explainer:  10%|▉         | 16/161 [00:34<04:56,  2.05s/it]
+PermutationExplainer explainer:   6%|▌         | 10/161 [00:34<08:39,  3.44s/it]
+PermutationExplainer explainer:   7%|▋         | 12/161 [00:34<06:55,  2.79s/it]
+PermutationExplainer explainer:  11%|█         | 17/161 [00:36<04:48,  2.01s/it]
+PermutationExplainer explainer:   8%|▊         | 13/161 [00:37<06:58,  2.83s/it]
+PermutationExplainer explainer:   7%|▋         | 11/161 [00:37<08:31,  3.41s/it]
+PermutationExplainer explainer:  11%|█         | 18/161 [00:38<05:12,  2.18s/it]
+PermutationExplainer explainer:  12%|█▏        | 19/161 [00:40<05:05,  2.15s/it]
+PermutationExplainer explainer:   9%|▊         | 14/161 [00:40<06:53,  2.81s/it]
+PermutationExplainer explainer:  12%|█▏        | 20/161 [00:42<04:37,  1.97s/it]
+PermutationExplainer explainer:   7%|▋         | 12/161 [00:42<09:37,  3.88s/it]
+PermutationExplainer explainer:   3%|▎         | 5/161 [00:42<25:51,  9.94s/it]
+PermutationExplainer explainer:   9%|▉         | 15/161 [00:43<06:42,  2.75s/it]
+PermutationExplainer explainer:  13%|█▎        | 21/161 [00:44<04:37,  1.98s/it]
+PermutationExplainer explainer:   8%|▊         | 13/161 [00:45<09:02,  3.66s/it]
+PermutationExplainer explainer:  10%|▉         | 16/161 [00:46<06:40,  2.76s/it]
+PermutationExplainer explainer:  14%|█▎        | 22/161 [00:47<05:11,  2.24s/it]
+PermutationExplainer explainer:  11%|█         | 17/161 [00:48<06:43,  2.80s/it]
+PermutationExplainer explainer:  14%|█▍        | 23/161 [00:49<04:56,  2.15s/it]
+PermutationExplainer explainer:   9%|▊         | 14/161 [00:49<08:48,  3.59s/it]
+PermutationExplainer explainer:  15%|█▍        | 24/161 [00:50<04:45,  2.08s/it]
+PermutationExplainer explainer:  11%|█         | 18/161 [00:51<06:46,  2.84s/it]
+PermutationExplainer explainer:   9%|▉         | 15/161 [00:52<08:32,  3.51s/it]
+PermutationExplainer explainer:  16%|█▌        | 25/161 [00:52<04:36,  2.03s/it]
+PermutationExplainer explainer:  12%|█▏        | 19/161 [00:54<06:29,  2.74s/it]
+PermutationExplainer explainer:  16%|█▌        | 26/161 [00:55<04:37,  2.06s/it]
+PermutationExplainer explainer:  10%|▉         | 16/161 [00:56<08:34,  3.55s/it]
+PermutationExplainer explainer:  12%|█▏        | 20/161 [00:56<05:59,  2.55s/it]
+PermutationExplainer explainer:  17%|█▋        | 27/161 [00:56<04:32,  2.03s/it]
+PermutationExplainer explainer:  17%|█▋        | 28/161 [00:59<04:31,  2.04s/it]
+PermutationExplainer explainer:   4%|▎         | 6/161 [00:59<31:39, 12.25s/it]
+PermutationExplainer explainer:   2%|▏         | 3/161 [00:57<40:52, 15.52s/it]
+PermutationExplainer explainer:  13%|█▎        | 21/161 [00:59<06:18,  2.70s/it]
+PermutationExplainer explainer:  11%|█         | 17/161 [00:59<08:36,  3.59s/it]
+PermutationExplainer explainer:  18%|█▊        | 29/161 [01:01<04:29,  2.04s/it]
+PermutationExplainer explainer:  14%|█▎        | 22/161 [01:02<06:27,  2.79s/it]
+PermutationExplainer explainer:  19%|█▊        | 30/161 [01:03<04:42,  2.15s/it]
+PermutationExplainer explainer:  11%|█         | 18/161 [01:03<08:25,  3.53s/it]
+PermutationExplainer explainer:  14%|█▍        | 23/161 [01:05<06:14,  2.72s/it]
+PermutationExplainer explainer:  19%|█▉        | 31/161 [01:05<04:37,  2.13s/it]
+PermutationExplainer explainer:  12%|█▏        | 19/161 [01:06<08:24,  3.55s/it]
+PermutationExplainer explainer:  20%|█▉        | 32/161 [01:07<04:32,  2.11s/it]
+PermutationExplainer explainer:  15%|█▍        | 24/161 [01:08<06:25,  2.82s/it]
+PermutationExplainer explainer:  20%|██        | 33/161 [01:09<04:22,  2.05s/it]
+PermutationExplainer explainer:  12%|█▏        | 20/161 [01:10<08:13,  3.50s/it]
+PermutationExplainer explainer:  16%|█▌        | 25/161 [01:11<06:43,  2.97s/it]
+PermutationExplainer explainer:  21%|██        | 34/161 [01:11<04:26,  2.10s/it]
+PermutationExplainer explainer:  22%|██▏       | 35/161 [01:14<04:38,  2.21s/it]
+PermutationExplainer explainer:  16%|█▌        | 26/161 [01:14<06:50,  3.04s/it]
+PermutationExplainer explainer:  13%|█▎        | 21/161 [01:14<08:40,  3.72s/it]
+PermutationExplainer explainer:   4%|▍         | 7/161 [01:14<34:32, 13.46s/it]
+PermutationExplainer explainer:  22%|██▏       | 36/161 [01:16<04:25,  2.13s/it]
+PermutationExplainer explainer:  17%|█▋        | 27/161 [01:17<06:28,  2.90s/it]
+PermutationExplainer explainer:  23%|██▎       | 37/161 [01:18<04:18,  2.09s/it]
+PermutationExplainer explainer:  14%|█▎        | 22/161 [01:17<08:25,  3.63s/it]
+PermutationExplainer explainer:  24%|██▎       | 38/161 [01:20<04:10,  2.04s/it]
+PermutationExplainer explainer:  17%|█▋        | 28/161 [01:20<06:22,  2.88s/it]
+PermutationExplainer explainer:  14%|█▍        | 23/161 [01:21<08:09,  3.55s/it]
+PermutationExplainer explainer:  24%|██▍       | 39/161 [01:22<04:07,  2.03s/it]
+PermutationExplainer explainer:  18%|█▊        | 29/161 [01:22<06:23,  2.90s/it]
+PermutationExplainer explainer:  25%|██▍       | 40/161 [01:24<04:17,  2.13s/it]
+PermutationExplainer explainer:  15%|█▍        | 24/161 [01:24<07:57,  3.49s/it]
+PermutationExplainer explainer:  19%|█▊        | 30/161 [01:25<06:14,  2.86s/it]
+PermutationExplainer explainer:   2%|▏         | 4/161 [01:25<53:41, 20.52s/it]
+PermutationExplainer explainer:  25%|██▌       | 41/161 [01:26<04:19,  2.16s/it]
+PermutationExplainer explainer:   5%|▍         | 8/161 [01:27<33:30, 13.14s/it]
+PermutationExplainer explainer:  16%|█▌        | 25/161 [01:27<07:49,  3.45s/it]
+PermutationExplainer explainer:  26%|██▌       | 42/161 [01:28<03:57,  2.00s/it]
+PermutationExplainer explainer:  19%|█▉        | 31/161 [01:28<05:58,  2.76s/it]
+PermutationExplainer explainer:  27%|██▋       | 43/161 [01:30<03:54,  1.99s/it]
+PermutationExplainer explainer:  16%|█▌        | 26/161 [01:31<07:41,  3.42s/it]
+PermutationExplainer explainer:  20%|█▉        | 32/161 [01:31<06:14,  2.90s/it]
+PermutationExplainer explainer:  27%|██▋       | 44/161 [01:32<04:01,  2.06s/it]
+PermutationExplainer explainer:  20%|██        | 33/161 [01:34<06:20,  2.97s/it]
+PermutationExplainer explainer:  28%|██▊       | 45/161 [01:34<04:08,  2.14s/it]
+PermutationExplainer explainer:  17%|█▋        | 27/161 [01:34<07:31,  3.37s/it]
+PermutationExplainer explainer:  29%|██▊       | 46/161 [01:36<04:03,  2.12s/it]
+PermutationExplainer explainer:  21%|██        | 34/161 [01:37<06:02,  2.85s/it]
+PermutationExplainer explainer:  17%|█▋        | 28/161 [01:37<07:25,  3.35s/it]
+PermutationExplainer explainer:  29%|██▉       | 47/161 [01:39<04:01,  2.12s/it]
+PermutationExplainer explainer:  22%|██▏       | 35/161 [01:40<06:09,  2.93s/it]
+PermutationExplainer explainer:  30%|██▉       | 48/161 [01:40<03:38,  1.93s/it]
+PermutationExplainer explainer:   6%|▌         | 9/161 [01:41<34:09, 13.48s/it]
+PermutationExplainer explainer:  18%|█▊        | 29/161 [01:41<07:23,  3.36s/it]
+PermutationExplainer explainer:  30%|███       | 49/161 [01:42<03:53,  2.09s/it]
+PermutationExplainer explainer:  22%|██▏       | 36/161 [01:42<05:53,  2.83s/it]
+PermutationExplainer explainer:  19%|█▊        | 30/161 [01:44<07:15,  3.32s/it]
+PermutationExplainer explainer:  31%|███       | 50/161 [01:44<03:43,  2.01s/it]
+PermutationExplainer explainer:  23%|██▎       | 37/161 [01:45<05:49,  2.82s/it]
+PermutationExplainer explainer:  32%|███▏      | 51/161 [01:47<03:50,  2.09s/it]
+PermutationExplainer explainer:  19%|█▉        | 31/161 [01:47<07:02,  3.25s/it]
+PermutationExplainer explainer:  24%|██▎       | 38/161 [01:48<05:56,  2.90s/it]
+PermutationExplainer explainer:  32%|███▏      | 52/161 [01:49<03:50,  2.12s/it]
+PermutationExplainer explainer:   3%|▎         | 5/161 [01:49<56:44, 21.82s/it]
+PermutationExplainer explainer:  20%|█▉        | 32/161 [01:50<06:57,  3.24s/it]
+PermutationExplainer explainer:  33%|███▎      | 53/161 [01:51<03:39,  2.03s/it]
+PermutationExplainer explainer:  24%|██▍       | 39/161 [01:51<05:45,  2.83s/it]
+PermutationExplainer explainer:  34%|███▎      | 54/161 [01:53<03:35,  2.01s/it]
+PermutationExplainer explainer:  20%|██        | 33/161 [01:54<07:01,  3.29s/it]
+PermutationExplainer explainer:  25%|██▍       | 40/161 [01:54<05:47,  2.87s/it]
+PermutationExplainer explainer:   6%|▌         | 10/161 [01:54<33:34, 13.34s/it]
+PermutationExplainer explainer:  34%|███▍      | 55/161 [01:54<03:29,  1.98s/it]
+PermutationExplainer explainer:  35%|███▍      | 56/161 [01:57<03:46,  2.16s/it]
+PermutationExplainer explainer:  25%|██▌       | 41/161 [01:57<05:50,  2.92s/it]
+PermutationExplainer explainer:  21%|██        | 34/161 [01:57<06:52,  3.25s/it]
+PermutationExplainer explainer:  35%|███▌      | 57/161 [01:59<03:28,  2.01s/it]
+PermutationExplainer explainer:  26%|██▌       | 42/161 [02:00<05:36,  2.83s/it]
+PermutationExplainer explainer:  22%|██▏       | 35/161 [02:00<06:59,  3.33s/it]
+PermutationExplainer explainer:  36%|███▌      | 58/161 [02:01<03:26,  2.01s/it]
+PermutationExplainer explainer:  27%|██▋       | 43/161 [02:02<05:35,  2.84s/it]
+PermutationExplainer explainer:  37%|███▋      | 59/161 [02:03<03:37,  2.13s/it]
+PermutationExplainer explainer:  22%|██▏       | 36/161 [02:04<06:55,  3.32s/it]
+PermutationExplainer explainer:  37%|███▋      | 60/161 [02:05<03:26,  2.05s/it]
+PermutationExplainer explainer:  27%|██▋       | 44/161 [02:05<05:30,  2.83s/it]
+PermutationExplainer explainer:  23%|██▎       | 37/161 [02:07<06:53,  3.33s/it]
+PermutationExplainer explainer:  38%|███▊      | 61/161 [02:07<03:35,  2.15s/it]
+PermutationExplainer explainer:   7%|▋         | 11/161 [02:08<33:41, 13.48s/it]
+PermutationExplainer explainer:  28%|██▊       | 45/161 [02:08<05:31,  2.86s/it]
+PermutationExplainer explainer:  39%|███▊      | 62/161 [02:09<03:32,  2.14s/it]
+PermutationExplainer explainer:  24%|██▎       | 38/161 [02:10<06:39,  3.25s/it]
+PermutationExplainer explainer:  29%|██▊       | 46/161 [02:11<05:21,  2.79s/it]
+PermutationExplainer explainer:  39%|███▉      | 63/161 [02:11<03:23,  2.08s/it]
+PermutationExplainer explainer:  40%|███▉      | 64/161 [02:14<03:21,  2.08s/it]
+PermutationExplainer explainer:  24%|██▍       | 39/161 [02:14<06:50,  3.36s/it]
+PermutationExplainer explainer:  29%|██▉       | 47/161 [02:14<05:28,  2.89s/it]
+PermutationExplainer explainer:  40%|████      | 65/161 [02:16<03:17,  2.06s/it]
+PermutationExplainer explainer:  30%|██▉       | 48/161 [02:16<05:10,  2.75s/it]
+PermutationExplainer explainer:  25%|██▍       | 40/161 [02:17<06:40,  3.31s/it]
+PermutationExplainer explainer:  41%|████      | 66/161 [02:18<03:20,  2.11s/it]
+PermutationExplainer explainer:   4%|▎         | 6/161 [02:17<1:02:00, 24.00s/it]
+PermutationExplainer explainer:  30%|███       | 49/161 [02:20<05:21,  2.87s/it]
+PermutationExplainer explainer:  42%|████▏     | 67/161 [02:20<03:12,  2.05s/it]
+PermutationExplainer explainer:  25%|██▌       | 41/161 [02:20<06:40,  3.34s/it]
+PermutationExplainer explainer:   7%|▋         | 12/161 [02:21<32:57, 13.27s/it]
+PermutationExplainer explainer:  42%|████▏     | 68/161 [02:22<03:09,  2.04s/it]
+PermutationExplainer explainer:  31%|███       | 50/161 [02:22<05:09,  2.79s/it]
+PermutationExplainer explainer:  43%|████▎     | 69/161 [02:24<03:09,  2.06s/it]
+PermutationExplainer explainer:  26%|██▌       | 42/161 [02:24<06:50,  3.45s/it]
+PermutationExplainer explainer:  32%|███▏      | 51/161 [02:25<05:17,  2.89s/it]
+PermutationExplainer explainer:  43%|████▎     | 70/161 [02:26<03:07,  2.06s/it]
+PermutationExplainer explainer:  27%|██▋       | 43/161 [02:27<06:47,  3.46s/it]
+PermutationExplainer explainer:  44%|████▍     | 71/161 [02:28<03:02,  2.03s/it]
+PermutationExplainer explainer:  32%|███▏      | 52/161 [02:28<05:01,  2.76s/it]
+PermutationExplainer explainer:  45%|████▍     | 72/161 [02:30<03:07,  2.11s/it]
+PermutationExplainer explainer:  33%|███▎      | 53/161 [02:31<05:10,  2.88s/it]
+PermutationExplainer explainer:  27%|██▋       | 44/161 [02:31<06:37,  3.40s/it]
+PermutationExplainer explainer:  45%|████▌     | 73/161 [02:32<03:02,  2.07s/it]
+PermutationExplainer explainer:  34%|███▎      | 54/161 [02:33<04:59,  2.80s/it]
+PermutationExplainer explainer:  46%|████▌     | 74/161 [02:34<02:57,  2.04s/it]
+PermutationExplainer explainer:  28%|██▊       | 45/161 [02:34<06:35,  3.41s/it]
+PermutationExplainer explainer:   8%|▊         | 13/161 [02:35<33:32, 13.60s/it]
+PermutationExplainer explainer:  47%|████▋     | 75/161 [02:36<02:55,  2.04s/it]
+PermutationExplainer explainer:  34%|███▍      | 55/161 [02:36<04:56,  2.80s/it]
+PermutationExplainer explainer:  29%|██▊       | 46/161 [02:38<06:38,  3.47s/it]
+PermutationExplainer explainer:  47%|████▋     | 76/161 [02:38<02:53,  2.04s/it]
+PermutationExplainer explainer:  35%|███▍      | 56/161 [02:39<04:51,  2.77s/it]
+PermutationExplainer explainer:  48%|████▊     | 77/161 [02:41<03:00,  2.15s/it]
+PermutationExplainer explainer:  29%|██▉       | 47/161 [02:41<06:39,  3.51s/it]
+PermutationExplainer explainer:  35%|███▌      | 57/161 [02:42<04:55,  2.84s/it]
+PermutationExplainer explainer:  48%|████▊     | 78/161 [02:43<02:56,  2.13s/it]
+PermutationExplainer explainer:  49%|████▉     | 79/161 [02:44<02:38,  1.93s/it]
+PermutationExplainer explainer:  36%|███▌      | 58/161 [02:44<04:26,  2.59s/it]
+PermutationExplainer explainer:   4%|▍         | 7/161 [02:44<1:03:39, 24.80s/it]
+PermutationExplainer explainer:  30%|██▉       | 48/161 [02:45<06:32,  3.47s/it]
+PermutationExplainer explainer:  50%|████▉     | 80/161 [02:46<02:37,  1.94s/it]
+PermutationExplainer explainer:  37%|███▋      | 59/161 [02:47<04:36,  2.71s/it]
+PermutationExplainer explainer:  50%|█████     | 81/161 [02:48<02:45,  2.07s/it]
+PermutationExplainer explainer:  30%|███       | 49/161 [02:48<06:25,  3.44s/it]
+PermutationExplainer explainer:   9%|▊         | 14/161 [02:50<34:21, 14.02s/it]
+PermutationExplainer explainer:  37%|███▋      | 60/161 [02:50<04:49,  2.87s/it]
+PermutationExplainer explainer:  51%|█████     | 82/161 [02:50<02:41,  2.05s/it]
+PermutationExplainer explainer:  31%|███       | 50/161 [02:51<06:22,  3.45s/it]
+PermutationExplainer explainer:  52%|█████▏    | 83/161 [02:53<02:47,  2.15s/it]
+PermutationExplainer explainer:  38%|███▊      | 61/161 [02:53<04:38,  2.79s/it]
+PermutationExplainer explainer:  52%|█████▏    | 84/161 [02:55<02:43,  2.12s/it]
+PermutationExplainer explainer:  32%|███▏      | 51/161 [02:55<06:20,  3.46s/it]
+PermutationExplainer explainer:  39%|███▊      | 62/161 [02:56<04:42,  2.85s/it]
+PermutationExplainer explainer:  53%|█████▎    | 85/161 [02:56<02:30,  1.98s/it]
+PermutationExplainer explainer:  39%|███▉      | 63/161 [02:59<04:35,  2.81s/it]
+PermutationExplainer explainer:  32%|███▏      | 52/161 [02:58<06:10,  3.40s/it]
+PermutationExplainer explainer:  53%|█████▎    | 86/161 [02:59<02:33,  2.04s/it]
+PermutationExplainer explainer:  54%|█████▍    | 87/161 [03:01<02:40,  2.17s/it]
+PermutationExplainer explainer:  40%|███▉      | 64/161 [03:01<04:30,  2.79s/it]
+PermutationExplainer explainer:  33%|███▎      | 53/161 [03:03<06:40,  3.71s/it]
+PermutationExplainer explainer:  55%|█████▍    | 88/161 [03:03<02:33,  2.10s/it]
+PermutationExplainer explainer:  40%|████      | 65/161 [03:04<04:39,  2.92s/it]
+PermutationExplainer explainer:  55%|█████▌    | 89/161 [03:05<02:29,  2.07s/it]
+PermutationExplainer explainer:  34%|███▎      | 54/161 [03:06<06:23,  3.59s/it]
+PermutationExplainer explainer:   9%|▉         | 15/161 [03:07<36:11, 14.87s/it]
+PermutationExplainer explainer:  56%|█████▌    | 90/161 [03:07<02:32,  2.14s/it]
+PermutationExplainer explainer:  41%|████      | 66/161 [03:07<04:36,  2.91s/it]
+PermutationExplainer explainer:   5%|▍         | 8/161 [03:08<1:02:48, 24.63s/it]
+PermutationExplainer explainer:  57%|█████▋    | 91/161 [03:09<02:17,  1.97s/it]
+PermutationExplainer explainer:  42%|████▏     | 67/161 [03:10<04:21,  2.78s/it]
+PermutationExplainer explainer:  34%|███▍      | 55/161 [03:10<06:20,  3.59s/it]
+PermutationExplainer explainer:  57%|█████▋    | 92/161 [03:11<02:17,  2.00s/it]
+PermutationExplainer explainer:  42%|████▏     | 68/161 [03:12<04:14,  2.74s/it]
+PermutationExplainer explainer:  58%|█████▊    | 93/161 [03:13<02:16,  2.01s/it]
+PermutationExplainer explainer:  35%|███▍      | 56/161 [03:13<06:15,  3.58s/it]
+PermutationExplainer explainer:  58%|█████▊    | 94/161 [03:15<02:13,  1.99s/it]
+PermutationExplainer explainer:  43%|████▎     | 69/161 [03:15<04:16,  2.78s/it]
+PermutationExplainer explainer:  35%|███▌      | 57/161 [03:17<06:14,  3.61s/it]
+PermutationExplainer explainer:  59%|█████▉    | 95/161 [03:17<02:16,  2.06s/it]
+PermutationExplainer explainer:  43%|████▎     | 70/161 [03:18<04:09,  2.74s/it]
+PermutationExplainer explainer:  60%|█████▉    | 96/161 [03:19<02:11,  2.02s/it]
+PermutationExplainer explainer:  10%|▉         | 16/161 [03:20<34:51, 14.43s/it]
+PermutationExplainer explainer:  36%|███▌      | 58/161 [03:20<06:06,  3.56s/it]
+PermutationExplainer explainer:  44%|████▍     | 71/161 [03:21<04:15,  2.83s/it]
+PermutationExplainer explainer:  60%|██████    | 97/161 [03:21<02:11,  2.06s/it]
+PermutationExplainer explainer:  61%|██████    | 98/161 [03:23<02:07,  2.03s/it]
+PermutationExplainer explainer:  45%|████▍     | 72/161 [03:24<04:06,  2.77s/it]
+PermutationExplainer explainer:  37%|███▋      | 59/161 [03:25<06:27,  3.80s/it]
+PermutationExplainer explainer:  61%|██████▏   | 99/161 [03:25<02:09,  2.08s/it]
+PermutationExplainer explainer:  45%|████▌     | 73/161 [03:26<04:02,  2.76s/it]
+PermutationExplainer explainer:  62%|██████▏   | 100/161 [03:28<02:06,  2.07s/it]
+PermutationExplainer explainer:  37%|███▋      | 60/161 [03:28<06:15,  3.72s/it]
+PermutationExplainer explainer:  46%|████▌     | 74/161 [03:29<04:07,  2.84s/it]
+PermutationExplainer explainer:  63%|██████▎   | 101/161 [03:30<02:03,  2.06s/it]
+PermutationExplainer explainer:  38%|███▊      | 61/161 [03:31<05:51,  3.52s/it]
+PermutationExplainer explainer:  63%|██████▎   | 102/161 [03:32<02:08,  2.18s/it]
+PermutationExplainer explainer:  47%|████▋     | 75/161 [03:32<03:58,  2.77s/it]
+PermutationExplainer explainer:  64%|██████▍   | 103/161 [03:34<01:57,  2.02s/it]
+PermutationExplainer explainer:   6%|▌         | 9/161 [03:33<1:03:11, 24.94s/it]
+PermutationExplainer explainer:  39%|███▊      | 62/161 [03:35<05:45,  3.49s/it]
+PermutationExplainer explainer:  47%|████▋     | 76/161 [03:35<03:58,  2.81s/it]
+PermutationExplainer explainer:  11%|█         | 17/161 [03:35<35:16, 14.70s/it]
+PermutationExplainer explainer:  65%|██████▍   | 104/161 [03:36<01:53,  1.98s/it]
+PermutationExplainer explainer:  65%|██████▌   | 105/161 [03:38<01:53,  2.02s/it]
+PermutationExplainer explainer:  48%|████▊     | 77/161 [03:38<04:02,  2.88s/it]
+PermutationExplainer explainer:  39%|███▉      | 63/161 [03:38<05:42,  3.50s/it]
+PermutationExplainer explainer:  66%|██████▌   | 106/161 [03:40<01:56,  2.13s/it]
+PermutationExplainer explainer:  48%|████▊     | 78/161 [03:41<03:49,  2.77s/it]
+PermutationExplainer explainer:  40%|███▉      | 64/161 [03:42<05:40,  3.51s/it]
+PermutationExplainer explainer:  66%|██████▋   | 107/161 [03:42<01:53,  2.10s/it]
+PermutationExplainer explainer:  49%|████▉     | 79/161 [03:44<03:53,  2.84s/it]
+PermutationExplainer explainer:  67%|██████▋   | 108/161 [03:44<01:50,  2.09s/it]
+PermutationExplainer explainer:  40%|████      | 65/161 [03:45<05:34,  3.48s/it]
+PermutationExplainer explainer:  68%|██████▊   | 109/161 [03:46<01:51,  2.15s/it]
+PermutationExplainer explainer:  50%|████▉     | 80/161 [03:46<03:51,  2.85s/it]
+PermutationExplainer explainer:  68%|██████▊   | 110/161 [03:48<01:48,  2.12s/it]
+PermutationExplainer explainer:  41%|████      | 66/161 [03:49<05:31,  3.49s/it]
+PermutationExplainer explainer:  50%|█████     | 81/161 [03:49<03:40,  2.76s/it]
+PermutationExplainer explainer:  69%|██████▉   | 111/161 [03:50<01:43,  2.07s/it]
+PermutationExplainer explainer:  51%|█████     | 82/161 [03:52<03:41,  2.80s/it]
+PermutationExplainer explainer:  42%|████▏     | 67/161 [03:52<05:26,  3.47s/it]
+PermutationExplainer explainer:  70%|██████▉   | 112/161 [03:52<01:40,  2.05s/it]
+PermutationExplainer explainer:  11%|█         | 18/161 [03:53<37:20, 15.67s/it]
+PermutationExplainer explainer:  70%|███████   | 113/161 [03:54<01:37,  2.04s/it]
+PermutationExplainer explainer:  52%|█████▏    | 83/161 [03:54<03:32,  2.72s/it]
+PermutationExplainer explainer:  42%|████▏     | 68/161 [03:55<05:21,  3.45s/it]
+PermutationExplainer explainer:  71%|███████   | 114/161 [03:56<01:34,  2.01s/it]
+PermutationExplainer explainer:  52%|█████▏    | 84/161 [03:57<03:34,  2.79s/it]
+PermutationExplainer explainer:  71%|███████▏  | 115/161 [03:59<01:36,  2.09s/it]
+PermutationExplainer explainer:   6%|▌         | 10/161 [03:58<1:02:14, 24.73s/it]
+PermutationExplainer explainer:  43%|████▎     | 69/161 [03:59<05:17,  3.45s/it]
+PermutationExplainer explainer:  53%|█████▎    | 85/161 [04:00<03:34,  2.82s/it]
+PermutationExplainer explainer:  72%|███████▏  | 116/161 [04:00<01:28,  1.98s/it]
+PermutationExplainer explainer:  43%|████▎     | 70/161 [04:02<05:10,  3.41s/it]
+PermutationExplainer explainer:  73%|███████▎  | 117/161 [04:03<01:30,  2.05s/it]
+PermutationExplainer explainer:  53%|█████▎    | 86/161 [04:03<03:31,  2.82s/it]
+PermutationExplainer explainer:  73%|███████▎  | 118/161 [04:05<01:26,  2.02s/it]
+PermutationExplainer explainer:  44%|████▍     | 71/161 [04:05<05:03,  3.38s/it]
+PermutationExplainer explainer:  54%|█████▍    | 87/161 [04:06<03:27,  2.80s/it]
+PermutationExplainer explainer:  12%|█▏        | 19/161 [04:07<35:27, 14.98s/it]
+PermutationExplainer explainer:  74%|███████▍  | 119/161 [04:07<01:34,  2.26s/it]
+PermutationExplainer explainer:  55%|█████▍    | 88/161 [04:09<03:29,  2.86s/it]
+PermutationExplainer explainer:  45%|████▍     | 72/161 [04:09<05:03,  3.41s/it]
+PermutationExplainer explainer:  75%|███████▍  | 120/161 [04:09<01:29,  2.18s/it]
+PermutationExplainer explainer:  75%|███████▌  | 121/161 [04:11<01:24,  2.11s/it]
+PermutationExplainer explainer:  55%|█████▌    | 89/161 [04:11<03:18,  2.75s/it]
+PermutationExplainer explainer:  45%|████▌     | 73/161 [04:12<05:01,  3.43s/it]
+PermutationExplainer explainer:  76%|███████▌  | 122/161 [04:13<01:21,  2.09s/it]
+PermutationExplainer explainer:  56%|█████▌    | 90/161 [04:14<03:17,  2.78s/it]
+PermutationExplainer explainer:  76%|███████▋  | 123/161 [04:15<01:17,  2.04s/it]
+PermutationExplainer explainer:  46%|████▌     | 74/161 [04:16<04:58,  3.43s/it]
+PermutationExplainer explainer:  57%|█████▋    | 91/161 [04:17<03:16,  2.81s/it]
+PermutationExplainer explainer:  77%|███████▋  | 124/161 [04:18<01:18,  2.13s/it]
+PermutationExplainer explainer:  78%|███████▊  | 125/161 [04:20<01:17,  2.14s/it]
+PermutationExplainer explainer:  47%|████▋     | 75/161 [04:19<04:57,  3.46s/it]
+PermutationExplainer explainer:  12%|█▏        | 20/161 [04:20<33:46, 14.37s/it]
+PermutationExplainer explainer:  57%|█████▋    | 92/161 [04:20<03:19,  2.89s/it]
+PermutationExplainer explainer:  78%|███████▊  | 126/161 [04:22<01:11,  2.05s/it]
+PermutationExplainer explainer:  58%|█████▊    | 93/161 [04:23<03:14,  2.87s/it]
+PermutationExplainer explainer:  47%|████▋     | 76/161 [04:23<04:49,  3.40s/it]
+PermutationExplainer explainer:  79%|███████▉  | 127/161 [04:24<01:13,  2.15s/it]
+PermutationExplainer explainer:   7%|▋         | 11/161 [04:23<1:02:16, 24.91s/it]
+PermutationExplainer explainer:  58%|█████▊    | 94/161 [04:26<03:13,  2.89s/it]
+PermutationExplainer explainer:  80%|███████▉  | 128/161 [04:26<01:09,  2.09s/it]
+PermutationExplainer explainer:  48%|████▊     | 77/161 [04:26<04:45,  3.40s/it]
+PermutationExplainer explainer:  80%|████████  | 129/161 [04:28<01:06,  2.08s/it]
+PermutationExplainer explainer:  59%|█████▉    | 95/161 [04:28<03:04,  2.80s/it]
+PermutationExplainer explainer:  48%|████▊     | 78/161 [04:30<04:47,  3.47s/it]
+PermutationExplainer explainer:  81%|████████  | 130/161 [04:30<01:07,  2.19s/it]
+PermutationExplainer explainer:  60%|█████▉    | 96/161 [04:31<03:06,  2.86s/it]
+PermutationExplainer explainer:  81%|████████▏ | 131/161 [04:32<01:04,  2.14s/it]
+PermutationExplainer explainer:  13%|█▎        | 21/161 [04:33<32:36, 13.97s/it]
+PermutationExplainer explainer:  49%|████▉     | 79/161 [04:33<04:38,  3.40s/it]
+PermutationExplainer explainer:  60%|██████    | 97/161 [04:34<03:02,  2.86s/it]
+PermutationExplainer explainer:  82%|████████▏ | 132/161 [04:34<00:59,  2.07s/it]
+PermutationExplainer explainer:  83%|████████▎ | 133/161 [04:37<01:00,  2.15s/it]
+PermutationExplainer explainer:  50%|████▉     | 80/161 [04:36<04:36,  3.41s/it]
+PermutationExplainer explainer:  61%|██████    | 98/161 [04:37<03:05,  2.94s/it]
+PermutationExplainer explainer:  83%|████████▎ | 134/161 [04:39<01:00,  2.22s/it]
+PermutationExplainer explainer:  61%|██████▏   | 99/161 [04:41<03:05,  2.99s/it]
+PermutationExplainer explainer:  50%|█████     | 81/161 [04:41<04:50,  3.63s/it]
+PermutationExplainer explainer:  84%|████████▍ | 135/161 [04:41<00:57,  2.21s/it]
+PermutationExplainer explainer:  84%|████████▍ | 136/161 [04:43<00:50,  2.03s/it]
+PermutationExplainer explainer:  62%|██████▏   | 100/161 [04:43<02:50,  2.79s/it]
+PermutationExplainer explainer:  51%|█████     | 82/161 [04:44<04:38,  3.52s/it]
+PermutationExplainer explainer:  85%|████████▌ | 137/161 [04:45<00:51,  2.13s/it]
+PermutationExplainer explainer:  63%|██████▎   | 101/161 [04:46<02:53,  2.90s/it]
+PermutationExplainer explainer:  86%|████████▌ | 138/161 [04:47<00:49,  2.15s/it]
+PermutationExplainer explainer:  52%|█████▏    | 83/161 [04:47<04:30,  3.47s/it]
+PermutationExplainer explainer:  63%|██████▎   | 102/161 [04:49<02:44,  2.78s/it]
+PermutationExplainer explainer:   7%|▋         | 12/161 [04:48<1:01:54, 24.93s/it]
+PermutationExplainer explainer:  86%|████████▋ | 139/161 [04:50<00:43,  2.00s/it]
+PermutationExplainer explainer:  52%|█████▏    | 84/161 [04:50<04:24,  3.44s/it]
+PermutationExplainer explainer:  87%|████████▋ | 140/161 [04:51<00:43,  2.09s/it]
+PermutationExplainer explainer:  64%|██████▍   | 103/161 [04:51<02:42,  2.80s/it]
+PermutationExplainer explainer:  14%|█▎        | 22/161 [04:51<35:35, 15.37s/it]
+PermutationExplainer explainer:  88%|████████▊ | 141/161 [04:53<00:40,  2.03s/it]
+PermutationExplainer explainer:  53%|█████▎    | 85/161 [04:54<04:18,  3.40s/it]
+PermutationExplainer explainer:  65%|██████▍   | 104/161 [04:55<02:46,  2.92s/it]
+PermutationExplainer explainer:  88%|████████▊ | 142/161 [04:56<00:40,  2.14s/it]
+PermutationExplainer explainer:  65%|██████▌   | 105/161 [04:57<02:32,  2.73s/it]
+PermutationExplainer explainer:  89%|████████▉ | 143/161 [04:58<00:37,  2.09s/it]
+PermutationExplainer explainer:  53%|█████▎    | 86/161 [04:57<04:18,  3.45s/it]
+PermutationExplainer explainer:  89%|████████▉ | 144/161 [04:59<00:33,  1.97s/it]
+PermutationExplainer explainer:  66%|██████▌   | 106/161 [05:00<02:33,  2.80s/it]
+PermutationExplainer explainer:  54%|█████▍    | 87/161 [05:01<04:17,  3.48s/it]
+PermutationExplainer explainer:  90%|█████████ | 145/161 [05:02<00:33,  2.10s/it]
+PermutationExplainer explainer:  66%|██████▋   | 107/161 [05:03<02:34,  2.85s/it]
+PermutationExplainer explainer:  91%|█████████ | 146/161 [05:04<00:30,  2.06s/it]
+PermutationExplainer explainer:  55%|█████▍    | 88/161 [05:04<04:11,  3.45s/it]
+PermutationExplainer explainer:  14%|█▍        | 23/161 [05:05<34:15, 14.90s/it]
+PermutationExplainer explainer:  91%|█████████▏| 147/161 [05:06<00:28,  2.05s/it]
+PermutationExplainer explainer:  67%|██████▋   | 108/161 [05:06<02:32,  2.88s/it]
+PermutationExplainer explainer:  55%|█████▌    | 89/161 [05:08<04:04,  3.40s/it]
+PermutationExplainer explainer:  92%|█████████▏| 148/161 [05:08<00:27,  2.10s/it]
+PermutationExplainer explainer:  68%|██████▊   | 109/161 [05:09<02:31,  2.91s/it]
+PermutationExplainer explainer:  93%|█████████▎| 149/161 [05:10<00:25,  2.13s/it]
+PermutationExplainer explainer:  68%|██████▊   | 110/161 [05:12<02:33,  3.02s/it]
+PermutationExplainer explainer:  93%|█████████▎| 150/161 [05:12<00:23,  2.16s/it]
+PermutationExplainer explainer:  56%|█████▌    | 90/161 [05:12<04:26,  3.76s/it]
+PermutationExplainer explainer:  94%|█████████▍| 151/161 [05:14<00:21,  2.11s/it]
+PermutationExplainer explainer:  69%|██████▉   | 111/161 [05:14<02:22,  2.84s/it]
+PermutationExplainer explainer:   8%|▊         | 13/161 [05:14<1:02:11, 25.21s/it]
+PermutationExplainer explainer:  57%|█████▋    | 91/161 [05:15<04:12,  3.60s/it]
+PermutationExplainer explainer:  94%|█████████▍| 152/161 [05:16<00:18,  2.05s/it]
+PermutationExplainer explainer:  70%|██████▉   | 112/161 [05:17<02:20,  2.87s/it]
+PermutationExplainer explainer:  95%|█████████▌| 153/161 [05:18<00:16,  2.02s/it]
+PermutationExplainer explainer:  57%|█████▋    | 92/161 [05:19<04:00,  3.48s/it]
+PermutationExplainer explainer:  15%|█▍        | 24/161 [05:19<33:16, 14.58s/it]
+PermutationExplainer explainer:  96%|█████████▌| 154/161 [05:20<00:14,  2.02s/it]
+PermutationExplainer explainer:  70%|███████   | 113/161 [05:20<02:17,  2.87s/it]
+PermutationExplainer explainer:  96%|█████████▋| 155/161 [05:23<00:13,  2.18s/it]
+PermutationExplainer explainer:  58%|█████▊    | 93/161 [05:23<04:15,  3.75s/it]
+PermutationExplainer explainer:  71%|███████   | 114/161 [05:23<02:19,  2.96s/it]
+PermutationExplainer explainer:  97%|█████████▋| 156/161 [05:25<00:10,  2.13s/it]
+PermutationExplainer explainer:  71%|███████▏  | 115/161 [05:26<02:09,  2.82s/it]
+PermutationExplainer explainer:  58%|█████▊    | 94/161 [05:26<04:02,  3.62s/it]
+PermutationExplainer explainer:  98%|█████████▊| 157/161 [05:27<00:08,  2.06s/it]
+PermutationExplainer explainer:  98%|█████████▊| 158/161 [05:29<00:06,  2.01s/it]
+PermutationExplainer explainer:  72%|███████▏  | 116/161 [05:29<02:10,  2.91s/it]
+PermutationExplainer explainer:  59%|█████▉    | 95/161 [05:30<03:56,  3.58s/it]
+PermutationExplainer explainer:  99%|█████████▉| 159/161 [05:31<00:04,  2.03s/it]
+PermutationExplainer explainer:  73%|███████▎  | 117/161 [05:32<02:04,  2.83s/it]
+PermutationExplainer explainer:  99%|█████████▉| 160/161 [05:33<00:02,  2.14s/it]
+PermutationExplainer explainer:  60%|█████▉    | 96/161 [05:33<03:51,  3.55s/it]
+PermutationExplainer explainer:  73%|███████▎  | 118/161 [05:35<02:07,  2.97s/it]
+PermutationExplainer explainer: 100%|██████████| 161/161 [05:35<00:00,  2.08s/it]
+PermutationExplainer explainer: 162it [05:37,  2.07s/it]                         
+PermutationExplainer explainer: 162it [05:37,  2.14s/it]
+2026-04-29 21:05:45,067 - INFO -   Logistic SHAP 值计算完成，耗时 338.1 秒。
+
+PermutationExplainer explainer:  74%|███████▍  | 119/161 [05:38<02:05,  3.00s/it]
+PermutationExplainer explainer:  60%|██████    | 97/161 [05:38<04:07,  3.87s/it]
+PermutationExplainer explainer:  16%|█▌        | 25/161 [05:38<36:12, 15.98s/it]
+PermutationExplainer explainer:  75%|███████▍  | 120/161 [05:40<01:52,  2.75s/it]
+PermutationExplainer explainer:  61%|██████    | 98/161 [05:41<03:53,  3.71s/it]
+PermutationExplainer explainer:   9%|▊         | 14/161 [05:41<1:03:11, 25.79s/it]
+PermutationExplainer explainer:  75%|███████▌  | 121/161 [05:43<01:56,  2.92s/it]
+PermutationExplainer explainer:  61%|██████▏   | 99/161 [05:45<03:44,  3.63s/it]
+PermutationExplainer explainer:  76%|███████▌  | 122/161 [05:46<01:49,  2.81s/it]
+PermutationExplainer explainer:  62%|██████▏   | 100/161 [05:48<03:38,  3.58s/it]
+PermutationExplainer explainer:  76%|███████▋  | 123/161 [05:49<01:48,  2.87s/it]
+PermutationExplainer explainer:  77%|███████▋  | 124/161 [05:51<01:38,  2.67s/it]
+PermutationExplainer explainer:  63%|██████▎   | 101/161 [05:53<03:56,  3.94s/it]
+PermutationExplainer explainer:  78%|███████▊  | 125/161 [05:54<01:38,  2.73s/it]
+PermutationExplainer explainer:  63%|██████▎   | 102/161 [05:56<03:38,  3.71s/it]
+PermutationExplainer explainer:  78%|███████▊  | 126/161 [05:57<01:36,  2.76s/it]
+PermutationExplainer explainer:  16%|█▌        | 26/161 [05:58<38:24, 17.07s/it]
+PermutationExplainer explainer:  79%|███████▉  | 127/161 [06:00<01:34,  2.77s/it]
+PermutationExplainer explainer:  64%|██████▍   | 103/161 [05:59<03:29,  3.60s/it]
+PermutationExplainer explainer:  80%|███████▉  | 128/161 [06:03<01:34,  2.86s/it]
+PermutationExplainer explainer:  65%|██████▍   | 104/161 [06:03<03:23,  3.57s/it]
+PermutationExplainer explainer:  80%|████████  | 129/161 [06:06<01:32,  2.89s/it]
+PermutationExplainer explainer:  65%|██████▌   | 105/161 [06:06<03:18,  3.55s/it]
+PermutationExplainer explainer:  81%|████████  | 130/161 [06:08<01:27,  2.81s/it]
+PermutationExplainer explainer:   9%|▉         | 15/161 [06:08<1:03:33, 26.12s/it]
+PermutationExplainer explainer:  66%|██████▌   | 106/161 [06:10<03:15,  3.55s/it]
+PermutationExplainer explainer:  81%|████████▏ | 131/161 [06:11<01:21,  2.71s/it]
+PermutationExplainer explainer:  66%|██████▋   | 107/161 [06:13<03:08,  3.49s/it]
+PermutationExplainer explainer:  82%|████████▏ | 132/161 [06:14<01:19,  2.76s/it]
+PermutationExplainer explainer:  17%|█▋        | 27/161 [06:15<38:13, 17.12s/it]
+PermutationExplainer explainer:  67%|██████▋   | 108/161 [06:16<02:59,  3.38s/it]
+PermutationExplainer explainer:  83%|████████▎ | 133/161 [06:17<01:19,  2.85s/it]
+PermutationExplainer explainer:  83%|████████▎ | 134/161 [06:19<01:14,  2.75s/it]
+PermutationExplainer explainer:  68%|██████▊   | 109/161 [06:20<02:53,  3.34s/it]
+PermutationExplainer explainer:  84%|████████▍ | 135/161 [06:22<01:14,  2.87s/it]
+PermutationExplainer explainer:  68%|██████▊   | 110/161 [06:23<02:47,  3.29s/it]
+PermutationExplainer explainer:  84%|████████▍ | 136/161 [06:26<01:13,  2.94s/it]
+PermutationExplainer explainer:  69%|██████▉   | 111/161 [06:26<02:42,  3.26s/it]
+PermutationExplainer explainer:  85%|████████▌ | 137/161 [06:28<01:08,  2.87s/it]
+PermutationExplainer explainer:  70%|██████▉   | 112/161 [06:29<02:37,  3.22s/it]
+PermutationExplainer explainer:  86%|████████▌ | 138/161 [06:31<01:05,  2.83s/it]
+PermutationExplainer explainer:  17%|█▋        | 28/161 [06:32<37:52, 17.08s/it]
+PermutationExplainer explainer:  70%|███████   | 113/161 [06:33<02:39,  3.32s/it]
+PermutationExplainer explainer:  86%|████████▋ | 139/161 [06:34<01:00,  2.75s/it]
+PermutationExplainer explainer:  10%|▉         | 16/161 [06:34<1:02:47, 25.98s/it]
+PermutationExplainer explainer:  71%|███████   | 114/161 [06:36<02:37,  3.35s/it]
+PermutationExplainer explainer:  87%|████████▋ | 140/161 [06:37<00:59,  2.81s/it]
+PermutationExplainer explainer:  88%|████████▊ | 141/161 [06:39<00:54,  2.74s/it]
+PermutationExplainer explainer:  71%|███████▏  | 115/161 [06:40<02:39,  3.47s/it]
+PermutationExplainer explainer:  88%|████████▊ | 142/161 [06:42<00:54,  2.86s/it]
+PermutationExplainer explainer:  72%|███████▏  | 116/161 [06:43<02:33,  3.41s/it]
+PermutationExplainer explainer:  89%|████████▉ | 143/161 [06:45<00:48,  2.71s/it]
+PermutationExplainer explainer:  73%|███████▎  | 117/161 [06:46<02:28,  3.37s/it]
+PermutationExplainer explainer:  89%|████████▉ | 144/161 [06:47<00:46,  2.74s/it]
+PermutationExplainer explainer:  18%|█▊        | 29/161 [06:49<37:38, 17.11s/it]
+PermutationExplainer explainer:  73%|███████▎  | 118/161 [06:50<02:24,  3.36s/it]
+PermutationExplainer explainer:  90%|█████████ | 145/161 [06:50<00:44,  2.77s/it]
+PermutationExplainer explainer:  91%|█████████ | 146/161 [06:53<00:42,  2.82s/it]
+PermutationExplainer explainer:  74%|███████▍  | 119/161 [06:53<02:19,  3.33s/it]
+PermutationExplainer explainer:  91%|█████████▏| 147/161 [06:56<00:38,  2.77s/it]
+PermutationExplainer explainer:  75%|███████▍  | 120/161 [06:56<02:16,  3.32s/it]
+PermutationExplainer explainer:  92%|█████████▏| 148/161 [06:59<00:36,  2.79s/it]
+PermutationExplainer explainer:  75%|███████▌  | 121/161 [07:00<02:14,  3.36s/it]
+PermutationExplainer explainer:  93%|█████████▎| 149/161 [07:01<00:32,  2.70s/it]
+PermutationExplainer explainer:  11%|█         | 17/161 [07:00<1:02:48, 26.17s/it]2026-04-29 21:07:09,223 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/Logistic/Logistic_shap_summary.csv
+
+PermutationExplainer explainer:  76%|███████▌  | 122/161 [07:03<02:12,  3.40s/it]
+PermutationExplainer explainer:  93%|█████████▎| 150/161 [07:04<00:30,  2.78s/it]
+PermutationExplainer explainer:  19%|█▊        | 30/161 [07:05<36:09, 16.56s/it]
+PermutationExplainer explainer:  94%|█████████▍| 151/161 [07:07<00:28,  2.81s/it]
+PermutationExplainer explainer:  76%|███████▋  | 123/161 [07:07<02:08,  3.39s/it]
+PermutationExplainer explainer:  94%|█████████▍| 152/161 [07:10<00:25,  2.85s/it]
+PermutationExplainer explainer:  77%|███████▋  | 124/161 [07:10<02:05,  3.40s/it]
+PermutationExplainer explainer:  95%|█████████▌| 153/161 [07:12<00:22,  2.75s/it]
+PermutationExplainer explainer:  78%|███████▊  | 125/161 [07:14<02:03,  3.44s/it]
+PermutationExplainer explainer:  96%|█████████▌| 154/161 [07:15<00:18,  2.70s/it]
+PermutationExplainer explainer:  78%|███████▊  | 126/161 [07:17<02:01,  3.46s/it]
+PermutationExplainer explainer:  96%|█████████▋| 155/161 [07:18<00:16,  2.79s/it]
+PermutationExplainer explainer:  79%|███████▉  | 127/161 [07:20<01:55,  3.40s/it]
+PermutationExplainer explainer:  97%|█████████▋| 156/161 [07:21<00:14,  2.91s/it]
+PermutationExplainer explainer:  19%|█▉        | 31/161 [07:21<36:01, 16.63s/it]
+PermutationExplainer explainer:  98%|█████████▊| 157/161 [07:24<00:11,  2.80s/it]
+PermutationExplainer explainer:  80%|███████▉  | 128/161 [07:24<01:53,  3.44s/it]
+PermutationExplainer explainer:  98%|█████████▊| 158/161 [07:26<00:08,  2.73s/it]
+PermutationExplainer explainer:  80%|████████  | 129/161 [07:27<01:50,  3.46s/it]
+PermutationExplainer explainer:  99%|█████████▉| 159/161 [07:29<00:05,  2.67s/it]
+PermutationExplainer explainer:  11%|█         | 18/161 [07:29<1:04:10, 26.93s/it]
+PermutationExplainer explainer:  81%|████████  | 130/161 [07:31<01:47,  3.45s/it]
+PermutationExplainer explainer:  99%|█████████▉| 160/161 [07:32<00:02,  2.73s/it]
+PermutationExplainer explainer: 100%|██████████| 161/161 [07:34<00:00,  2.69s/it]
+PermutationExplainer explainer:  81%|████████▏ | 131/161 [07:35<01:45,  3.52s/it]
+PermutationExplainer explainer: 162it [07:37,  2.66s/it]                         
+PermutationExplainer explainer: 162it [07:37,  2.88s/it]
+2026-04-29 21:07:44,899 - INFO -   NaiveBayes SHAP 值计算完成，耗时 457.9 秒。
+
+PermutationExplainer explainer:  20%|█▉        | 32/161 [07:37<35:26, 16.49s/it]
+PermutationExplainer explainer:  82%|████████▏ | 132/161 [07:38<01:42,  3.54s/it]
+PermutationExplainer explainer:  83%|████████▎ | 133/161 [07:42<01:38,  3.52s/it]
+PermutationExplainer explainer:  83%|████████▎ | 134/161 [07:45<01:31,  3.38s/it]2026-04-29 21:07:53,009 - INFO -     瀑布图已保存: ./output/shap_analysis/Logistic/Logistic_waterfall_sample105.png
+
+PermutationExplainer explainer:  84%|████████▍ | 135/161 [07:48<01:27,  3.38s/it]
+PermutationExplainer explainer:  84%|████████▍ | 136/161 [07:51<01:23,  3.33s/it]
+PermutationExplainer explainer:  12%|█▏        | 19/161 [07:53<1:01:41, 26.07s/it]
+PermutationExplainer explainer:  85%|████████▌ | 137/161 [07:55<01:21,  3.39s/it]
+PermutationExplainer explainer:  20%|██        | 33/161 [07:56<36:16, 17.00s/it]
+PermutationExplainer explainer:  86%|████████▌ | 138/161 [07:59<01:24,  3.67s/it]
+PermutationExplainer explainer:  86%|████████▋ | 139/161 [08:02<01:18,  3.56s/it]
+PermutationExplainer explainer:  87%|████████▋ | 140/161 [08:06<01:13,  3.50s/it]
+PermutationExplainer explainer:  88%|████████▊ | 141/161 [08:09<01:09,  3.47s/it]
+PermutationExplainer explainer:  21%|██        | 34/161 [08:12<35:19, 16.69s/it]
+PermutationExplainer explainer:  88%|████████▊ | 142/161 [08:13<01:05,  3.44s/it]
+PermutationExplainer explainer:  89%|████████▉ | 143/161 [08:16<00:59,  3.33s/it]
+PermutationExplainer explainer:  12%|█▏        | 20/161 [08:17<59:49, 25.45s/it]  
+PermutationExplainer explainer:  89%|████████▉ | 144/161 [08:19<00:56,  3.30s/it]
+PermutationExplainer explainer:  90%|█████████ | 145/161 [08:22<00:53,  3.32s/it]2026-04-29 21:08:31,734 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/Logistic/Logistic_force_sample105.png
+
+PermutationExplainer explainer:  91%|█████████ | 146/161 [08:26<00:53,  3.56s/it]
+PermutationExplainer explainer:  22%|██▏       | 35/161 [08:28<34:48, 16.58s/it]
+PermutationExplainer explainer:  91%|█████████▏| 147/161 [08:30<00:48,  3.46s/it]
+PermutationExplainer explainer:  92%|█████████▏| 148/161 [08:33<00:44,  3.44s/it]
+PermutationExplainer explainer:  93%|█████████▎| 149/161 [08:37<00:44,  3.70s/it]
+PermutationExplainer explainer:  93%|█████████▎| 150/161 [08:40<00:38,  3.54s/it]
+PermutationExplainer explainer:  13%|█▎        | 21/161 [08:41<58:14, 24.96s/it]
+PermutationExplainer explainer:  94%|█████████▍| 151/161 [08:44<00:34,  3.43s/it]
+PermutationExplainer explainer:  22%|██▏       | 36/161 [08:46<35:07, 16.86s/it]
+PermutationExplainer explainer:  94%|█████████▍| 152/161 [08:47<00:30,  3.38s/it]
+PermutationExplainer explainer:  95%|█████████▌| 153/161 [08:50<00:27,  3.41s/it]
+PermutationExplainer explainer:  96%|█████████▌| 154/161 [08:54<00:23,  3.34s/it]2026-04-29 21:09:02,872 - INFO -     瀑布图已保存: ./output/shap_analysis/Logistic/Logistic_waterfall_sample108.png
+
+PermutationExplainer explainer:  96%|█████████▋| 155/161 [08:57<00:20,  3.35s/it]
+PermutationExplainer explainer:  97%|█████████▋| 156/161 [09:00<00:16,  3.37s/it]
+PermutationExplainer explainer:  23%|██▎       | 37/161 [09:01<33:49, 16.36s/it]
+PermutationExplainer explainer:  98%|█████████▊| 157/161 [09:03<00:13,  3.28s/it]
+PermutationExplainer explainer:  98%|█████████▊| 158/161 [09:07<00:09,  3.31s/it]
+PermutationExplainer explainer:  99%|█████████▉| 159/161 [09:10<00:06,  3.29s/it]
+PermutationExplainer explainer:  14%|█▎        | 22/161 [09:11<1:01:39, 26.61s/it]
+PermutationExplainer explainer:  99%|█████████▉| 160/161 [09:13<00:03,  3.29s/it]
+PermutationExplainer explainer: 100%|██████████| 161/161 [09:17<00:00,  3.27s/it]2026-04-29 21:09:24,441 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_shap_summary.csv
+
+PermutationExplainer explainer:  24%|██▎       | 38/161 [09:17<33:41, 16.43s/it]
+PermutationExplainer explainer: 162it [09:20,  3.23s/it]                         
+PermutationExplainer explainer: 162it [09:20,  3.52s/it]
+2026-04-29 21:09:27,564 - INFO -   NeuralNet SHAP 值计算完成，耗时 560.2 秒。
+
+PermutationExplainer explainer:  24%|██▍       | 39/161 [09:21<25:54, 12.74s/it]2026-04-29 21:09:29,342 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/Logistic/Logistic_force_sample108.png
+
+PermutationExplainer explainer:  14%|█▍        | 23/161 [09:21<49:45, 21.64s/it]  2026-04-29 21:09:31,209 - INFO -     瀑布图已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_waterfall_sample105.png
+
+PermutationExplainer explainer:  25%|██▍       | 40/161 [09:24<19:40,  9.76s/it]
+PermutationExplainer explainer:  15%|█▍        | 24/161 [09:24<36:47, 16.11s/it]2026-04-29 21:09:33,275 - INFO -     瀑布图已保存: ./output/shap_analysis/Logistic/Logistic_waterfall_sample142.png
+
+PermutationExplainer explainer:  25%|██▌       | 41/161 [09:27<15:02,  7.52s/it]
+PermutationExplainer explainer:  26%|██▌       | 42/161 [09:28<11:31,  5.81s/it]2026-04-29 21:09:35,894 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_force_sample105.png
+
+PermutationExplainer explainer:  16%|█▌        | 25/161 [09:28<28:08, 12.41s/it]
+PermutationExplainer explainer:  27%|██▋       | 43/161 [09:30<09:06,  4.63s/it]2026-04-29 21:09:39,518 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/Logistic/Logistic_force_sample142.png
+
+PermutationExplainer explainer:  27%|██▋       | 44/161 [09:32<07:22,  3.78s/it]2026-04-29 21:09:39,882 - INFO -     瀑布图已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_waterfall_sample108.png
+2026-04-29 21:09:40,193 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/NeuralNet/NeuralNet_shap_summary.csv
+
+PermutationExplainer explainer:  16%|█▌        | 26/161 [09:32<22:14,  9.89s/it]
+PermutationExplainer explainer:  28%|██▊       | 45/161 [09:35<06:33,  3.39s/it]2026-04-29 21:09:42,846 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_force_sample108.png
+2026-04-29 21:09:43,420 - INFO -     瀑布图已保存: ./output/shap_analysis/Logistic/Logistic_waterfall_sample55.png
+
+PermutationExplainer explainer:  29%|██▊       | 46/161 [09:36<05:32,  2.89s/it]2026-04-29 21:09:44,328 - INFO -     瀑布图已保存: ./output/shap_analysis/NeuralNet/NeuralNet_waterfall_sample105.png
+
+PermutationExplainer explainer:  17%|█▋        | 27/161 [09:36<17:54,  8.02s/it]
+PermutationExplainer explainer:  29%|██▉       | 47/161 [09:38<04:55,  2.59s/it]2026-04-29 21:09:46,785 - INFO -     瀑布图已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_waterfall_sample142.png
+
+PermutationExplainer explainer:  30%|██▉       | 48/161 [09:40<04:28,  2.38s/it]
+PermutationExplainer explainer:  17%|█▋        | 28/161 [09:39<14:50,  6.69s/it]2026-04-29 21:09:48,338 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/Logistic/Logistic_force_sample55.png
+
+PermutationExplainer explainer:  30%|███       | 49/161 [09:42<04:14,  2.28s/it]2026-04-29 21:09:49,847 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NeuralNet/NeuralNet_force_sample105.png
+
+PermutationExplainer explainer:  31%|███       | 50/161 [09:44<03:54,  2.12s/it]2026-04-29 21:09:51,418 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_force_sample142.png
+
+PermutationExplainer explainer:  18%|█▊        | 29/161 [09:43<12:39,  5.75s/it]2026-04-29 21:09:52,232 - INFO -     瀑布图已保存: ./output/shap_analysis/Logistic/Logistic_waterfall_sample94.png
+
+PermutationExplainer explainer:  32%|███▏      | 51/161 [09:46<04:02,  2.21s/it]2026-04-29 21:09:53,778 - INFO -     瀑布图已保存: ./output/shap_analysis/NeuralNet/NeuralNet_waterfall_sample108.png
+
+PermutationExplainer explainer:  19%|█▊        | 30/161 [09:46<11:00,  5.04s/it]
+PermutationExplainer explainer:  32%|███▏      | 52/161 [09:48<03:56,  2.17s/it]2026-04-29 21:09:56,138 - INFO -     瀑布图已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_waterfall_sample55.png
+2026-04-29 21:09:57,422 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/Logistic/Logistic_force_sample94.png
+2026-04-29 21:09:57,430 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/Logistic/Logistic_shap_descriptions.txt
+2026-04-29 21:09:57,430 - INFO -   Logistic SHAP 分析完成
+2026-04-29 21:09:57,431 - INFO -   Logistic SHAP 分析完成。
+
+PermutationExplainer explainer:  33%|███▎      | 53/161 [09:50<03:38,  2.02s/it]
+PermutationExplainer explainer:  19%|█▉        | 31/161 [09:50<09:50,  4.54s/it]2026-04-29 21:09:58,775 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NeuralNet/NeuralNet_force_sample108.png
+
+PermutationExplainer explainer:  34%|███▎      | 54/161 [09:51<03:17,  1.85s/it]2026-04-29 21:10:00,054 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_force_sample55.png
+
+PermutationExplainer explainer:  34%|███▍      | 55/161 [09:53<03:02,  1.72s/it]
+PermutationExplainer explainer:  20%|█▉        | 32/161 [09:53<08:39,  4.03s/it]2026-04-29 21:10:01,933 - INFO -     瀑布图已保存: ./output/shap_analysis/NeuralNet/NeuralNet_waterfall_sample142.png
+
+PermutationExplainer explainer:  35%|███▍      | 56/161 [09:55<03:01,  1.72s/it]2026-04-29 21:10:03,201 - INFO -     瀑布图已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_waterfall_sample94.png
+
+PermutationExplainer explainer:  35%|███▌      | 57/161 [09:56<02:48,  1.62s/it]
+PermutationExplainer explainer:  20%|██        | 33/161 [09:56<07:56,  3.72s/it]
+PermutationExplainer explainer:  36%|███▌      | 58/161 [09:57<02:44,  1.60s/it]
+PermutationExplainer explainer:  37%|███▋      | 59/161 [09:59<02:36,  1.53s/it]2026-04-29 21:10:06,663 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NeuralNet/NeuralNet_force_sample142.png
+2026-04-29 21:10:06,842 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NaiveBayes/NaiveBayes_force_sample94.png
+2026-04-29 21:10:06,844 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/NaiveBayes/NaiveBayes_shap_descriptions.txt
+2026-04-29 21:10:06,844 - INFO -   NaiveBayes SHAP 分析完成
+2026-04-29 21:10:06,845 - INFO -   NaiveBayes SHAP 分析完成。
+
+PermutationExplainer explainer:  21%|██        | 34/161 [09:58<07:13,  3.41s/it]
+PermutationExplainer explainer:  37%|███▋      | 60/161 [10:00<02:35,  1.54s/it]
+PermutationExplainer explainer:  22%|██▏       | 35/161 [10:00<06:17,  3.00s/it]2026-04-29 21:10:09,069 - INFO -     瀑布图已保存: ./output/shap_analysis/NeuralNet/NeuralNet_waterfall_sample55.png
+
+PermutationExplainer explainer:  38%|███▊      | 61/161 [10:02<02:25,  1.46s/it]
+PermutationExplainer explainer:  39%|███▊      | 62/161 [10:03<02:16,  1.38s/it]
+PermutationExplainer explainer:  22%|██▏       | 36/161 [10:02<05:43,  2.75s/it]
+PermutationExplainer explainer:  39%|███▉      | 63/161 [10:04<02:10,  1.33s/it]2026-04-29 21:10:12,279 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NeuralNet/NeuralNet_force_sample55.png
+
+PermutationExplainer explainer:  40%|███▉      | 64/161 [10:05<02:08,  1.32s/it]
+PermutationExplainer explainer:  23%|██▎       | 37/161 [10:04<05:11,  2.51s/it]
+PermutationExplainer explainer:  40%|████      | 65/161 [10:07<02:08,  1.34s/it]2026-04-29 21:10:14,619 - INFO -     瀑布图已保存: ./output/shap_analysis/NeuralNet/NeuralNet_waterfall_sample94.png
+
+PermutationExplainer explainer:  24%|██▎       | 38/161 [10:07<04:52,  2.37s/it]
+PermutationExplainer explainer:  41%|████      | 66/161 [10:08<02:01,  1.28s/it]
+PermutationExplainer explainer:  42%|████▏     | 67/161 [10:09<01:53,  1.21s/it]
+PermutationExplainer explainer:  24%|██▍       | 39/161 [10:08<04:31,  2.22s/it]
+PermutationExplainer explainer:  42%|████▏     | 68/161 [10:10<01:50,  1.19s/it]2026-04-29 21:10:17,618 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/NeuralNet/NeuralNet_force_sample94.png
+2026-04-29 21:10:17,621 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/NeuralNet/NeuralNet_shap_descriptions.txt
+2026-04-29 21:10:17,621 - INFO -   NeuralNet SHAP 分析完成
+2026-04-29 21:10:17,621 - INFO -   NeuralNet SHAP 分析完成。
+
+PermutationExplainer explainer:  43%|████▎     | 69/161 [10:11<01:41,  1.10s/it]
+PermutationExplainer explainer:  25%|██▍       | 40/161 [10:10<04:14,  2.11s/it]
+PermutationExplainer explainer:  43%|████▎     | 70/161 [10:12<01:29,  1.01it/s]
+PermutationExplainer explainer:  44%|████▍     | 71/161 [10:13<01:24,  1.07it/s]
+PermutationExplainer explainer:  25%|██▌       | 41/161 [10:12<03:47,  1.90s/it]
+PermutationExplainer explainer:  45%|████▍     | 72/161 [10:13<01:17,  1.15it/s]
+PermutationExplainer explainer:  26%|██▌       | 42/161 [10:13<03:23,  1.71s/it]
+PermutationExplainer explainer:  45%|████▌     | 73/161 [10:14<01:14,  1.18it/s]
+PermutationExplainer explainer:  46%|████▌     | 74/161 [10:15<01:11,  1.21it/s]
+PermutationExplainer explainer:  27%|██▋       | 43/161 [10:14<03:05,  1.58s/it]
+PermutationExplainer explainer:  47%|████▋     | 75/161 [10:15<01:07,  1.28it/s]
+PermutationExplainer explainer:  47%|████▋     | 76/161 [10:16<01:09,  1.23it/s]
+PermutationExplainer explainer:  27%|██▋       | 44/161 [10:15<02:53,  1.48s/it]
+PermutationExplainer explainer:  48%|████▊     | 77/161 [10:17<01:07,  1.24it/s]
+PermutationExplainer explainer:  48%|████▊     | 78/161 [10:18<01:04,  1.30it/s]
+PermutationExplainer explainer:  28%|██▊       | 45/161 [10:17<02:52,  1.49s/it]
+PermutationExplainer explainer:  49%|████▉     | 79/161 [10:19<01:06,  1.24it/s]
+PermutationExplainer explainer:  29%|██▊       | 46/161 [10:18<02:41,  1.41s/it]
+PermutationExplainer explainer:  50%|████▉     | 80/161 [10:20<01:05,  1.23it/s]
+PermutationExplainer explainer:  50%|█████     | 81/161 [10:20<01:00,  1.31it/s]
+PermutationExplainer explainer:  29%|██▉       | 47/161 [10:19<02:36,  1.37s/it]
+PermutationExplainer explainer:  51%|█████     | 82/161 [10:21<00:59,  1.33it/s]
+PermutationExplainer explainer:  52%|█████▏    | 83/161 [10:22<00:59,  1.31it/s]
+PermutationExplainer explainer:  30%|██▉       | 48/161 [10:21<02:31,  1.34s/it]
+PermutationExplainer explainer:  52%|█████▏    | 84/161 [10:23<00:59,  1.30it/s]
+PermutationExplainer explainer:  30%|███       | 49/161 [10:22<02:30,  1.34s/it]
+PermutationExplainer explainer:  53%|█████▎    | 85/161 [10:23<00:59,  1.28it/s]
+PermutationExplainer explainer:  53%|█████▎    | 86/161 [10:24<01:01,  1.22it/s]
+PermutationExplainer explainer:  31%|███       | 50/161 [10:23<02:25,  1.31s/it]
+PermutationExplainer explainer:  54%|█████▍    | 87/161 [10:25<00:59,  1.25it/s]
+PermutationExplainer explainer:  55%|█████▍    | 88/161 [10:26<00:58,  1.25it/s]
+PermutationExplainer explainer:  32%|███▏      | 51/161 [10:25<02:30,  1.36s/it]
+PermutationExplainer explainer:  55%|█████▌    | 89/161 [10:27<00:56,  1.27it/s]
+PermutationExplainer explainer:  32%|███▏      | 52/161 [10:26<02:28,  1.36s/it]
+PermutationExplainer explainer:  56%|█████▌    | 90/161 [10:27<00:53,  1.33it/s]
+PermutationExplainer explainer:  57%|█████▋    | 91/161 [10:28<00:53,  1.30it/s]
+PermutationExplainer explainer:  33%|███▎      | 53/161 [10:27<02:21,  1.31s/it]
+PermutationExplainer explainer:  57%|█████▋    | 92/161 [10:29<00:53,  1.28it/s]
+PermutationExplainer explainer:  58%|█████▊    | 93/161 [10:30<00:50,  1.34it/s]
+PermutationExplainer explainer:  34%|███▎      | 54/161 [10:29<02:18,  1.29s/it]
+PermutationExplainer explainer:  58%|█████▊    | 94/161 [10:30<00:52,  1.28it/s]
+PermutationExplainer explainer:  34%|███▍      | 55/161 [10:30<02:16,  1.28s/it]
+PermutationExplainer explainer:  59%|█████▉    | 95/161 [10:31<00:50,  1.31it/s]
+PermutationExplainer explainer:  60%|█████▉    | 96/161 [10:32<00:50,  1.30it/s]
+PermutationExplainer explainer:  35%|███▍      | 56/161 [10:31<02:17,  1.31s/it]
+PermutationExplainer explainer:  60%|██████    | 97/161 [10:33<00:47,  1.36it/s]
+PermutationExplainer explainer:  35%|███▌      | 57/161 [10:32<02:13,  1.28s/it]
+PermutationExplainer explainer:  61%|██████    | 98/161 [10:34<00:50,  1.24it/s]
+PermutationExplainer explainer:  61%|██████▏   | 99/161 [10:34<00:49,  1.25it/s]
+PermutationExplainer explainer:  36%|███▌      | 58/161 [10:34<02:12,  1.28s/it]
+PermutationExplainer explainer:  62%|██████▏   | 100/161 [10:35<00:47,  1.29it/s]
+PermutationExplainer explainer:  63%|██████▎   | 101/161 [10:36<00:44,  1.35it/s]
+PermutationExplainer explainer:  37%|███▋      | 59/161 [10:35<02:08,  1.26s/it]
+PermutationExplainer explainer:  63%|██████▎   | 102/161 [10:36<00:43,  1.36it/s]
+PermutationExplainer explainer:  64%|██████▍   | 103/161 [10:37<00:44,  1.31it/s]
+PermutationExplainer explainer:  37%|███▋      | 60/161 [10:36<02:14,  1.33s/it]
+PermutationExplainer explainer:  65%|██████▍   | 104/161 [10:38<00:44,  1.28it/s]
+PermutationExplainer explainer:  38%|███▊      | 61/161 [10:38<02:14,  1.35s/it]
+PermutationExplainer explainer:  65%|██████▌   | 105/161 [10:39<00:45,  1.24it/s]
+PermutationExplainer explainer:  66%|██████▌   | 106/161 [10:40<00:45,  1.22it/s]
+PermutationExplainer explainer:  39%|███▊      | 62/161 [10:39<02:12,  1.34s/it]
+PermutationExplainer explainer:  66%|██████▋   | 107/161 [10:41<00:45,  1.19it/s]
+PermutationExplainer explainer:  39%|███▉      | 63/161 [10:40<02:10,  1.33s/it]
+PermutationExplainer explainer:  67%|██████▋   | 108/161 [10:42<00:45,  1.16it/s]
+PermutationExplainer explainer:  68%|██████▊   | 109/161 [10:43<00:48,  1.07it/s]
+PermutationExplainer explainer:  40%|███▉      | 64/161 [10:42<02:11,  1.36s/it]
+PermutationExplainer explainer:  68%|██████▊   | 110/161 [10:44<00:48,  1.06it/s]
+PermutationExplainer explainer:  40%|████      | 65/161 [10:43<02:12,  1.38s/it]
+PermutationExplainer explainer:  69%|██████▉   | 111/161 [10:44<00:44,  1.13it/s]
+PermutationExplainer explainer:  70%|██████▉   | 112/161 [10:45<00:42,  1.17it/s]
+PermutationExplainer explainer:  41%|████      | 66/161 [10:45<02:08,  1.35s/it]
+PermutationExplainer explainer:  70%|███████   | 113/161 [10:46<00:38,  1.24it/s]
+PermutationExplainer explainer:  71%|███████   | 114/161 [10:47<00:36,  1.28it/s]
+PermutationExplainer explainer:  42%|████▏     | 67/161 [10:46<02:04,  1.32s/it]
+PermutationExplainer explainer:  71%|███████▏  | 115/161 [10:47<00:34,  1.32it/s]
+PermutationExplainer explainer:  42%|████▏     | 68/161 [10:47<02:01,  1.31s/it]
+PermutationExplainer explainer:  72%|███████▏  | 116/161 [10:48<00:35,  1.25it/s]
+PermutationExplainer explainer:  73%|███████▎  | 117/161 [10:49<00:35,  1.25it/s]
+PermutationExplainer explainer:  43%|████▎     | 69/161 [10:48<02:02,  1.34s/it]
+PermutationExplainer explainer:  73%|███████▎  | 118/161 [10:50<00:34,  1.25it/s]
+PermutationExplainer explainer:  74%|███████▍  | 119/161 [10:51<00:33,  1.25it/s]
+PermutationExplainer explainer:  43%|████▎     | 70/161 [10:50<02:00,  1.32s/it]
+PermutationExplainer explainer:  75%|███████▍  | 120/161 [10:51<00:32,  1.25it/s]
+PermutationExplainer explainer:  44%|████▍     | 71/161 [10:51<01:59,  1.33s/it]
+PermutationExplainer explainer:  75%|███████▌  | 121/161 [10:52<00:33,  1.18it/s]
+PermutationExplainer explainer:  76%|███████▌  | 122/161 [10:53<00:31,  1.23it/s]
+PermutationExplainer explainer:  45%|████▍     | 72/161 [10:52<01:56,  1.30s/it]
+PermutationExplainer explainer:  76%|███████▋  | 123/161 [10:54<00:30,  1.25it/s]
+PermutationExplainer explainer:  77%|███████▋  | 124/161 [10:55<00:29,  1.24it/s]
+PermutationExplainer explainer:  45%|████▌     | 73/161 [10:54<01:55,  1.31s/it]
+PermutationExplainer explainer:  78%|███████▊  | 125/161 [10:56<00:29,  1.21it/s]
+PermutationExplainer explainer:  46%|████▌     | 74/161 [10:55<01:53,  1.31s/it]
+PermutationExplainer explainer:  78%|███████▊  | 126/161 [10:56<00:28,  1.24it/s]
+PermutationExplainer explainer:  79%|███████▉  | 127/161 [10:57<00:26,  1.27it/s]
+PermutationExplainer explainer:  47%|████▋     | 75/161 [10:56<01:50,  1.28s/it]
+PermutationExplainer explainer:  80%|███████▉  | 128/161 [10:58<00:28,  1.17it/s]
+PermutationExplainer explainer:  47%|████▋     | 76/161 [10:58<01:52,  1.32s/it]
+PermutationExplainer explainer:  80%|████████  | 129/161 [10:59<00:28,  1.11it/s]
+PermutationExplainer explainer:  81%|████████  | 130/161 [11:00<00:28,  1.10it/s]
+PermutationExplainer explainer:  48%|████▊     | 77/161 [10:59<01:51,  1.33s/it]
+PermutationExplainer explainer:  81%|████████▏ | 131/161 [11:01<00:25,  1.19it/s]
+PermutationExplainer explainer:  48%|████▊     | 78/161 [11:00<01:47,  1.29s/it]
+PermutationExplainer explainer:  82%|████████▏ | 132/161 [11:01<00:23,  1.21it/s]
+PermutationExplainer explainer:  83%|████████▎ | 133/161 [11:02<00:23,  1.17it/s]
+PermutationExplainer explainer:  49%|████▉     | 79/161 [11:02<01:49,  1.34s/it]
+PermutationExplainer explainer:  83%|████████▎ | 134/161 [11:03<00:22,  1.20it/s]
+PermutationExplainer explainer:  50%|████▉     | 80/161 [11:03<01:48,  1.35s/it]
+PermutationExplainer explainer:  84%|████████▍ | 135/161 [11:04<00:23,  1.13it/s]
+PermutationExplainer explainer:  84%|████████▍ | 136/161 [11:05<00:22,  1.14it/s]
+PermutationExplainer explainer:  50%|█████     | 81/161 [11:04<01:44,  1.31s/it]
+PermutationExplainer explainer:  85%|████████▌ | 137/161 [11:06<00:19,  1.21it/s]
+PermutationExplainer explainer:  86%|████████▌ | 138/161 [11:06<00:17,  1.29it/s]
+PermutationExplainer explainer:  51%|█████     | 82/161 [11:05<01:41,  1.29s/it]
+PermutationExplainer explainer:  86%|████████▋ | 139/161 [11:07<00:16,  1.30it/s]
+PermutationExplainer explainer:  52%|█████▏    | 83/161 [11:07<01:41,  1.30s/it]
+PermutationExplainer explainer:  87%|████████▋ | 140/161 [11:08<00:16,  1.27it/s]
+PermutationExplainer explainer:  88%|████████▊ | 141/161 [11:09<00:15,  1.31it/s]
+PermutationExplainer explainer:  52%|█████▏    | 84/161 [11:08<01:40,  1.30s/it]
+PermutationExplainer explainer:  88%|████████▊ | 142/161 [11:09<00:14,  1.30it/s]
+PermutationExplainer explainer:  89%|████████▉ | 143/161 [11:10<00:14,  1.27it/s]
+PermutationExplainer explainer:  53%|█████▎    | 85/161 [11:09<01:39,  1.32s/it]
+PermutationExplainer explainer:  89%|████████▉ | 144/161 [11:11<00:14,  1.20it/s]
+PermutationExplainer explainer:  53%|█████▎    | 86/161 [11:11<01:41,  1.35s/it]
+PermutationExplainer explainer:  90%|█████████ | 145/161 [11:12<00:13,  1.19it/s]
+PermutationExplainer explainer:  91%|█████████ | 146/161 [11:13<00:11,  1.27it/s]
+PermutationExplainer explainer:  54%|█████▍    | 87/161 [11:12<01:39,  1.34s/it]
+PermutationExplainer explainer:  91%|█████████▏| 147/161 [11:13<00:10,  1.32it/s]
+PermutationExplainer explainer:  92%|█████████▏| 148/161 [11:14<00:10,  1.19it/s]
+PermutationExplainer explainer:  55%|█████▍    | 88/161 [11:13<01:37,  1.33s/it]
+PermutationExplainer explainer:  93%|█████████▎| 149/161 [11:15<00:09,  1.27it/s]
+PermutationExplainer explainer:  55%|█████▌    | 89/161 [11:15<01:35,  1.32s/it]
+PermutationExplainer explainer:  93%|█████████▎| 150/161 [11:16<00:09,  1.19it/s]
+PermutationExplainer explainer:  94%|█████████▍| 151/161 [11:17<00:08,  1.24it/s]
+PermutationExplainer explainer:  56%|█████▌    | 90/161 [11:16<01:31,  1.29s/it]
+PermutationExplainer explainer:  94%|█████████▍| 152/161 [11:18<00:07,  1.16it/s]
+PermutationExplainer explainer:  57%|█████▋    | 91/161 [11:17<01:31,  1.30s/it]
+PermutationExplainer explainer:  95%|█████████▌| 153/161 [11:19<00:06,  1.24it/s]
+PermutationExplainer explainer:  96%|█████████▌| 154/161 [11:19<00:05,  1.26it/s]
+PermutationExplainer explainer:  57%|█████▋    | 92/161 [11:19<01:30,  1.32s/it]
+PermutationExplainer explainer:  96%|█████████▋| 155/161 [11:20<00:04,  1.23it/s]
+PermutationExplainer explainer:  58%|█████▊    | 93/161 [11:20<01:27,  1.28s/it]
+PermutationExplainer explainer:  97%|█████████▋| 156/161 [11:21<00:04,  1.22it/s]
+PermutationExplainer explainer:  98%|█████████▊| 157/161 [11:22<00:03,  1.22it/s]
+PermutationExplainer explainer:  58%|█████▊    | 94/161 [11:21<01:28,  1.31s/it]
+PermutationExplainer explainer:  98%|█████████▊| 158/161 [11:23<00:02,  1.21it/s]
+PermutationExplainer explainer:  99%|█████████▉| 159/161 [11:23<00:01,  1.25it/s]
+PermutationExplainer explainer:  59%|█████▉    | 95/161 [11:23<01:25,  1.30s/it]
+PermutationExplainer explainer:  99%|█████████▉| 160/161 [11:24<00:00,  1.26it/s]
+PermutationExplainer explainer: 100%|██████████| 161/161 [11:25<00:00,  1.29it/s]
+PermutationExplainer explainer:  60%|█████▉    | 96/161 [11:24<01:25,  1.31s/it]
+PermutationExplainer explainer: 162it [11:26,  1.30it/s]                         
+PermutationExplainer explainer: 162it [11:26,  4.29s/it]
+2026-04-29 21:11:33,170 - INFO -   SVM SHAP 值计算完成，耗时 686.2 秒。
+
+PermutationExplainer explainer:  60%|██████    | 97/161 [11:25<01:21,  1.28s/it]
+PermutationExplainer explainer:  61%|██████    | 98/161 [11:27<01:24,  1.34s/it]
+PermutationExplainer explainer:  61%|██████▏   | 99/161 [11:28<01:22,  1.32s/it]2026-04-29 21:11:37,391 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/SVM/SVM_shap_summary.csv
+
+PermutationExplainer explainer:  62%|██████▏   | 100/161 [11:29<01:19,  1.31s/it]
+PermutationExplainer explainer:  63%|██████▎   | 101/161 [11:30<01:15,  1.26s/it]2026-04-29 21:11:38,986 - INFO -     瀑布图已保存: ./output/shap_analysis/SVM/SVM_waterfall_sample105.png
+
+PermutationExplainer explainer:  63%|██████▎   | 102/161 [11:32<01:14,  1.27s/it]2026-04-29 21:11:41,354 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/SVM/SVM_force_sample105.png
+
+PermutationExplainer explainer:  64%|██████▍   | 103/161 [11:33<01:14,  1.28s/it]
+PermutationExplainer explainer:  65%|██████▍   | 104/161 [11:34<01:14,  1.30s/it]2026-04-29 21:11:42,867 - INFO -     瀑布图已保存: ./output/shap_analysis/SVM/SVM_waterfall_sample108.png
+
+PermutationExplainer explainer:  65%|██████▌   | 105/161 [11:36<01:14,  1.34s/it]2026-04-29 21:11:44,903 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/SVM/SVM_force_sample108.png
+
+PermutationExplainer explainer:  66%|██████▌   | 106/161 [11:37<01:13,  1.34s/it]2026-04-29 21:11:46,456 - INFO -     瀑布图已保存: ./output/shap_analysis/SVM/SVM_waterfall_sample142.png
+
+PermutationExplainer explainer:  66%|██████▋   | 107/161 [11:38<01:13,  1.36s/it]2026-04-29 21:11:48,355 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/SVM/SVM_force_sample142.png
+
+PermutationExplainer explainer:  67%|██████▋   | 108/161 [11:40<01:13,  1.39s/it]2026-04-29 21:11:49,907 - INFO -     瀑布图已保存: ./output/shap_analysis/SVM/SVM_waterfall_sample55.png
+
+PermutationExplainer explainer:  68%|██████▊   | 109/161 [11:41<01:15,  1.44s/it]
+PermutationExplainer explainer:  68%|██████▊   | 110/161 [11:43<01:14,  1.45s/it]2026-04-29 21:11:51,674 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/SVM/SVM_force_sample55.png
+
+PermutationExplainer explainer:  69%|██████▉   | 111/161 [11:44<01:10,  1.40s/it]2026-04-29 21:11:53,520 - INFO -     瀑布图已保存: ./output/shap_analysis/SVM/SVM_waterfall_sample94.png
+
+PermutationExplainer explainer:  70%|██████▉   | 112/161 [11:46<01:07,  1.38s/it]
+PermutationExplainer explainer:  70%|███████   | 113/161 [11:47<01:03,  1.33s/it]2026-04-29 21:11:55,543 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/SVM/SVM_force_sample94.png
+2026-04-29 21:11:55,545 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/SVM/SVM_shap_descriptions.txt
+2026-04-29 21:11:55,545 - INFO -   SVM SHAP 分析完成
+2026-04-29 21:11:55,545 - INFO -   SVM SHAP 分析完成。
+
+PermutationExplainer explainer:  71%|███████   | 114/161 [11:47<00:54,  1.16s/it]
+PermutationExplainer explainer:  71%|███████▏  | 115/161 [11:48<00:45,  1.01it/s]
+PermutationExplainer explainer:  72%|███████▏  | 116/161 [11:49<00:40,  1.11it/s]
+PermutationExplainer explainer:  73%|███████▎  | 117/161 [11:49<00:36,  1.21it/s]
+PermutationExplainer explainer:  73%|███████▎  | 118/161 [11:50<00:33,  1.29it/s]
+PermutationExplainer explainer:  74%|███████▍  | 119/161 [11:51<00:31,  1.35it/s]
+PermutationExplainer explainer:  75%|███████▍  | 120/161 [11:51<00:29,  1.40it/s]
+PermutationExplainer explainer:  75%|███████▌  | 121/161 [11:52<00:28,  1.40it/s]
+PermutationExplainer explainer:  76%|███████▌  | 122/161 [11:53<00:26,  1.45it/s]
+PermutationExplainer explainer:  76%|███████▋  | 123/161 [11:53<00:25,  1.48it/s]
+PermutationExplainer explainer:  77%|███████▋  | 124/161 [11:54<00:24,  1.50it/s]
+PermutationExplainer explainer:  78%|███████▊  | 125/161 [11:55<00:24,  1.48it/s]
+PermutationExplainer explainer:  78%|███████▊  | 126/161 [11:55<00:23,  1.50it/s]
+PermutationExplainer explainer:  79%|███████▉  | 127/161 [11:56<00:22,  1.54it/s]
+PermutationExplainer explainer:  80%|███████▉  | 128/161 [11:57<00:22,  1.47it/s]
+PermutationExplainer explainer:  80%|████████  | 129/161 [11:57<00:22,  1.43it/s]
+PermutationExplainer explainer:  81%|████████  | 130/161 [11:58<00:21,  1.42it/s]
+PermutationExplainer explainer:  81%|████████▏ | 131/161 [11:59<00:20,  1.49it/s]
+PermutationExplainer explainer:  82%|████████▏ | 132/161 [11:59<00:19,  1.50it/s]
+PermutationExplainer explainer:  83%|████████▎ | 133/161 [12:00<00:18,  1.48it/s]
+PermutationExplainer explainer:  83%|████████▎ | 134/161 [12:01<00:18,  1.50it/s]
+PermutationExplainer explainer:  84%|████████▍ | 135/161 [12:02<00:17,  1.45it/s]
+PermutationExplainer explainer:  84%|████████▍ | 136/161 [12:02<00:17,  1.45it/s]
+PermutationExplainer explainer:  85%|████████▌ | 137/161 [12:03<00:15,  1.51it/s]
+PermutationExplainer explainer:  86%|████████▌ | 138/161 [12:03<00:14,  1.57it/s]
+PermutationExplainer explainer:  86%|████████▋ | 139/161 [12:04<00:13,  1.57it/s]
+PermutationExplainer explainer:  87%|████████▋ | 140/161 [12:05<00:13,  1.55it/s]
+PermutationExplainer explainer:  88%|████████▊ | 141/161 [12:05<00:12,  1.58it/s]
+PermutationExplainer explainer:  88%|████████▊ | 142/161 [12:06<00:12,  1.57it/s]
+PermutationExplainer explainer:  89%|████████▉ | 143/161 [12:07<00:11,  1.55it/s]
+PermutationExplainer explainer:  89%|████████▉ | 144/161 [12:07<00:11,  1.50it/s]
+PermutationExplainer explainer:  90%|█████████ | 145/161 [12:08<00:10,  1.50it/s]
+PermutationExplainer explainer:  91%|█████████ | 146/161 [12:09<00:09,  1.56it/s]
+PermutationExplainer explainer:  91%|█████████▏| 147/161 [12:09<00:08,  1.58it/s]
+PermutationExplainer explainer:  92%|█████████▏| 148/161 [12:10<00:08,  1.49it/s]
+PermutationExplainer explainer:  93%|█████████▎| 149/161 [12:11<00:07,  1.55it/s]
+PermutationExplainer explainer:  93%|█████████▎| 150/161 [12:11<00:07,  1.50it/s]
+PermutationExplainer explainer:  94%|█████████▍| 151/161 [12:12<00:06,  1.53it/s]
+PermutationExplainer explainer:  94%|█████████▍| 152/161 [12:13<00:06,  1.47it/s]
+PermutationExplainer explainer:  95%|█████████▌| 153/161 [12:13<00:05,  1.53it/s]
+PermutationExplainer explainer:  96%|█████████▌| 154/161 [12:14<00:04,  1.55it/s]
+PermutationExplainer explainer:  96%|█████████▋| 155/161 [12:15<00:03,  1.52it/s]
+PermutationExplainer explainer:  97%|█████████▋| 156/161 [12:15<00:03,  1.51it/s]
+PermutationExplainer explainer:  98%|█████████▊| 157/161 [12:16<00:02,  1.53it/s]
+PermutationExplainer explainer:  98%|█████████▊| 158/161 [12:16<00:01,  1.51it/s]
+PermutationExplainer explainer:  99%|█████████▉| 159/161 [12:17<00:01,  1.54it/s]
+PermutationExplainer explainer:  99%|█████████▉| 160/161 [12:18<00:00,  1.55it/s]
+PermutationExplainer explainer: 100%|██████████| 161/161 [12:18<00:00,  1.57it/s]
+PermutationExplainer explainer: 162it [12:19,  1.58it/s]                         
+PermutationExplainer explainer: 162it [12:19,  4.59s/it]
+2026-04-29 21:12:27,579 - INFO -   AdaBoost SHAP 值计算完成，耗时 739.5 秒。
+2026-04-29 21:12:29,952 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/AdaBoost/AdaBoost_shap_summary.csv
+2026-04-29 21:12:30,743 - INFO -     瀑布图已保存: ./output/shap_analysis/AdaBoost/AdaBoost_waterfall_sample105.png
+2026-04-29 21:12:31,857 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/AdaBoost/AdaBoost_force_sample105.png
+2026-04-29 21:12:32,625 - INFO -     瀑布图已保存: ./output/shap_analysis/AdaBoost/AdaBoost_waterfall_sample108.png
+2026-04-29 21:12:33,430 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/AdaBoost/AdaBoost_force_sample108.png
+2026-04-29 21:12:34,201 - INFO -     瀑布图已保存: ./output/shap_analysis/AdaBoost/AdaBoost_waterfall_sample142.png
+2026-04-29 21:12:35,300 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/AdaBoost/AdaBoost_force_sample142.png
+2026-04-29 21:12:36,202 - INFO -     瀑布图已保存: ./output/shap_analysis/AdaBoost/AdaBoost_waterfall_sample55.png
+2026-04-29 21:12:37,415 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/AdaBoost/AdaBoost_force_sample55.png
+2026-04-29 21:12:38,173 - INFO -     瀑布图已保存: ./output/shap_analysis/AdaBoost/AdaBoost_waterfall_sample94.png
+2026-04-29 21:12:39,205 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/AdaBoost/AdaBoost_force_sample94.png
+2026-04-29 21:12:39,207 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/AdaBoost/AdaBoost_shap_descriptions.txt
+2026-04-29 21:12:39,207 - INFO -   AdaBoost SHAP 分析完成
+2026-04-29 21:12:39,208 - INFO -   AdaBoost SHAP 分析完成。
+2026-04-29 21:12:39,365 - INFO - 开始处理其他树模型（共 5 个）...
+2026-04-29 21:12:39,458 - INFO -   使用 TreeExplainer 分析 DecisionTree
+2026-04-29 21:12:39,458 - INFO -   计算 DecisionTree 的 SHAP 值（样本数 161）...
+2026-04-29 21:12:39,461 - INFO -   DecisionTree SHAP 值计算完成，耗时 0.0 秒。
+2026-04-29 21:12:39,689 - INFO -   使用 TreeExplainer 分析 GBDT
+2026-04-29 21:12:39,689 - INFO -   计算 GBDT 的 SHAP 值（样本数 161）...
+2026-04-29 21:12:39,706 - INFO -   使用 TreeExplainer 分析 ExtraTrees
+2026-04-29 21:12:39,706 - INFO -   计算 ExtraTrees 的 SHAP 值（样本数 161）...
+2026-04-29 21:12:39,817 - INFO -   使用 TreeExplainer 分析 XGBoost
+2026-04-29 21:12:39,817 - INFO -   计算 XGBoost 的 SHAP 值（样本数 161）...
+2026-04-29 21:12:39,880 - INFO -   使用 TreeExplainer 分析 RandomForest
+2026-04-29 21:12:39,881 - INFO -   计算 RandomForest 的 SHAP 值（样本数 161）...
+2026-04-29 21:12:39,904 - INFO -   ExtraTrees SHAP 值计算完成，耗时 0.2 秒。
+2026-04-29 21:12:40,363 - INFO -   XGBoost SHAP 值计算完成，耗时 0.5 秒。
+2026-04-29 21:12:40,423 - INFO -   GBDT SHAP 值计算完成，耗时 0.7 秒。
+2026-04-29 21:12:50,629 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/DecisionTree/DecisionTree_shap_summary.csv
+2026-04-29 21:12:50,735 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_shap_summary.csv
+2026-04-29 21:12:51,079 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/GBDT/GBDT_shap_summary.csv
+2026-04-29 21:12:51,307 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/XGBoost/XGBoost_shap_summary.csv
+2026-04-29 21:12:54,618 - INFO -     瀑布图已保存: ./output/shap_analysis/DecisionTree/DecisionTree_waterfall_sample105.png
+2026-04-29 21:12:54,758 - INFO -     瀑布图已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_waterfall_sample105.png
+2026-04-29 21:12:55,071 - INFO -     瀑布图已保存: ./output/shap_analysis/GBDT/GBDT_waterfall_sample105.png
+2026-04-29 21:12:55,182 - INFO -     瀑布图已保存: ./output/shap_analysis/XGBoost/XGBoost_waterfall_sample105.png
+2026-04-29 21:13:00,294 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/DecisionTree/DecisionTree_force_sample105.png
+2026-04-29 21:13:01,290 - INFO -   RandomForest SHAP 值计算完成，耗时 21.4 秒。
+2026-04-29 21:13:01,415 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_force_sample105.png
+2026-04-29 21:13:02,126 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/GBDT/GBDT_force_sample105.png
+2026-04-29 21:13:03,426 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/XGBoost/XGBoost_force_sample105.png
+2026-04-29 21:13:05,444 - INFO -     瀑布图已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_waterfall_sample108.png
+2026-04-29 21:13:05,795 - INFO -     瀑布图已保存: ./output/shap_analysis/DecisionTree/DecisionTree_waterfall_sample108.png
+2026-04-29 21:13:06,088 - INFO -     瀑布图已保存: ./output/shap_analysis/GBDT/GBDT_waterfall_sample108.png
+2026-04-29 21:13:07,314 - INFO -     瀑布图已保存: ./output/shap_analysis/XGBoost/XGBoost_waterfall_sample108.png
+2026-04-29 21:13:10,530 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_force_sample108.png
+2026-04-29 21:13:10,659 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/GBDT/GBDT_force_sample108.png
+2026-04-29 21:13:11,510 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/DecisionTree/DecisionTree_force_sample108.png
+2026-04-29 21:13:12,235 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/RandomForest/RandomForest_shap_summary.csv
+2026-04-29 21:13:12,682 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/XGBoost/XGBoost_force_sample108.png
+2026-04-29 21:13:14,439 - INFO -     瀑布图已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_waterfall_sample142.png
+2026-04-29 21:13:14,613 - INFO -     瀑布图已保存: ./output/shap_analysis/GBDT/GBDT_waterfall_sample142.png
+2026-04-29 21:13:15,507 - INFO -     瀑布图已保存: ./output/shap_analysis/DecisionTree/DecisionTree_waterfall_sample142.png
+2026-04-29 21:13:16,258 - INFO -     瀑布图已保存: ./output/shap_analysis/RandomForest/RandomForest_waterfall_sample105.png
+2026-04-29 21:13:16,506 - INFO -     瀑布图已保存: ./output/shap_analysis/XGBoost/XGBoost_waterfall_sample142.png
+2026-04-29 21:13:19,570 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/GBDT/GBDT_force_sample142.png
+2026-04-29 21:13:19,978 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_force_sample142.png
+2026-04-29 21:13:21,190 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/DecisionTree/DecisionTree_force_sample142.png
+2026-04-29 21:13:21,330 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/XGBoost/XGBoost_force_sample142.png
+2026-04-29 21:13:23,018 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/RandomForest/RandomForest_force_sample105.png
+2026-04-29 21:13:23,453 - INFO -     瀑布图已保存: ./output/shap_analysis/GBDT/GBDT_waterfall_sample55.png
+2026-04-29 21:13:23,911 - INFO -     瀑布图已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_waterfall_sample55.png
+2026-04-29 21:13:25,214 - INFO -     瀑布图已保存: ./output/shap_analysis/DecisionTree/DecisionTree_waterfall_sample55.png
+2026-04-29 21:13:25,227 - INFO -     瀑布图已保存: ./output/shap_analysis/XGBoost/XGBoost_waterfall_sample55.png
+2026-04-29 21:13:27,059 - INFO -     瀑布图已保存: ./output/shap_analysis/RandomForest/RandomForest_waterfall_sample108.png
+2026-04-29 21:13:27,530 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/GBDT/GBDT_force_sample55.png
+2026-04-29 21:13:27,763 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_force_sample55.png
+2026-04-29 21:13:29,094 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/DecisionTree/DecisionTree_force_sample55.png
+2026-04-29 21:13:31,018 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/XGBoost/XGBoost_force_sample55.png
+2026-04-29 21:13:31,596 - INFO -     瀑布图已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_waterfall_sample94.png
+2026-04-29 21:13:31,986 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/RandomForest/RandomForest_force_sample108.png
+2026-04-29 21:13:32,295 - INFO -     瀑布图已保存: ./output/shap_analysis/GBDT/GBDT_waterfall_sample94.png
+2026-04-29 21:13:33,002 - INFO -     瀑布图已保存: ./output/shap_analysis/DecisionTree/DecisionTree_waterfall_sample94.png
+2026-04-29 21:13:35,717 - INFO -     瀑布图已保存: ./output/shap_analysis/XGBoost/XGBoost_waterfall_sample94.png
+2026-04-29 21:13:35,933 - INFO -     瀑布图已保存: ./output/shap_analysis/RandomForest/RandomForest_waterfall_sample142.png
+2026-04-29 21:13:36,722 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/ExtraTrees/ExtraTrees_force_sample94.png
+2026-04-29 21:13:36,722 - INFO -   开始计算 ExtraTrees 的交互作用值...
+2026-04-29 21:13:37,142 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/GBDT/GBDT_force_sample94.png
+2026-04-29 21:13:37,142 - INFO -   开始计算 GBDT 的交互作用值...
+2026-04-29 21:13:38,578 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/DecisionTree/DecisionTree_force_sample94.png
+2026-04-29 21:13:38,578 - INFO -   开始计算 DecisionTree 的交互作用值...
+2026-04-29 21:13:39,638 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/XGBoost/XGBoost_force_sample94.png
+2026-04-29 21:13:39,639 - INFO -   开始计算 XGBoost 的交互作用值...
+2026-04-29 21:13:40,078 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/RandomForest/RandomForest_force_sample142.png
+2026-04-29 21:13:43,994 - INFO -     瀑布图已保存: ./output/shap_analysis/RandomForest/RandomForest_waterfall_sample55.png
+2026-04-29 21:13:48,238 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/RandomForest/RandomForest_force_sample55.png
+2026-04-29 21:13:50,322 - INFO -   DecisionTree 交互作用热力图已生成。
+2026-04-29 21:13:50,334 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/DecisionTree/DecisionTree_shap_descriptions.txt
+2026-04-29 21:13:50,334 - INFO -   DecisionTree SHAP 分析完成
+2026-04-29 21:13:50,335 - INFO -   DecisionTree SHAP 分析完成。
+2026-04-29 21:13:51,611 - INFO -   ExtraTrees 交互作用热力图已生成。
+2026-04-29 21:13:51,614 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/ExtraTrees/ExtraTrees_shap_descriptions.txt
+2026-04-29 21:13:51,614 - INFO -   ExtraTrees SHAP 分析完成
+2026-04-29 21:13:51,614 - INFO -   ExtraTrees SHAP 分析完成。
+2026-04-29 21:13:51,668 - INFO -     瀑布图已保存: ./output/shap_analysis/RandomForest/RandomForest_waterfall_sample94.png
+2026-04-29 21:13:54,490 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/RandomForest/RandomForest_force_sample94.png
+2026-04-29 21:13:54,491 - INFO -   开始计算 RandomForest 的交互作用值...
+2026-04-29 21:14:00,219 - INFO -   GBDT 交互作用热力图已生成。
+2026-04-29 21:14:00,223 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/GBDT/GBDT_shap_descriptions.txt
+2026-04-29 21:14:00,223 - INFO -   GBDT SHAP 分析完成
+2026-04-29 21:14:00,223 - INFO -   GBDT SHAP 分析完成。
+2026-04-29 21:14:28,523 - INFO -   XGBoost 交互作用热力图已生成。
+2026-04-29 21:14:28,525 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/XGBoost/XGBoost_shap_descriptions.txt
+2026-04-29 21:14:28,526 - INFO -   XGBoost SHAP 分析完成
+2026-04-29 21:14:28,526 - INFO -   XGBoost SHAP 分析完成。
+2026-04-29 21:19:19,145 - INFO -   RandomForest 交互作用热力图已生成。
+2026-04-29 21:19:19,147 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/RandomForest/RandomForest_shap_descriptions.txt
+2026-04-29 21:19:19,147 - INFO -   RandomForest SHAP 分析完成
+2026-04-29 21:19:19,148 - INFO -   RandomForest SHAP 分析完成。
+2026-04-29 21:19:19,303 - INFO - 开始单独处理 LightGBM（串行）...
+2026-04-29 21:19:19,320 - INFO -   使用 TreeExplainer 分析 LightGBM
+2026-04-29 21:19:19,321 - INFO -   计算 LightGBM 的 SHAP 值（样本数 161）...
+2026-04-29 21:19:19,335 - INFO -   LightGBM SHAP 值计算完成，耗时 0.0 秒。
+2026-04-29 21:19:21,425 - INFO -   SHAP汇总统计已保存: ./output/shap_analysis/LightGBM/LightGBM_shap_summary.csv
+2026-04-29 21:19:22,208 - INFO -     瀑布图已保存: ./output/shap_analysis/LightGBM/LightGBM_waterfall_sample105.png
+2026-04-29 21:19:23,188 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/LightGBM/LightGBM_force_sample105.png
+2026-04-29 21:19:24,210 - INFO -     瀑布图已保存: ./output/shap_analysis/LightGBM/LightGBM_waterfall_sample108.png
+2026-04-29 21:19:25,111 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/LightGBM/LightGBM_force_sample108.png
+2026-04-29 21:19:25,899 - INFO -     瀑布图已保存: ./output/shap_analysis/LightGBM/LightGBM_waterfall_sample142.png
+2026-04-29 21:19:26,834 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/LightGBM/LightGBM_force_sample142.png
+2026-04-29 21:19:27,601 - INFO -     瀑布图已保存: ./output/shap_analysis/LightGBM/LightGBM_waterfall_sample55.png
+2026-04-29 21:19:28,468 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/LightGBM/LightGBM_force_sample55.png
+2026-04-29 21:19:29,247 - INFO -     瀑布图已保存: ./output/shap_analysis/LightGBM/LightGBM_waterfall_sample94.png
+2026-04-29 21:19:30,223 - INFO -     力导向图（PNG）已保存: ./output/shap_analysis/LightGBM/LightGBM_force_sample94.png
+2026-04-29 21:19:30,223 - INFO -   开始计算 LightGBM 的交互作用值...
+2026-04-29 21:19:32,658 - INFO -   LightGBM 交互作用热力图已生成。
+2026-04-29 21:19:32,661 - INFO -   SHAP描述文件已保存至: ./output/shap_analysis/LightGBM/LightGBM_shap_descriptions.txt
+2026-04-29 21:19:32,662 - INFO -   LightGBM SHAP 分析完成
+2026-04-29 21:19:32,670 - INFO - SHAP分析汇总报告已保存至: ./output/shap_analysis/shap_analysis_summary.txt
+2026-04-29 21:19:32,670 - INFO - 模块5运行结束，耗时 1202.58 秒 (20.04 分钟)
+2026-04-29 21:19:32,670 - INFO - ======================================================================
+2026-04-29 21:19:33,193 - INFO - 模块 5 运行结束，耗时 1205.40 秒 (20.09 分钟)
+2026-04-29 21:19:33,193 - INFO - 模块 5 成功完成。
+2026-04-29 21:19:33,196 - INFO - 开始运行模块 6: 双机器学习因果推断与中介效应分析 (06_causal_inference.py)
+2026-04-29 21:19:36,077 - INFO - ======================================================================
+2026-04-29 21:19:36,077 - INFO - 模块6：因果推断与中介效应分析（队列结局: IS_HIT_2026）开始运行
+2026-04-29 21:19:36,077 - INFO - ======================================================================
+2026-04-29 21:19:36,077 - WARNING - 未安装 econml 库，因果推断功能不可用。请运行: pip install econml
+2026-04-29 21:19:36,460 - INFO - 模块 6 运行结束，耗时 3.26 秒 (0.05 分钟)
+2026-04-29 21:19:36,460 - INFO - 模块 6 成功完成。
+2026-04-29 21:19:36,462 - INFO - 开始运行模块 7: 阈值优化与决策点识别 (07_threshold_optimization.py)
+2026-04-29 21:19:38,059 - INFO - ======================================================================
+2026-04-29 21:19:38,060 - INFO - 模块7：阈值优化与决策点识别（扩展版 V2.0）开始运行
+2026-04-29 21:19:38,060 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 21:19:38,061 - INFO - 加载测试集标签，共 161 个样本，阳性率 0.106
+2026-04-29 21:19:38,259 - INFO - 加载模型结果，共 13 个模型（含集成模型）
+2026-04-29 21:19:38,259 - INFO - 阈值网格: 从 0 到 1，步长 0.01，共 101 个点
+2026-04-29 21:19:38,259 - INFO - 处理模型: Logistic
+2026-04-29 21:19:40,210 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/Logistic/Logistic_threshold_curves.png
+2026-04-29 21:19:40,506 - INFO -   决策曲线已保存: ./output/threshold_optimization/Logistic/Logistic_decision_curve_optimal.png
+2026-04-29 21:19:40,506 - INFO - 处理模型: DecisionTree
+2026-04-29 21:19:42,449 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/DecisionTree/DecisionTree_threshold_curves.png
+2026-04-29 21:19:42,751 - INFO -   决策曲线已保存: ./output/threshold_optimization/DecisionTree/DecisionTree_decision_curve_optimal.png
+2026-04-29 21:19:42,751 - INFO - 处理模型: RandomForest
+2026-04-29 21:19:44,760 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/RandomForest/RandomForest_threshold_curves.png
+2026-04-29 21:19:45,063 - INFO -   决策曲线已保存: ./output/threshold_optimization/RandomForest/RandomForest_decision_curve_optimal.png
+2026-04-29 21:19:45,064 - INFO - 处理模型: SVM
+2026-04-29 21:19:47,006 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/SVM/SVM_threshold_curves.png
+2026-04-29 21:19:47,291 - INFO -   决策曲线已保存: ./output/threshold_optimization/SVM/SVM_decision_curve_optimal.png
+2026-04-29 21:19:47,291 - INFO - 处理模型: NeuralNet
+2026-04-29 21:19:49,197 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/NeuralNet/NeuralNet_threshold_curves.png
+2026-04-29 21:19:49,685 - INFO -   决策曲线已保存: ./output/threshold_optimization/NeuralNet/NeuralNet_decision_curve_optimal.png
+2026-04-29 21:19:49,685 - INFO - 处理模型: XGBoost
+2026-04-29 21:19:51,600 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/XGBoost/XGBoost_threshold_curves.png
+2026-04-29 21:19:51,893 - INFO -   决策曲线已保存: ./output/threshold_optimization/XGBoost/XGBoost_decision_curve_optimal.png
+2026-04-29 21:19:51,893 - INFO - 处理模型: LightGBM
+2026-04-29 21:19:53,821 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/LightGBM/LightGBM_threshold_curves.png
+2026-04-29 21:19:54,111 - INFO -   决策曲线已保存: ./output/threshold_optimization/LightGBM/LightGBM_decision_curve_optimal.png
+2026-04-29 21:19:54,111 - INFO - 处理模型: NaiveBayes
+2026-04-29 21:19:55,850 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/NaiveBayes/NaiveBayes_threshold_curves.png
+2026-04-29 21:19:56,141 - INFO -   决策曲线已保存: ./output/threshold_optimization/NaiveBayes/NaiveBayes_decision_curve_optimal.png
+2026-04-29 21:19:56,141 - INFO - 处理模型: KNN
+2026-04-29 21:19:58,037 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/KNN/KNN_threshold_curves.png
+2026-04-29 21:19:58,320 - INFO -   决策曲线已保存: ./output/threshold_optimization/KNN/KNN_decision_curve_optimal.png
+2026-04-29 21:19:58,320 - INFO - 处理模型: GBDT
+2026-04-29 21:20:00,344 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/GBDT/GBDT_threshold_curves.png
+2026-04-29 21:20:00,630 - INFO -   决策曲线已保存: ./output/threshold_optimization/GBDT/GBDT_decision_curve_optimal.png
+2026-04-29 21:20:00,630 - INFO - 处理模型: AdaBoost
+2026-04-29 21:20:02,509 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/AdaBoost/AdaBoost_threshold_curves.png
+2026-04-29 21:20:02,806 - INFO -   决策曲线已保存: ./output/threshold_optimization/AdaBoost/AdaBoost_decision_curve_optimal.png
+2026-04-29 21:20:02,806 - INFO - 处理模型: ExtraTrees
+2026-04-29 21:20:04,740 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/ExtraTrees/ExtraTrees_threshold_curves.png
+2026-04-29 21:20:05,026 - INFO -   决策曲线已保存: ./output/threshold_optimization/ExtraTrees/ExtraTrees_decision_curve_optimal.png
+2026-04-29 21:20:05,026 - INFO - 处理模型: Ensemble
+2026-04-29 21:20:06,924 - INFO -   阈值性能曲线已保存: ./output/threshold_optimization/Ensemble/Ensemble_threshold_curves.png
+2026-04-29 21:20:07,210 - INFO -   决策曲线已保存: ./output/threshold_optimization/Ensemble/Ensemble_decision_curve_optimal.png
+2026-04-29 21:20:07,214 - INFO - 最优阈值汇总表已保存: ./output/threshold_optimization/optimal_thresholds.csv
+2026-04-29 21:20:07,216 - INFO - Bootstrap 置信区间已保存: ./output/threshold_optimization/bootstrap_ci.csv
+2026-04-29 21:20:07,226 - INFO - 文本报告已保存: ./output/threshold_optimization/threshold_optimization_report.txt
+2026-04-29 21:20:07,229 - INFO - 基于ABscore选择最佳模型: Logistic (ABscore=0.7753)
+2026-04-29 21:20:07,231 - INFO - 最佳模型 Logistic 的 Youden 阈值 0.020 已保存至 ./output/best_youden_threshold.txt
+2026-04-29 21:20:07,235 - INFO - 阈值选择详细信息已保存至: ./output/threshold_selection_info.txt
+2026-04-29 21:20:08,472 - INFO - 阈值对比图已保存: ./output/threshold_optimization/threshold_comparison.png
+2026-04-29 21:20:08,475 - INFO - 阈值对比数据已保存: ./output/threshold_optimization/threshold_comparison.csv
+2026-04-29 21:20:08,475 - INFO - 模块7运行结束，耗时 30.42 秒 (0.51 分钟)
+2026-04-29 21:20:08,475 - INFO - ======================================================================
+2026-04-29 21:20:08,774 - INFO - 模块 7 运行结束，耗时 32.31 秒 (0.54 分钟)
+2026-04-29 21:20:08,774 - INFO - 模块 7 成功完成。
+2026-04-29 21:20:08,777 - INFO - 开始运行模块 8: 核心变量深度分析 (08_core_variables_analysis.py)
+2026-04-29 21:20:10,399 - INFO - ======================================================================
+2026-04-29 21:20:10,400 - INFO - 模块8：核心变量深度分析（队列版，包含 IS_HIT_2026）开始运行
+2026-04-29 21:20:10,400 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 21:20:10,401 - INFO - 正在加载原始数据: ./input/risk_data_2023_2025_2026.csv
+2026-04-29 21:20:10,410 - INFO - 列 T_HIT_YEARS 唯一值示例: [2 1 3 0]
+2026-04-29 21:20:10,410 - INFO - 列 T_MAX_TYPE 唯一值示例: [2 1 0]
+2026-04-29 21:20:10,411 - INFO - 列 S_HIT_YEARS 唯一值示例: [2 1 3]
+2026-04-29 21:20:10,411 - INFO - 列 S_MAX_TYPE 唯一值示例: [2 1]
+2026-04-29 21:20:10,411 - INFO - 列 MULTI_HIT 唯一值示例: ['Y' 'N']
+2026-04-29 21:20:10,412 - INFO - 列 RISK_LEVEL 唯一值示例: ['极高风险' '中风险' '高风险' '低风险' '较高风险']
+2026-04-29 21:20:10,412 - INFO - 列 IS_HIT_2026 唯一值示例: ['N' 'Y']
+2026-04-29 21:20:10,421 - INFO - 剔除缺失值后，剩余 535 条记录。
+2026-04-29 21:20:10,422 - INFO - 生成描述性统计表...
+2026-04-29 21:20:10,426 - INFO - 描述性统计表已保存: ./output/core_variables_analysis/descriptive_stats.csv
+2026-04-29 21:20:10,448 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_T_HIT_YEARS_vs_MULTI_HIT.csv
+2026-04-29 21:20:10,473 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_T_MAX_TYPE_vs_MULTI_HIT.csv
+2026-04-29 21:20:10,497 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_S_HIT_YEARS_vs_MULTI_HIT.csv
+2026-04-29 21:20:10,522 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_S_MAX_TYPE_vs_MULTI_HIT.csv
+2026-04-29 21:20:10,546 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_RISK_LEVEL_vs_MULTI_HIT.csv
+2026-04-29 21:20:10,554 - INFO - 卡方检验汇总 (vs MULTI_HIT) 已保存: ./output/core_variables_analysis/chi2_summary_MULTI_HIT.csv
+2026-04-29 21:20:10,573 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_T_HIT_YEARS_vs_IS_HIT_2026.csv
+2026-04-29 21:20:10,597 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_T_MAX_TYPE_vs_IS_HIT_2026.csv
+2026-04-29 21:20:10,622 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_S_HIT_YEARS_vs_IS_HIT_2026.csv
+2026-04-29 21:20:10,646 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_S_MAX_TYPE_vs_IS_HIT_2026.csv
+2026-04-29 21:20:10,670 - INFO - 交叉表已保存: ./output/core_variables_analysis/crosstab_RISK_LEVEL_vs_IS_HIT_2026.csv
+2026-04-29 21:20:10,678 - INFO - 卡方检验汇总 (vs IS_HIT_2026) 已保存: ./output/core_variables_analysis/chi2_summary_IS_HIT_2026.csv
+2026-04-29 21:20:10,678 - INFO - 计算核心变量相关性矩阵（含 IS_HIT_2026）...
+2026-04-29 21:20:10,682 - INFO - 相关系数矩阵已保存: ./output/core_variables_analysis/correlation_matrix.csv
+2026-04-29 21:20:11,222 - INFO - 相关性热力图已保存: ./output/core_variables_analysis/correlation_heatmap.png
+2026-04-29 21:20:11,223 - INFO - 计算条件概率与风险比（MULTI_HIT 和 IS_HIT_2026）...
+2026-04-29 21:20:11,230 - INFO - 条件概率表已保存: cond_prob_T_HIT_YEARS_vs_MULTI_HIT.csv
+2026-04-29 21:20:11,234 - INFO - 条件概率表已保存: cond_prob_T_MAX_TYPE_vs_MULTI_HIT.csv
+2026-04-29 21:20:11,238 - INFO - 条件概率表已保存: cond_prob_S_HIT_YEARS_vs_MULTI_HIT.csv
+2026-04-29 21:20:11,243 - INFO - 条件概率表已保存: cond_prob_S_MAX_TYPE_vs_MULTI_HIT.csv
+2026-04-29 21:20:11,248 - INFO - 条件概率表已保存: cond_prob_RISK_LEVEL_vs_MULTI_HIT.csv
+2026-04-29 21:20:11,253 - INFO - 条件概率表已保存: cond_prob_T_HIT_YEARS_vs_IS_HIT_2026.csv
+2026-04-29 21:20:11,257 - INFO - 条件概率表已保存: cond_prob_T_MAX_TYPE_vs_IS_HIT_2026.csv
+2026-04-29 21:20:11,262 - INFO - 条件概率表已保存: cond_prob_S_HIT_YEARS_vs_IS_HIT_2026.csv
+2026-04-29 21:20:11,266 - INFO - 条件概率表已保存: cond_prob_S_MAX_TYPE_vs_IS_HIT_2026.csv
+2026-04-29 21:20:11,271 - INFO - 条件概率表已保存: cond_prob_RISK_LEVEL_vs_IS_HIT_2026.csv
+2026-04-29 21:20:11,271 - INFO - 绘制条形图...
+2026-04-29 21:20:11,531 - INFO - 柱状图已保存: ./output/core_variables_analysis/barplot_T_MAX_TYPE_multihit.png
+2026-04-29 21:20:11,779 - INFO - 柱状图已保存: ./output/core_variables_analysis/barplot_S_MAX_TYPE_multihit.png
+2026-04-29 21:20:12,055 - INFO - 柱状图已保存: ./output/core_variables_analysis/barplot_RISK_LEVEL_multihit.png
+2026-04-29 21:20:12,302 - INFO - 柱状图已保存: ./output/core_variables_analysis/barplot_T_MAX_TYPE_2026.png
+2026-04-29 21:20:12,539 - INFO - 柱状图已保存: ./output/core_variables_analysis/barplot_S_MAX_TYPE_2026.png
+2026-04-29 21:20:12,802 - INFO - 柱状图已保存: ./output/core_variables_analysis/barplot_RISK_LEVEL_2026.png
+2026-04-29 21:20:12,802 - INFO - 准备绘制三阶段桑基图（结局: IS_HIT_2026）...
+2026-04-29 21:20:13,031 - INFO - Chromium init'ed with kwargs {}
+2026-04-29 21:20:13,043 - INFO - Found chromium path: /home/zhulei/.local/share/choreographer/deps/chrome-linux64/chrome
+2026-04-29 21:20:13,044 - INFO - Temp directory created: /tmp/tmplm138_8f.
+2026-04-29 21:20:13,045 - INFO - Opening browser.
+2026-04-29 21:20:13,046 - INFO - Temp directory created: /tmp/tmpeeeeq8mm.
+2026-04-29 21:20:13,046 - INFO - Temporary directory at: /tmp/tmpeeeeq8mm
+2026-04-29 21:20:13,416 - INFO - Conforming 1 to file:///tmp/tmplm138_8f/index.html
+2026-04-29 21:20:13,417 - INFO - Waiting on all navigates
+2026-04-29 21:20:14,894 - INFO - All navigates done, putting them all in queue.
+2026-04-29 21:20:14,996 - INFO - Getting tab from queue (has 1)
+2026-04-29 21:20:14,996 - INFO - Got 01BF
+2026-04-29 21:20:14,997 - INFO - Processing ____2026_.png
+2026-04-29 21:20:14,997 - INFO - Sending big command for ____2026_.png.
+2026-04-29 21:20:15,096 - INFO - Sent big command for ____2026_.png.
+2026-04-29 21:20:15,098 - INFO - Reloading tab 01BF before return.
+2026-04-29 21:20:15,270 - INFO - Putting tab 01BF back (queue size: 0).
+2026-04-29 21:20:15,270 - INFO - Waiting for all cleanups to finish.
+2026-04-29 21:20:15,270 - INFO - Exiting Kaleido
+2026-04-29 21:20:15,270 - INFO - Closing browser.
+2026-04-29 21:20:15,273 - INFO - Closing browser.
+2026-04-29 21:20:15,273 - INFO - TemporaryDirectory.cleanup() worked.
+2026-04-29 21:20:15,274 - INFO - shutil.rmtree worked.
+2026-04-29 21:20:15,274 - INFO - Cancelling tasks.
+2026-04-29 21:20:15,274 - INFO - Exiting Kaleido/Choreo
+2026-04-29 21:20:15,393 - INFO - TemporaryDirectory.cleanup() worked.
+2026-04-29 21:20:15,393 - INFO - shutil.rmtree worked.
+2026-04-29 21:20:15,393 - INFO - TemporaryDirectory.cleanup() worked.
+2026-04-29 21:20:15,394 - INFO - shutil.rmtree worked.
+2026-04-29 21:20:15,394 - INFO - Cancelling tasks.
+2026-04-29 21:20:15,394 - INFO - Exiting Kaleido/Choreo
+2026-04-29 21:20:15,396 - INFO - 桑基图已保存为PNG: ./output/core_variables_analysis/sankey_diagram.png
+2026-04-29 21:20:15,432 - INFO - 综合分析报告已保存: ./output/core_variables_analysis/core_variables_analysis_report.txt
+2026-04-29 21:20:15,434 - INFO - 模块8运行结束，耗时 5.03 秒 (0.08 分钟)
+2026-04-29 21:20:15,434 - INFO - ======================================================================
+2026-04-29 21:20:15,513 - INFO - TemporaryDirectory.cleanup() worked.
+2026-04-29 21:20:15,514 - INFO - shutil.rmtree worked.
+2026-04-29 21:20:15,717 - INFO - 模块 8 运行结束，耗时 6.94 秒 (0.12 分钟)
+2026-04-29 21:20:15,717 - INFO - 模块 8 成功完成。
+2026-04-29 21:20:15,719 - INFO - 开始运行模块 9: 综合报告生成与结果归档 (09_report_and_save.py)
+2026-04-29 21:20:17,341 - INFO - ======================================================================
+2026-04-29 21:20:17,341 - INFO - 模块9：综合报告生成与结果归档（队列分析版）开始运行
+2026-04-29 21:20:17,342 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 21:20:17,343 - INFO - 检查文件完整性...
+2026-04-29 21:20:17,343 - INFO - 所有核心文件完整。
+2026-04-29 21:20:17,347 - INFO - 加载指标表，共 13 个模型。
+2026-04-29 21:20:17,545 - INFO - 已加载结果字典 results.pkl
+2026-04-29 21:20:17,545 - INFO - 已加载特征名，共 114 个特征。
+2026-04-29 21:20:17,546 - INFO - 生成综合分析报告...
+2026-04-29 21:20:17,549 - INFO - 分析报告已保存至: ./output/analysis_report.txt
+2026-04-29 21:20:17,552 - INFO - 带评级的指标CSV已保存至: ./output/evaluation_metrics_with_ratings.csv
+2026-04-29 21:20:17,553 - INFO - 提取特征重要性...
+2026-04-29 21:20:17,556 - INFO - 特征重要性（前10）已保存至: ./output/feature_importance_top10.csv
+2026-04-29 21:20:17,562 - INFO - 特征重要性汇总报告已保存至: ./output/feature_importance_summary.txt
+2026-04-29 21:20:17,562 - INFO - 生成数据泄漏总结报告...
+2026-04-29 21:20:17,578 - INFO - 数据泄漏总结报告已保存至: ./output/data_leakage_summary.txt
+2026-04-29 21:20:17,578 - INFO - 生成关键指标对比表...
+2026-04-29 21:20:17,586 - INFO - 关键指标对比表已保存至: ./output/key_metrics_comparison.csv
+2026-04-29 21:20:17,589 - INFO - 详细排名表已保存至: ./output/model_ranking_detailed.txt
+2026-04-29 21:20:17,589 - INFO - 生成模型性能雷达图...
+2026-04-29 21:20:18,169 - INFO - 雷达图已保存至: ./output/model_performance_radar.png
+2026-04-29 21:20:18,170 - INFO - 模型目录存在，包含 12 个模型文件。
+2026-04-29 21:20:18,187 - INFO - 项目总结报告已保存至: ./output/project_summary.txt
+2026-04-29 21:20:18,189 - INFO - 项目完成报告已保存至: ./output/project_completion.txt
+2026-04-29 21:20:18,189 - INFO - 模块9运行结束，耗时 0.85 秒 (0.01 分钟)
+2026-04-29 21:20:18,189 - INFO - ======================================================================
+2026-04-29 21:20:18,424 - INFO - 模块 9 运行结束，耗时 2.70 秒 (0.05 分钟)
+2026-04-29 21:20:18,425 - INFO - 模块 9 成功完成。
+2026-04-29 21:20:18,427 - INFO - 开始运行模块 10: 模型部署Web服务 (10_deployment.py)
+<IPython.core.display.HTML object>
+2026-04-29 21:20:20,792 - INFO - ======================================================================
+2026-04-29 21:20:20,793 - INFO - 模块10：模型部署Web服务（队列分析版，结局: IS_HIT_2026）开始运行
+2026-04-29 21:20:20,793 - INFO - ======================================================================
+CPU affinity set to use 9 cores.
+2026-04-29 21:20:20,793 - INFO - ======================================================================
+2026-04-29 21:20:20,793 - INFO - 首次运行：开始离线生成部署预处理对象（复现模块1逻辑）
+2026-04-29 21:20:20,793 - INFO - ======================================================================
+2026-04-29 21:20:20,800 - INFO - 部署预处理使用的原始特征（共 12 个）: ['SSXKMLMC', 'SSYJXKMC', 'PYCCMC', 'RXNF', 'XWLX', 'XSLX', 'XSLBMC', 'SZXYMC', 'S_HIT_YEARS', 'S_MAX_TYPE', 'T_HIT_YEARS', 'T_MAX_TYPE']
+2026-04-29 21:20:20,812 - INFO - 编码后特征矩阵形状: (535, 112)，特征数: 112
+2026-04-29 21:20:20,815 - INFO - 已生成交互特征: ['T_MAX_TYPE_x_S_MAX_TYPE', 'T_HIT_YEARS_x_S_HIT_YEARS']
+2026-04-29 21:20:20,816 - INFO - 未启用相关性过滤，保留所有编码特征
+2026-04-29 21:20:20,818 - INFO - 部署预处理对象已保存至: ./output/deployment_artifacts.pkl
+2026-04-29 21:20:20,818 - INFO - 离线生成部署预处理对象完成
+2026-04-29 21:20:20,818 - INFO - ======================================================================
+2026-04-29 21:20:20,818 - INFO - ======================================================================
+2026-04-29 21:20:20,818 - INFO - 开始加载模型和预处理对象...
+2026-04-29 21:20:20,818 - INFO - 部署时将排除以下泄漏/共线特征: ['RISK_LEVEL', 'MULTI_HIT']
+2026-04-29 21:20:20,821 - INFO - 基于ABscore选择最优模型: Logistic (ABscore=0.7753)
+2026-04-29 21:20:20,822 - INFO - 最优模型 Logistic 加载成功
+2026-04-29 21:20:20,823 - INFO - 标准化器加载成功
+2026-04-29 21:20:20,824 - INFO - 最终特征名列表加载成功，共 114 个特征
+2026-04-29 21:20:20,826 - INFO - SHAP背景数据集加载成功，共 100 个样本
+2026-04-29 21:20:20,827 - INFO - 加载最优阈值: 0.02
+2026-04-29 21:20:20,827 - INFO - 所有对象加载完成，服务准备就绪
+2026-04-29 21:20:20,827 - INFO - ======================================================================
+2026-04-29 21:20:20,828 - INFO - 启动Flask服务，地址: http://0.0.0.0:5000
+ * Serving Flask app '10_deployment'
+ * Debug mode: off
+2026-04-29 21:20:20,833 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.8.8.20:5000
+2026-04-29 21:20:20,833 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-30 14:32:38,870 - INFO - 127.0.0.1 - - [30/Apr/2026 14:32:38] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-30 14:32:40,207 - INFO - 127.0.0.1 - - [30/Apr/2026 14:32:40] "GET / HTTP/1.1" 200 -
+2026-04-30 14:33:39,665 - INFO - 收到单例预测请求
+2026-04-30 14:33:39,666 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:33:39,677 - INFO - 数据预处理完成
+2026-04-30 14:33:39,677 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:33:39,679 - INFO - 预测完成，2026年中招风险概率: 0.0001, 风险等级: 低风险
+2026-04-30 14:33:39,679 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:33:39,679 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:33:45,316 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:33:45,319 - INFO - 127.0.0.1 - - [30/Apr/2026 14:33:45] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:34:20,354 - INFO - 收到单例预测请求
+2026-04-30 14:34:20,356 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:34:20,370 - INFO - 数据预处理完成
+2026-04-30 14:34:20,371 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:34:20,373 - INFO - 预测完成，2026年中招风险概率: 0.0006, 风险等级: 低风险
+2026-04-30 14:34:20,373 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:34:20,373 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:34:22,228 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:34:22,231 - INFO - 127.0.0.1 - - [30/Apr/2026 14:34:22] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:35:14,996 - INFO - 收到单例预测请求
+2026-04-30 14:35:14,997 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:35:15,011 - INFO - 数据预处理完成
+2026-04-30 14:35:15,011 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:35:15,013 - INFO - 预测完成，2026年中招风险概率: 0.0024, 风险等级: 低风险
+2026-04-30 14:35:15,013 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:35:15,014 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:35:17,127 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:35:17,129 - INFO - 127.0.0.1 - - [30/Apr/2026 14:35:17] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:35:47,391 - INFO - 收到单例预测请求
+2026-04-30 14:35:47,392 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:35:47,404 - INFO - 数据预处理完成
+2026-04-30 14:35:47,404 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:35:47,406 - INFO - 预测完成，2026年中招风险概率: 0.0010, 风险等级: 低风险
+2026-04-30 14:35:47,406 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:35:47,406 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:35:49,399 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:35:49,402 - INFO - 127.0.0.1 - - [30/Apr/2026 14:35:49] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:36:16,519 - INFO - 收到单例预测请求
+2026-04-30 14:36:16,521 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:36:16,535 - INFO - 数据预处理完成
+2026-04-30 14:36:16,535 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:36:16,537 - INFO - 预测完成，2026年中招风险概率: 0.0051, 风险等级: 低风险
+2026-04-30 14:36:16,537 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:36:16,537 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:36:18,407 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:36:18,409 - INFO - 127.0.0.1 - - [30/Apr/2026 14:36:18] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:56:21,650 - INFO - 收到单例预测请求
+2026-04-30 14:56:21,651 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:56:21,663 - INFO - 数据预处理完成
+2026-04-30 14:56:21,664 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:56:21,665 - INFO - 预测完成，2026年中招风险概率: 0.0001, 风险等级: 低风险
+2026-04-30 14:56:21,666 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:56:21,666 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:56:23,758 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:56:23,761 - INFO - 127.0.0.1 - - [30/Apr/2026 14:56:23] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:57:02,488 - INFO - 收到单例预测请求
+2026-04-30 14:57:02,489 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:57:02,503 - INFO - 数据预处理完成
+2026-04-30 14:57:02,503 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:57:02,505 - INFO - 预测完成，2026年中招风险概率: 0.0004, 风险等级: 低风险
+2026-04-30 14:57:02,505 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:57:02,505 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:57:04,644 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:57:04,647 - INFO - 127.0.0.1 - - [30/Apr/2026 14:57:04] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:57:33,087 - INFO - 收到单例预测请求
+2026-04-30 14:57:33,089 - INFO - 开始预处理数据，样本数: 1
+2026-04-30 14:57:33,103 - INFO - 数据预处理完成
+2026-04-30 14:57:33,103 - INFO - 预处理后特征矩阵形状: (1, 114)
+2026-04-30 14:57:33,105 - INFO - 预测完成，2026年中招风险概率: 0.0000, 风险等级: 低风险
+2026-04-30 14:57:33,105 - INFO - 开始计算SHAP值并生成解释图
+2026-04-30 14:57:33,105 - INFO - 使用PermutationExplainer解释模型
+2026-04-30 14:57:35,391 - INFO - SHAP瀑布图和静态力图生成成功
+2026-04-30 14:57:35,393 - INFO - 127.0.0.1 - - [30/Apr/2026 14:57:35] "POST /api/predict_single HTTP/1.1" 200 -
+2026-04-30 14:58:12,902 - INFO - 127.0.0.1 - - [30/Apr/2026 14:58:12] "GET / HTTP/1.1" 200 -
+2026-04-30 14:58:31,932 - INFO - 127.0.0.1 - - [30/Apr/2026 14:58:31] "GET / HTTP/1.1" 200 -
+2026-04-30 14:59:01,756 - INFO - 127.0.0.1 - - [30/Apr/2026 14:59:01] "GET / HTTP/1.1" 200 -
+2026-04-30 14:59:07,064 - INFO - 127.0.0.1 - - [30/Apr/2026 14:59:07] "GET / HTTP/1.1" 200 -
+2026-04-30 14:59:11,487 - INFO - 127.0.0.1 - - [30/Apr/2026 14:59:11] "GET / HTTP/1.1" 200 -

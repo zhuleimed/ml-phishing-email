@@ -1,0 +1,311 @@
+nohup: ignoring input
+2026-04-14 19:14:10,241 - INFO - ======================================================================
+2026-04-14 19:14:10,241 - INFO - 研究生钓鱼邮件中招数据集 - 探索性与验证性数据分析 (EDA+CDA)
+2026-04-14 19:14:10,241 - INFO - 主控调度脚本 V1.0
+2026-04-14 19:14:10,241 - INFO - 输出根目录: ./output
+2026-04-14 19:14:10,241 - INFO - 日志目录: ./output/LOG
+2026-04-14 19:14:10,242 - INFO - 起始模块索引: 1 (对应模块 1 - 数据初探与清洗)
+2026-04-14 19:14:10,242 - INFO - ======================================================================
+2026-04-14 19:14:10,242 - INFO - ======================================================================
+2026-04-14 19:14:10,242 - INFO - 运行前配置检查
+2026-04-14 19:14:10,242 - INFO - ======================================================================
+2026-04-14 19:14:10,242 - INFO - 输出根目录: ./output
+2026-04-14 19:14:10,242 - INFO - 日志目录: ./output/LOG
+2026-04-14 19:14:10,242 - INFO - 使用 CPU 核心数: 9 (通过 config_eda 设置)
+2026-04-14 19:14:10,242 - INFO - Python 解释器: /home/zhulei/anaconda3/envs/zhulei/bin/python
+2026-04-14 19:14:10,242 - INFO - 当前工作目录: /public/home/hpc/zhulei/superman/quant/code/013_machine_learning/007_钓鱼邮件演练中招数量分析/01_EDA+CDA
+2026-04-14 19:14:10,242 - INFO - 输入数据文件: ./input/risk_data_20260413.csv 存在。
+2026-04-14 19:14:10,242 - INFO - ======================================================================
+2026-04-14 19:14:10,242 - INFO - 开始运行模块 1: 数据初探与清洗 (01_data_inspection.py)
+2026-04-14 19:14:11,812 - INFO - ================================================================================
+2026-04-14 19:14:11,813 - INFO - 模块1：数据初探与清洗 - 开始运行
+2026-04-14 19:14:11,813 - INFO - ================================================================================
+2026-04-14 19:14:11,814 - INFO - Matplotlib 绘图环境配置完成（中文字体强制应用）。
+2026-04-14 19:14:11,817 - INFO - 输出目录: ./output/01_data_summary
+2026-04-14 19:14:11,817 - INFO - 正在加载数据文件: ./input/risk_data_20260413.csv
+2026-04-14 19:14:11,828 - INFO - 原始数据形状: (3547, 14)
+2026-04-14 19:14:11,841 - INFO - 数据加载完成，有效样本数: 3547，特征数: 14
+2026-04-14 19:14:11,841 - INFO - 数据加载成功。形状: (3547, 14)
+2026-04-14 19:14:11,841 - INFO - 生成数据字典...
+2026-04-14 19:14:11,855 - INFO - 数据字典已保存至: ./output/01_data_summary/data_dictionary.csv
+2026-04-14 19:14:11,858 - INFO - 数据字典文本版已保存至: ./output/01_data_summary/data_dictionary.txt
+2026-04-14 19:14:11,858 - INFO - 生成数据总体概览报告...
+2026-04-14 19:14:11,871 - INFO - 数据总体概览报告已保存至: ./output/01_data_summary/data_overview.txt
+2026-04-14 19:14:11,871 - INFO - 开始分析缺失值...
+2026-04-14 19:14:11,876 - INFO - 缺失值统计表已保存至: ./output/01_data_summary/missing_values_summary.csv
+2026-04-14 19:14:11,876 - INFO - 数据集中无缺失值。
+2026-04-14 19:14:11,876 - INFO - 开始检测异常值（基于 IQR 方法）...
+2026-04-14 19:14:11,882 - INFO - 异常值检测完成，共检测 3 个数值特征。
+2026-04-14 19:14:11,884 - INFO - 异常值检测结果已保存至: ./output/01_data_summary/outliers_detection_iqr.csv
+2026-04-14 19:14:11,884 - INFO - 生成综合数据初探报告...
+2026-04-14 19:14:11,886 - INFO - 综合报告已保存至: ./output/01_data_summary/data_inspection_report.txt
+2026-04-14 19:14:11,886 - INFO - 模块1运行完成，总耗时: 0.07 秒 (0.00 分钟)
+2026-04-14 19:14:11,886 - INFO - ================================================================================
+2026-04-14 19:14:11,888 - INFO - 完成标志文件已创建: ./output/LOG/01_data_inspection.done
+2026-04-14 19:14:12,063 - INFO - 模块 1 运行结束，耗时 1.82 秒 (0.03 分钟)
+2026-04-14 19:14:12,063 - INFO - 模块 1 成功完成。
+2026-04-14 19:14:12,081 - INFO - 开始运行模块 2: 单变量探索性分析 (02_univariate_eda.py)
+2026-04-14 19:14:13,654 - INFO - ================================================================================
+2026-04-14 19:14:13,655 - INFO - 模块2：单变量探索性分析（EDA）- 开始运行（修正版 V1.2）
+2026-04-14 19:14:13,655 - INFO - ================================================================================
+2026-04-14 19:14:13,656 - INFO - Matplotlib 绘图环境配置完成（中文字体强制应用）。
+2026-04-14 19:14:13,658 - INFO - 输出目录: ./output/02_univariate_plots
+2026-04-14 19:14:13,658 - INFO - 正在加载数据文件: ./input/risk_data_20260413.csv
+2026-04-14 19:14:13,669 - INFO - 原始数据形状: (3547, 14)
+2026-04-14 19:14:13,682 - INFO - 数据加载完成，有效样本数: 3547，特征数: 14
+2026-04-14 19:14:13,683 - INFO - 数据加载成功。形状: (3547, 14)
+2026-04-14 19:14:13,683 - INFO - 纯数值型特征 (3 个): ['RXNF', 'S_HIT_YEARS', 'T_HIT_YEARS']
+2026-04-14 19:14:13,683 - INFO - 分类型特征 (含二值) (11 个): ['PYCCMC', 'S_MAX_TYPE', 'T_MAX_TYPE', 'RISK_LEVEL', 'SSXKMLMC', 'SSYJXKMC', 'XWLX', 'XSLX', 'XSLBMC', 'SZXYMC', 'MULTI_HIT']
+2026-04-14 19:14:13,683 - INFO - 开始生成数值型特征分布图...
+2026-04-14 19:14:13,683 - INFO -   处理数值特征: RXNF
+2026-04-14 19:14:14,868 - INFO -   数值特征 RXNF 分布图已保存
+2026-04-14 19:14:14,868 - INFO -   处理数值特征: S_HIT_YEARS
+2026-04-14 19:14:16,013 - INFO -   数值特征 S_HIT_YEARS 分布图已保存
+2026-04-14 19:14:16,014 - INFO -   处理数值特征: T_HIT_YEARS
+2026-04-14 19:14:17,129 - INFO -   数值特征 T_HIT_YEARS 分布图已保存
+2026-04-14 19:14:17,130 - INFO - 开始生成分类型特征分布图...
+2026-04-14 19:14:17,130 - INFO -   处理分类特征: PYCCMC (类型: ordinal)
+2026-04-14 19:14:17,535 - INFO -   分类特征 PYCCMC 分布图已保存
+2026-04-14 19:14:17,535 - INFO -   处理分类特征: S_MAX_TYPE (类型: ordinal)
+2026-04-14 19:14:17,830 - INFO -   分类特征 S_MAX_TYPE 分布图已保存
+2026-04-14 19:14:17,830 - INFO -   处理分类特征: T_MAX_TYPE (类型: ordinal)
+2026-04-14 19:14:18,157 - INFO -   分类特征 T_MAX_TYPE 分布图已保存
+2026-04-14 19:14:18,157 - INFO -   处理分类特征: RISK_LEVEL (类型: ordinal)
+2026-04-14 19:14:18,556 - INFO -   分类特征 RISK_LEVEL 分布图已保存
+2026-04-14 19:14:18,556 - INFO -   处理分类特征: SSXKMLMC (类型: nominal)
+2026-04-14 19:14:19,061 - INFO -   分类特征 SSXKMLMC 分布图已保存
+2026-04-14 19:14:19,061 - INFO -   处理分类特征: SSYJXKMC (类型: nominal)
+2026-04-14 19:14:20,137 - INFO -   分类特征 SSYJXKMC 分布图已保存
+2026-04-14 19:14:20,138 - INFO -   处理分类特征: XWLX (类型: nominal)
+2026-04-14 19:14:20,558 - INFO -   分类特征 XWLX 分布图已保存
+2026-04-14 19:14:20,558 - INFO -   处理分类特征: XSLX (类型: nominal)
+2026-04-14 19:14:20,877 - INFO -   分类特征 XSLX 分布图已保存
+2026-04-14 19:14:20,877 - INFO -   处理分类特征: XSLBMC (类型: nominal)
+2026-04-14 19:14:21,508 - INFO -   分类特征 XSLBMC 分布图已保存
+2026-04-14 19:14:21,509 - INFO -   处理分类特征: SZXYMC (类型: nominal)
+2026-04-14 19:14:22,361 - INFO -   分类特征 SZXYMC 分布图已保存
+2026-04-14 19:14:22,362 - INFO -   处理分类特征: MULTI_HIT (类型: binary)
+2026-04-14 19:14:22,681 - INFO -   分类特征 MULTI_HIT 分布图已保存
+2026-04-14 19:14:22,681 - INFO - 生成结局变量专项分布图...
+2026-04-14 19:14:22,965 - INFO -   结局变量 MULTI_HIT 分布图已保存
+2026-04-14 19:14:22,965 - INFO - 生成风险等级专项分布图...
+2026-04-14 19:14:23,324 - INFO -   风险等级 RISK_LEVEL 分布图已保存
+2026-04-14 19:14:23,325 - INFO - 生成单变量分析摘要报告...
+2026-04-14 19:14:23,345 - INFO - 单变量分析摘要报告已保存至: ./output/02_univariate_plots/univariate_analysis_summary.txt
+2026-04-14 19:14:23,345 - INFO - 模块2运行完成，总耗时: 9.69 秒 (0.16 分钟)
+2026-04-14 19:14:23,345 - INFO - 共生成 16 个分布图
+2026-04-14 19:14:23,345 - INFO - ================================================================================
+2026-04-14 19:14:23,346 - INFO - 完成标志文件已创建: ./output/LOG/02_univariate_eda.done
+2026-04-14 19:14:23,619 - INFO - 模块 2 运行结束，耗时 11.54 秒 (0.19 分钟)
+2026-04-14 19:14:23,619 - INFO - 模块 2 成功完成。
+2026-04-14 19:14:23,621 - INFO - 开始运行模块 3: 双变量与多变量探索性分析 (03_bivariate_eda.py)
+2026-04-14 19:14:25,446 - INFO - ================================================================================
+2026-04-14 19:14:25,447 - INFO - 模块3：双变量与多变量探索性分析（EDA）- 开始运行
+2026-04-14 19:14:25,447 - INFO - ================================================================================
+2026-04-14 19:14:25,448 - INFO - Matplotlib 绘图环境配置完成（中文字体强制应用）。
+2026-04-14 19:14:25,449 - INFO - 输出目录: ./output/03_bivariate_plots
+2026-04-14 19:14:25,449 - INFO - 正在加载数据文件: ./input/risk_data_20260413.csv
+2026-04-14 19:14:25,460 - INFO - 原始数据形状: (3547, 14)
+2026-04-14 19:14:25,474 - INFO - 数据加载完成，有效样本数: 3547，特征数: 14
+2026-04-14 19:14:25,474 - INFO - 数据加载成功。形状: (3547, 14)
+2026-04-14 19:14:25,474 - INFO - 进行数值特征间相关性分析...
+2026-04-14 19:14:25,474 - INFO - 计算数值特征相关矩阵...
+2026-04-14 19:14:25,856 - INFO -   Pearson 热力图已保存: ./output/03_bivariate_plots/pearson_correlation_heatmap.png
+2026-04-14 19:14:26,201 - INFO -   Spearman 热力图已保存: ./output/03_bivariate_plots/spearman_correlation_heatmap.png
+2026-04-14 19:14:26,202 - INFO - 进行分类特征间关联分析...
+2026-04-14 19:14:26,202 - INFO - 计算分类特征 Cramér's V 关联矩阵...
+2026-04-14 19:14:27,096 - INFO -   Cramér's V 热力图已保存: ./output/03_bivariate_plots/cramers_v_heatmap.png
+2026-04-14 19:14:27,103 - INFO -   Cramér's V 矩阵已保存: ./output/03_bivariate_plots/cramers_v_matrix.csv
+2026-04-14 19:14:27,104 - INFO - 分析数值特征与目标变量的关系...
+2026-04-14 19:14:28,657 - INFO -   已生成 3 个数值特征与 MULTI_HIT 的分组箱线图/小提琴图。
+2026-04-14 19:14:28,657 - INFO - 计算数值特征与 MULTI_HIT 的点双列相关系数...
+2026-04-14 19:14:28,669 - INFO -   点双列相关系数表已保存: ./output/03_bivariate_plots/point_biserial_correlation.csv
+2026-04-14 19:14:28,872 - INFO -   点双列相关系数条形图已保存: ./output/03_bivariate_plots/point_biserial_correlation_bar.png
+2026-04-14 19:14:28,872 - INFO - 分析分类特征与目标变量的关系...
+2026-04-14 19:14:35,017 - INFO -   已生成 11 个分类特征与 MULTI_HIT 的堆叠条形图。
+2026-04-14 19:14:35,107 - INFO -   条件概率汇总表已保存: ./output/03_bivariate_plots/conditional_probability_all.csv
+2026-04-14 19:14:35,107 - INFO - 进行核心行为特征专项分析...
+2026-04-14 19:14:36,348 - INFO -   导师-学生行为交叉热力图已保存: ./output/03_bivariate_plots/behavior_vs_target_plots/T_MAX_TYPE_vs_S_MAX_TYPE_heatmap.png
+2026-04-14 19:14:36,607 - INFO -   风险等级马赛克图已保存: ./output/03_bivariate_plots/behavior_vs_target_plots/risk_level_mosaic.png
+2026-04-14 19:14:36,607 - INFO - 生成双变量分析摘要报告...
+2026-04-14 19:14:36,695 - INFO - 双变量分析摘要报告已保存至: ./output/03_bivariate_plots/bivariate_analysis_report.txt
+2026-04-14 19:14:36,696 - INFO - 模块3运行完成，总耗时: 11.25 秒 (0.19 分钟)
+2026-04-14 19:14:36,696 - INFO - ================================================================================
+2026-04-14 19:14:36,697 - INFO - 完成标志文件已创建: ./output/LOG/03_bivariate_eda.done
+2026-04-14 19:14:36,921 - INFO - 模块 3 运行结束，耗时 13.30 秒 (0.22 分钟)
+2026-04-14 19:14:36,922 - INFO - 模块 3 成功完成。
+2026-04-14 19:14:36,923 - INFO - 开始运行模块 4: 降维与聚类分析 (04_dimension_reduction.py)
+2026-04-14 19:14:44.365673: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+OMP: Info #155: KMP_AFFINITY: Initial OS proc set respected: 0-35
+OMP: Info #216: KMP_AFFINITY: decoding x2APIC ids.
+OMP: Info #157: KMP_AFFINITY: 36 available OS procs
+OMP: Info #158: KMP_AFFINITY: Uniform topology
+OMP: Info #289: KMP_AFFINITY: topology layer "LL cache" is equivalent to "socket".
+OMP: Info #289: KMP_AFFINITY: topology layer "L3 cache" is equivalent to "socket".
+OMP: Info #289: KMP_AFFINITY: topology layer "L2 cache" is equivalent to "core".
+OMP: Info #289: KMP_AFFINITY: topology layer "L1 cache" is equivalent to "core".
+OMP: Info #191: KMP_AFFINITY: 2 sockets x 18 cores/socket x 1 thread/core (36 total cores)
+OMP: Info #218: KMP_AFFINITY: OS proc to physical thread map:
+OMP: Info #172: KMP_AFFINITY: OS proc 0 maps to socket 0 core 0 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 1 maps to socket 0 core 1 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 2 maps to socket 0 core 2 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 3 maps to socket 0 core 3 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 4 maps to socket 0 core 4 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 5 maps to socket 0 core 8 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 6 maps to socket 0 core 9 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 7 maps to socket 0 core 10 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 8 maps to socket 0 core 11 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 9 maps to socket 0 core 16 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 10 maps to socket 0 core 17 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 11 maps to socket 0 core 18 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 12 maps to socket 0 core 19 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 13 maps to socket 0 core 20 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 14 maps to socket 0 core 24 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 15 maps to socket 0 core 25 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 16 maps to socket 0 core 26 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 17 maps to socket 0 core 27 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 18 maps to socket 1 core 0 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 19 maps to socket 1 core 1 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 20 maps to socket 1 core 2 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 21 maps to socket 1 core 3 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 22 maps to socket 1 core 4 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 23 maps to socket 1 core 8 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 24 maps to socket 1 core 9 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 25 maps to socket 1 core 10 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 26 maps to socket 1 core 11 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 27 maps to socket 1 core 16 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 28 maps to socket 1 core 17 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 29 maps to socket 1 core 18 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 30 maps to socket 1 core 19 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 31 maps to socket 1 core 20 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 32 maps to socket 1 core 24 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 33 maps to socket 1 core 25 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 34 maps to socket 1 core 26 thread 0 
+OMP: Info #172: KMP_AFFINITY: OS proc 35 maps to socket 1 core 27 thread 0 
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352263 thread 0 bound to OS proc set 0
+2026-04-14 19:14:49,370 - INFO - ================================================================================
+2026-04-14 19:14:49,371 - INFO - 模块4：降维与聚类分析 - 开始运行
+2026-04-14 19:14:49,371 - INFO - ================================================================================
+2026-04-14 19:14:49,373 - INFO - Matplotlib 绘图环境配置完成（中文字体强制应用）。
+2026-04-14 19:14:49,373 - INFO - 输出目录: ./output/04_dimension_reduction
+2026-04-14 19:14:49,373 - INFO - 正在加载数据文件: ./input/risk_data_20260413.csv
+2026-04-14 19:14:49,385 - INFO - 原始数据形状: (3547, 14)
+2026-04-14 19:14:49,398 - INFO - 数据加载完成，有效样本数: 3547，特征数: 14
+2026-04-14 19:14:49,398 - INFO - 数据加载成功。形状: (3547, 14)
+2026-04-14 19:14:49,398 - INFO - 对数据进行编码与标准化...
+2026-04-14 19:14:49,399 - INFO - 开始对数据进行编码（用于降维与聚类）...
+2026-04-14 19:14:49,413 - INFO - 编码完成，原始特征 14 个 -> 编码后特征 146 个。
+2026-04-14 19:14:49,413 - INFO - 编码后特征数: 146
+2026-04-14 19:14:49,429 - INFO - 数据标准化完成。
+2026-04-14 19:14:49,429 - INFO - 执行 PCA 分析...
+2026-04-14 19:14:58,691 - INFO -   PCA 碎石图已保存: ./output/04_dimension_reduction/pca_scree.png
+2026-04-14 19:14:59,407 - INFO -   PCA 二维投影 (按 MULTI_HIT) 已保存: ./output/04_dimension_reduction/pca_2d_target.png
+2026-04-14 19:14:59,860 - INFO -   PCA 二维投影 (按 RISK_LEVEL) 已保存: ./output/04_dimension_reduction/pca_2d_risk.png
+2026-04-14 19:15:00,384 - INFO -   PCA 三维投影已保存: ./output/04_dimension_reduction/pca_3d_target.png
+2026-04-14 19:15:00,385 - INFO - 执行 t-SNE 分析...
+2026-04-14 19:15:00,385 - INFO - t-SNE 参数: perplexity=30
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352409 thread 9 bound to OS proc set 1
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352410 thread 10 bound to OS proc set 2
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352411 thread 11 bound to OS proc set 3
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352412 thread 12 bound to OS proc set 4
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352413 thread 13 bound to OS proc set 5
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352414 thread 14 bound to OS proc set 6
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352415 thread 15 bound to OS proc set 7
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352416 thread 16 bound to OS proc set 8
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352417 thread 17 bound to OS proc set 9
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352418 thread 18 bound to OS proc set 10
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352419 thread 19 bound to OS proc set 11
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352420 thread 20 bound to OS proc set 12
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352421 thread 21 bound to OS proc set 13
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352422 thread 22 bound to OS proc set 14
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352423 thread 23 bound to OS proc set 15
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352424 thread 24 bound to OS proc set 16
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352425 thread 25 bound to OS proc set 17
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352426 thread 26 bound to OS proc set 18
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352427 thread 27 bound to OS proc set 19
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352428 thread 28 bound to OS proc set 20
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352429 thread 29 bound to OS proc set 21
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352430 thread 30 bound to OS proc set 22
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352431 thread 31 bound to OS proc set 23
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352432 thread 32 bound to OS proc set 24
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352433 thread 33 bound to OS proc set 25
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352434 thread 34 bound to OS proc set 26
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352435 thread 35 bound to OS proc set 27
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352436 thread 36 bound to OS proc set 28
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352437 thread 37 bound to OS proc set 29
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352438 thread 38 bound to OS proc set 30
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352439 thread 39 bound to OS proc set 31
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352440 thread 40 bound to OS proc set 32
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352441 thread 41 bound to OS proc set 33
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352442 thread 42 bound to OS proc set 34
+OMP: Info #254: KMP_AFFINITY: pid 352263 tid 352443 thread 43 bound to OS proc set 35
+2026-04-14 19:15:11,832 - INFO -   t-SNE (按 MULTI_HIT) 已保存: ./output/04_dimension_reduction/tsne_2d_target.png
+2026-04-14 19:15:12,318 - INFO -   t-SNE (按 RISK_LEVEL) 已保存: ./output/04_dimension_reduction/tsne_2d_risk.png
+2026-04-14 19:15:12,318 - INFO - 执行 UMAP 分析...
+2026-04-14 19:15:38,479 - INFO -   UMAP (按 MULTI_HIT) 已保存: ./output/04_dimension_reduction/umap_2d_target.png
+2026-04-14 19:15:38,917 - INFO -   UMAP (按 RISK_LEVEL) 已保存: ./output/04_dimension_reduction/umap_2d_risk.png
+2026-04-14 19:15:38,917 - INFO - 执行 KMeans 聚类分析...
+2026-04-14 19:15:44,142 - INFO -   K=2, 轮廓系数=0.0559, 惯性=494968.32
+2026-04-14 19:15:50,289 - INFO -   K=3, 轮廓系数=0.0097, 惯性=489621.47
+2026-04-14 19:15:57,084 - INFO -   K=4, 轮廓系数=0.0681, 惯性=472721.04
+2026-04-14 19:16:03,493 - INFO -   K=5, 轮廓系数=-0.0879, 惯性=469113.35
+2026-04-14 19:16:10,410 - INFO -   K=6, 轮廓系数=0.0140, 惯性=460954.08
+2026-04-14 19:16:17,791 - INFO -   K=7, 轮廓系数=0.0263, 惯性=453745.79
+2026-04-14 19:16:18,035 - INFO -   轮廓系数图已保存: ./output/04_dimension_reduction/silhouette_score.png，最佳 K = 4
+2026-04-14 19:16:24,344 - INFO -   PCA 二维聚类图已保存: ./output/04_dimension_reduction/pca_2d_clustered.png
+2026-04-14 19:16:33,233 - INFO -   PCA 三维聚类图已保存: ./output/04_dimension_reduction/pca_3d_clustered.png
+2026-04-14 19:16:33,262 - INFO -   聚类 vs MULTI_HIT 交叉表已保存: ./output/04_dimension_reduction/cluster_vs_target_crosstab.csv
+2026-04-14 19:16:33,270 - INFO -   聚类 vs RISK_LEVEL 交叉表已保存: ./output/04_dimension_reduction/cluster_vs_risk_crosstab.csv
+2026-04-14 19:16:33,271 - INFO - 降维与聚类分析报告已保存至: ./output/04_dimension_reduction/dimensionality_reduction_report.txt
+2026-04-14 19:16:33,271 - INFO - 模块4运行完成，总耗时: 103.90 秒 (1.73 分钟)
+2026-04-14 19:16:33,272 - INFO - ================================================================================
+2026-04-14 19:16:33,273 - INFO - 完成标志文件已创建: ./output/LOG/04_dimension_reduction.done
+2026-04-14 19:16:35,573 - INFO - 模块 4 运行结束，耗时 118.65 秒 (1.98 分钟)
+2026-04-14 19:16:35,573 - INFO - 模块 4 成功完成。
+2026-04-14 19:16:35,575 - INFO - 开始运行模块 5: 验证性数据分析（统计推断） (05_cda_inference.py)
+2026-04-14 19:16:37,152 - INFO - ================================================================================
+2026-04-14 19:16:37,153 - INFO - 模块5：验证性数据分析（CDA）- 开始运行
+2026-04-14 19:16:37,153 - INFO - ================================================================================
+2026-04-14 19:16:37,154 - INFO - Matplotlib 绘图环境配置完成（中文字体强制应用）。
+2026-04-14 19:16:37,154 - INFO - 输出目录: ./output/05_cda_results
+2026-04-14 19:16:37,155 - INFO - 正在加载数据文件: ./input/risk_data_20260413.csv
+2026-04-14 19:16:37,165 - INFO - 原始数据形状: (3547, 14)
+2026-04-14 19:16:37,179 - INFO - 数据加载完成，有效样本数: 3547，特征数: 14
+2026-04-14 19:16:37,179 - INFO - 数据加载成功。形状: (3547, 14)
+2026-04-14 19:16:37,179 - INFO - 执行分类特征与目标变量的卡方检验...
+2026-04-14 19:16:37,254 - INFO -   卡方检验结果已保存: ./output/05_cda_results/chi_square_results.csv
+2026-04-14 19:16:37,578 - INFO -   卡方检验热力图已保存: ./output/05_cda_results/chi_square_heatmap.png
+2026-04-14 19:16:37,578 - INFO - 执行数值特征与目标变量的点双列相关检验...
+2026-04-14 19:16:37,591 - INFO -   点双列相关结果已保存: ./output/05_cda_results/point_biserial_results.csv
+2026-04-14 19:16:37,800 - INFO -   点双列相关条形图已保存: ./output/05_cda_results/correlation_barplot.png
+2026-04-14 19:16:37,800 - INFO - 执行数值特征在不同 RISK_LEVEL 水平下的 Kruskal-Wallis 检验...
+2026-04-14 19:16:37,814 - INFO -   Kruskal-Wallis 检验结果已保存: ./output/05_cda_results/kruskal_wallis_results.csv
+2026-04-14 19:16:37,814 - INFO - 执行 Dunn 事后检验...
+2026-04-14 19:16:37,856 - INFO -   Dunn 事后检验结果已保存: ./output/05_cda_results/dunn_posthoc_results.csv
+2026-04-14 19:16:38,376 - INFO -   效应量森林图已保存: ./output/05_cda_results/effect_size_forest_plot.png
+2026-04-14 19:16:38,380 - INFO - CDA 综合报告已保存至: ./output/05_cda_results/cda_inference_report.txt
+2026-04-14 19:16:38,380 - INFO - 模块5运行完成，总耗时: 1.23 秒 (0.02 分钟)
+2026-04-14 19:16:38,380 - INFO - ================================================================================
+2026-04-14 19:16:38,381 - INFO - 完成标志文件已创建: ./output/LOG/05_cda_inference.done
+2026-04-14 19:16:38,585 - INFO - 模块 5 运行结束，耗时 3.01 秒 (0.05 分钟)
+2026-04-14 19:16:38,585 - INFO - 模块 5 成功完成。
+2026-04-14 19:16:38,586 - INFO - 开始运行模块 6: 综合报告生成 (06_report_generation.py)
+2026-04-14 19:16:40,144 - INFO - ================================================================================
+2026-04-14 19:16:40,145 - INFO - 模块6：综合报告生成与结果归档 - 开始运行
+2026-04-14 19:16:40,145 - INFO - ================================================================================
+2026-04-14 19:16:40,146 - INFO - Matplotlib 绘图环境配置完成（中文字体强制应用）。
+2026-04-14 19:16:40,147 - INFO - 报告输出目录: ./output/06_final_report
+2026-04-14 19:16:40,147 - INFO - 构建报告内容...
+2026-04-14 19:16:40,179 - INFO - 综合报告已保存至: ./output/06_final_report/EDA_CDA_Comprehensive_Report.html
+2026-04-14 19:16:40,180 - INFO - 模块6运行完成，总耗时: 0.04 秒 (0.00 分钟)
+2026-04-14 19:16:40,180 - INFO - ================================================================================
+2026-04-14 19:16:40,181 - INFO - 完成标志文件已创建: ./output/LOG/06_report_generation.done
+2026-04-14 19:16:40,181 - INFO - 请使用浏览器打开以下文件查看完整报告:
+  ./output/06_final_report/EDA_CDA_Comprehensive_Report.html
+2026-04-14 19:16:40,352 - INFO - 模块 6 运行结束，耗时 1.77 秒 (0.03 分钟)
+2026-04-14 19:16:40,352 - INFO - 模块 6 成功完成。
+2026-04-14 19:16:40,353 - INFO - ======================================================================
+2026-04-14 19:16:40,354 - INFO - 主控脚本执行完毕，总耗时 150.11 秒 (2.50 分钟)
+2026-04-14 19:16:40,354 - INFO - 最终报告位置: ./output/06_final_report/EDA_CDA_Comprehensive_Report.html
+2026-04-14 19:16:40,354 - INFO - ======================================================================

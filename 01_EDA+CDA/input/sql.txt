@@ -1,0 +1,78 @@
+-- 钓鱼邮件演练中招学生深度分析表（含风险等级TYPE）
+CREATE TABLE EMAIL_HIT_STAT_FINAL AS
+SELECT
+    -- 学生基本信息
+    S.XH,                 -- 学生学号
+    S.DYDSGH,             -- 导师工号
+
+    -- 学科培养相关（完全保留原始字段名）
+    S.SSXKMLMC,           -- 所属学科门类名称
+    S.SSXKMLDM,           -- 所属学科门类代码
+    S.SSYJXKMC,           -- 所属一级学科名称
+    S.SSYJXKDM,           -- 所属一级学科代码
+    S.PYCCMC,             -- 培养层次名称
+    S.RXNF,               -- 入学年份
+    S.XWLX,               -- 学位类型
+    S.XSLX,               -- 学生类型
+    S.XSLBMC,             -- 学生类别名称
+    S.SZXYMC,             -- 所在学院名称
+
+    -- ==================== 学生中招核心分析（含TYPE危险等级） ====================
+    STU.HIT_YEARS,        -- 学生中招年份数量
+    STU.YEAR_LIST,        -- 学生中招年份列表
+    STU.MAX_TYPE,         -- 学生最高风险行为(1=点击 2=提交数据)
+    STU.BEHAVIOR,         -- 学生风险行为描述
+    STU.MULTI_HIT,        -- 学生是否多次中招(Y/N)
+
+    -- ==================== 导师中招信息 ====================
+    TUT.HIT_YEARS AS TUTOR_HIT_YEARS,   -- 导师中招年份数量
+    TUT.YEAR_LIST AS TUTOR_YEAR_LIST,   -- 导师中招年份列表
+    TUT.MAX_TYPE  AS TUTOR_MAX_TYPE,    -- 导师最高风险行为
+
+    -- ==================== 整体风险等级（核心结论） ====================
+    CASE
+        WHEN STU.MAX_TYPE = 2 AND TUT.MAX_TYPE = 2 THEN '极高风险-师生均提交数据'
+        WHEN STU.MAX_TYPE = 2 AND TUT.HIT_YEARS > 0 THEN '高风险-学生提交+导师中招'
+        WHEN STU.MAX_TYPE = 2 THEN '较高风险-学生提交数据'
+        WHEN STU.MAX_TYPE = 1 AND TUT.HIT_YEARS > 0 THEN '中风险-学生点击+导师中招'
+        WHEN STU.MAX_TYPE = 1 THEN '低风险-仅点击链接'
+        ELSE '常规风险'
+    END AS RISK_LEVEL
+
+FROM STD_YJS S
+
+-- 学生中招聚合统计（包含type风险分析，只保留中招学生）
+JOIN (
+    SELECT
+        XGH,
+        COUNT(DISTINCT YEAR) AS HIT_YEARS,
+        LISTAGG(DISTINCT YEAR, ',') WITHIN GROUP (ORDER BY YEAR) AS YEAR_LIST,
+        MAX(TO_NUMBER(TYPE)) AS MAX_TYPE,  -- 取最高风险行为
+        
+        -- 👇👇👇 这里已修改：支持同时出现点击+提交数据
+        CASE
+            WHEN MAX(CASE WHEN TYPE = 1 THEN 1 ELSE 0 END) = 1
+                 AND MAX(CASE WHEN TYPE = 2 THEN 1 ELSE 0 END) = 1
+                 THEN '点击链接+提交数据'
+            WHEN MAX(CASE WHEN TYPE = 2 THEN 1 ELSE 0 END) = 1
+                 THEN '提交数据'
+            WHEN MAX(CASE WHEN TYPE = 1 THEN 1 ELSE 0 END) = 1
+                 THEN '点击链接'
+            ELSE '未知'
+        END AS BEHAVIOR,
+        
+        CASE WHEN COUNT(DISTINCT YEAR) >= 2 THEN 'Y' ELSE 'N' END AS MULTI_HIT
+    FROM EMAIL_HIT_EVENT
+    GROUP BY XGH
+) STU ON S.XH = STU.XGH
+
+-- 导师中招统计
+LEFT JOIN (
+    SELECT
+        XGH,
+        COUNT(DISTINCT YEAR) AS HIT_YEARS,
+        LISTAGG(DISTINCT YEAR, ',') WITHIN GROUP (ORDER BY YEAR) AS YEAR_LIST,
+        MAX(TO_NUMBER(TYPE)) AS MAX_TYPE
+    FROM EMAIL_HIT_EVENT
+    GROUP BY XGH
+) TUT ON S.DYDSGH = TUT.XGH;

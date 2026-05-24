@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>钓鱼邮件中招风险预测系统 V2.0</title>
+    <!-- 引入 Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入 Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* ==================== 全局样式 ==================== */
+        body {
+            padding-top: 20px;
+            background-color: #f8f9fa;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        .container {
+            max-width: 1400px;
+        }
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            border-radius: 10px;
+            border: none;
+        }
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: 600;
+            padding: 15px 20px;
+        }
+        .result-card {
+            border: 3px solid #28a745;
+            transition: all 0.3s ease;
+        }
+        .result-card.danger {
+            border-color: #dc3545;
+        }
+        .shap-img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-tabs .nav-link {
+            font-weight: 500;
+            color: #6c757d;
+            border: none;
+            padding: 12px 20px;
+        }
+        .nav-tabs .nav-link.active {
+            font-weight: 600;
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            background-color: transparent;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+        .section-title {
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #343a40;
+            font-weight: 600;
+        }
+        .feature-group {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .probability-display {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .risk-badge {
+            font-size: 1.2rem;
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #0d6efd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display: none;
+        }
+        .feature-help {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 3px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            padding: 10px 30px;
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0a58ca;
+        }
+        .model-info {
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .alert-warning {
+            background-color: #fff3cd;
+            border-color: #ffecb5;
+            color: #856404;
+        }
+        .table-responsive {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .plot-container {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载遮罩层，用于异步请求时显示 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="text-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="visually-hidden">加载中...</span>
+            </div>
+            <p class="mt-3">正在处理中，请稍候...</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- ==================== 标题区域 ==================== -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1 class="display-5 fw-bold text-primary">钓鱼邮件中招风险预测系统 V2.0</h1>
+                <p class="lead text-muted">基于机器学习模型的研究生网络安全风险评估（含学生-导师双视角中招行为）</p>
+                
+                <!-- 模型信息卡片 -->
+                <div class="model-info">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="mb-1"><strong>当前模型:</strong> <span id="currentModel" class="text-primary">{{ config.best_model_name }}</span></p>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="mb-1"><strong>决策阈值:</strong> <span id="currentThreshold" class="text-success">{{ config.optimal_threshold * 100 }}%</span></p>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="mb-1 text-muted"><i class="bi bi-shield-exclamation"></i> <strong>预测结果仅供参考</strong> </p>
+                        </div>
+                    </div>
+                    <p class="mb-0 text-muted small">注：阈值基于Youden指数最大化策略优化得到。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 标签页导航 ==================== -->
+        <ul class="nav nav-tabs mb-4" id="predictionTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="single-tab" data-bs-toggle="tab" data-bs-target="#single" type="button" role="tab" aria-controls="single" aria-selected="true">
+                    <i class="bi bi-person-fill me-2"></i>单例预测
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="batch-tab" data-bs-toggle="tab" data-bs-target="#batch" type="button" role="tab" aria-controls="batch" aria-selected="false">
+                    <i class="bi bi-people-fill me-2"></i>批量预测
+                </button>
+            </li>
+            <!-- 核心变量研究选项卡：仅当后端启用时显示 -->
+            {% if config.core_analysis_enabled %}
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="core-tab" data-bs-toggle="tab" data-bs-target="#core" type="button" role="tab" aria-controls="core" aria-selected="false">
+                    <i class="bi bi-diagram-3-fill me-2"></i>核心变量研究
+                </button>
+            </li>
+            {% endif %}
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="help-tab" data-bs-toggle="tab" data-bs-target="#help" type="button" role="tab" aria-controls="help" aria-selected="false">
+                    <i class="bi bi-question-circle me-2"></i>使用帮助
+                </button>
+            </li>
+        </ul>
+
+        <!-- ==================== 标签页内容 ==================== -->
+        <div class="tab-content" id="predictionTabsContent">
+            <!-- ---------- 单例预测面板 ---------- -->
+            <div class="tab-pane fade show active" id="single" role="tabpanel" aria-labelledby="single-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-input-cursor-text me-2"></i>请输入学生信息（含新增行为特征）</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-box">
+                            <h6><i class="bi bi-info-circle me-2"></i>填写说明</h6>
+                            <p class="mb-0">
+                                请根据学生的实际情况填写以下信息。所有字段均为必填。<br>
+                                <strong>新增字段说明：</strong><br>
+                                - S_HIT_YEARS：学生中招年份数量（1/2/3）<br>
+                                - S_MAX_TYPE：学生中招行为等级（1=仅点击链接，2=点击并提交数据）<br>
+                                - T_HIT_YEARS：导师中招年份数量（0=导师未中招，1/2/3）<br>
+                                - T_MAX_TYPE：导师中招行为等级（0=导师未中招，1=仅点击链接，2=点击并提交数据）
+                            </p>
+                        </div>
+                        
+                        <!-- 单例预测表单 -->
+                        <form id="singlePredictionForm">
+                            <div class="row">
+                                <!-- 左侧列：学生背景信息 + 学生行为 -->
+                                <div class="col-md-6">
+                                    <div class="feature-group">
+                                        <h6 class="section-title"><i class="bi bi-person-badge me-2"></i>学生背景信息</h6>
+                                        
+                                        <!-- 所属学科门类 -->
+                                        <div class="mb-3">
+                                            <label for="SSXKMLMC" class="form-label">所属学科门类</label>
+                                            <select class="form-select" id="SSXKMLMC" name="SSXKMLMC" required>
+                                                <option value="">请选择</option>
+                                                <option value="法学">法学</option>
+                                                <option value="工学">工学</option>
+                                                <option value="管理学">管理学</option>
+                                                <option value="交叉学科">交叉学科</option>
+                                                <option value="教育学">教育学</option>
+                                                <option value="经济学">经济学</option>
+                                                <option value="理学">理学</option>
+                                                <option value="文学">文学</option>
+                                                <option value="医学">医学</option>
+                                                <option value="艺术学">艺术学</option>
+                                                <option value="哲学">哲学</option>
+                                            </select>
+                                            <div class="feature-help">学生所属的学科门类</div>
+                                        </div>
+                                        
+                                        <!-- 所属一级学科 -->
+                                        <div class="mb-3">
+                                            <label for="SSYJXKMC" class="form-label">所属一级学科</label>
+                                            <select class="form-select" id="SSYJXKMC" name="SSYJXKMC" required>
+                                                <option value="">请选择</option>
+                                                <option value="安全科学与工程">安全科学与工程</option>
+                                                <option value="材料科学与工程">材料科学与工程</option>
+                                                <option value="材料与化工">材料与化工</option>
+                                                <option value="测绘科学与技术">测绘科学与技术</option>
+                                                <option value="城市规划">城市规划</option>
+                                                <option value="地质学">地质学</option>
+                                                <option value="地质资源与地质工程">地质资源与地质工程</option>
+                                                <option value="电气工程">电气工程</option>
+                                                <option value="电子科学与技术">电子科学与技术</option>
+                                                <option value="电子信息">电子信息</option>
+                                                <option value="动力工程及工程热物理">动力工程及工程热物理</option>
+                                                <option value="法律">法律</option>
+                                                <option value="法学">法学</option>
+                                                <option value="翻译">翻译</option>
+                                                <option value="工程">工程</option>
+                                                <option value="工程管理">工程管理</option>
+                                                <option value="工商管理">工商管理</option>
+                                                <option value="公共管理">公共管理</option>
+                                                <option value="公共卫生">公共卫生</option>
+                                                <option value="公共卫生与预防医学">公共卫生与预防医学</option>
+                                                <option value="管理科学与工程">管理科学与工程</option>
+                                                <option value="航空宇航科学与技术">航空宇航科学与技术</option>
+                                                <option value="护理">护理</option>
+                                                <option value="护理学">护理学</option>
+                                                <option value="化学">化学</option>
+                                                <option value="化学工程与技术">化学工程与技术</option>
+                                                <option value="环境科学与工程">环境科学与工程</option>
+                                                <option value="机械">机械</option>
+                                                <option value="机械工程">机械工程</option>
+                                                <option value="基础医学">基础医学</option>
+                                                <option value="计算机科学与技术">计算机科学与技术</option>
+                                                <option value="建筑学">建筑学</option>
+                                                <option value="交通运输">交通运输</option>
+                                                <option value="交通运输工程">交通运输工程</option>
+                                                <option value="教育">教育</option>
+                                                <option value="金融">金融</option>
+                                                <option value="控制科学与工程">控制科学与工程</option>
+                                                <option value="口腔医学">口腔医学</option>
+                                                <option value="矿业工程">矿业工程</option>
+                                                <option value="力学">力学</option>
+                                                <option value="临床医学">临床医学</option>
+                                                <option value="马克思主义理论">马克思主义理论</option>
+                                                <option value="能源动力">能源动力</option>
+                                                <option value="人工智能">人工智能</option>
+                                                <option value="设计">设计</option>
+                                                <option value="设计学">设计学</option>
+                                                <option value="社会工作">社会工作</option>
+                                                <option value="社会学">社会学</option>
+                                                <option value="生物学">生物学</option>
+                                                <option value="生物与医药">生物与医药</option>
+                                                <option value="数学">数学</option>
+                                                <option value="特种医学">特种医学</option>
+                                                <option value="统计学">统计学</option>
+                                                <option value="图书情报">图书情报</option>
+                                                <option value="土木工程">土木工程</option>
+                                                <option value="土木水利">土木水利</option>
+                                                <option value="外国语言文学">外国语言文学</option>
+                                                <option value="物理学">物理学</option>
+                                                <option value="心理学">心理学</option>
+                                                <option value="新能源与储能工程">新能源与储能工程</option>
+                                                <option value="新闻与传播">新闻与传播</option>
+                                                <option value="信息与通信工程">信息与通信工程</option>
+                                                <option value="药学">药学</option>
+                                                <option value="冶金工程">冶金工程</option>
+                                                <option value="艺术">艺术</option>
+                                                <option value="艺术学理论">艺术学理论</option>
+                                                <option value="应用经济学">应用经济学</option>
+                                                <option value="应用统计">应用统计</option>
+                                                <option value="哲学">哲学</option>
+                                                <option value="智能科学与技术">智能科学与技术</option>
+                                                <option value="中国语言文学">中国语言文学</option>
+                                                <option value="资源与环境">资源与环境</option>
+                                            </select>
+                                            <div class="feature-help">学生所属的具体一级学科</div>
+                                        </div>
+                                        
+                                        <!-- 培养层次 -->
+                                        <div class="mb-3">
+                                            <label for="PYCCMC" class="form-label">培养层次</label>
+                                            <select class="form-select" id="PYCCMC" name="PYCCMC" required>
+                                                <option value="">请选择</option>
+                                                <option value="硕士">硕士</option>
+                                                <option value="博士">博士</option>
+                                            </select>
+                                            <div class="feature-help">学生的培养层次</div>
+                                        </div>
+                                        
+                                        <!-- 入学年份 -->
+                                        <div class="mb-3">
+                                            <label for="RXNF" class="form-label">入学年份</label>
+                                            <select class="form-select" id="RXNF" name="RXNF" required>
+                                                <option value="">请选择</option>
+                                                <option value="2012">2012</option>
+                                                <option value="2014">2014</option>
+                                                <option value="2015">2015</option>
+                                                <option value="2016">2016</option>
+                                                <option value="2017">2017</option>
+                                                <option value="2018">2018</option>
+                                                <option value="2019">2019</option>
+                                                <option value="2020">2020</option>
+                                                <option value="2021">2021</option>
+                                                <option value="2022">2022</option>
+                                                <option value="2023">2023</option>
+                                                <option value="2024">2024</option>
+                                                <option value="2025">2025</option>
+                                            </select>
+                                            <div class="feature-help">学生的入学年份</div>
+                                        </div>
+
+                                        <!-- 新增：学生自身中招行为 -->
+                                        <h6 class="section-title mt-4"><i class="bi bi-exclamation-triangle me-2"></i>学生中招行为</h6>
+                                        <div class="mb-3">
+                                            <label for="S_HIT_YEARS" class="form-label">学生中招年份数量 (S_HIT_YEARS)</label>
+                                            <select class="form-select" id="S_HIT_YEARS" name="S_HIT_YEARS" required>
+                                                <option value="">请选择</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                            </select>
+                                            <div class="feature-help">学生在历年演练中中招的年份总数（1~3年）</div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="S_MAX_TYPE" class="form-label">学生中招行为等级 (S_MAX_TYPE)</label>
+                                            <select class="form-select" id="S_MAX_TYPE" name="S_MAX_TYPE" required>
+                                                <option value="">请选择</option>
+                                                <option value="1">1（仅点击链接）</option>
+                                                <option value="2">2（点击链接并提交数据）</option>
+                                            </select>
+                                            <div class="feature-help">学生最严重的一次中招行为，等级越高越危险</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 右侧列：学位类型、学生类别、学院、导师行为 -->
+                                <div class="col-md-6">
+                                    <div class="feature-group">
+                                        <h6 class="section-title"><i class="bi bi-mortarboard-fill me-2"></i>学位与类型</h6>
+                                        
+                                        <!-- 学位类型 -->
+                                        <div class="mb-3">
+                                            <label for="XWLX" class="form-label">学位类型</label>
+                                            <select class="form-select" id="XWLX" name="XWLX" required>
+                                                <option value="">请选择</option>
+                                                <option value="学术型">学术型</option>
+                                                <option value="专业型">专业型</option>
+                                            </select>
+                                            <div class="feature-help">学生的学位类型</div>
+                                        </div>
+                                        
+                                        <!-- 学生类型 -->
+                                        <div class="mb-3">
+                                            <label for="XSLX" class="form-label">学生类型</label>
+                                            <select class="form-select" id="XSLX" name="XSLX" required>
+                                                <option value="">请选择</option>
+                                                <option value="全日制">全日制</option>
+                                                <option value="非全日制">非全日制</option>
+                                            </select>
+                                            <div class="feature-help">学生的学习类型</div>
+                                        </div>
+                                        
+                                        <!-- 学生类别 -->
+                                        <div class="mb-3">
+                                            <label for="XSLBMC" class="form-label">学生类别</label>
+                                            <select class="form-select" id="XSLBMC" name="XSLBMC" required>
+                                                <option value="">请选择</option>
+                                                <option value="八年制">八年制</option>
+                                                <option value="本-博创新人才">本-博创新人才</option>
+                                                <option value="博士研究生">博士研究生</option>
+                                                <option value="博士专业学位研究生">博士专业学位研究生</option>
+                                                <option value="来华留学博士生">来华留学博士生</option>
+                                                <option value="来华留学硕士生">来华留学硕士生</option>
+                                                <option value="来华留学专业学位硕士生">来华留学专业学位硕士生</option>
+                                                <option value="硕士非全日制专业学位研究生">硕士非全日制专业学位研究生</option>
+                                                <option value="硕士研究生">硕士研究生</option>
+                                                <option value="硕士研究生课程进修班学员">硕士研究生课程进修班学员</option>
+                                                <option value="硕士专业学位研究生">硕士专业学位研究生</option>
+                                                <option value="同等学力硕士">同等学力硕士</option>
+                                                <option value="直博生">直博生</option>
+                                                <option value="专业型直博生">专业型直博生</option>
+                                                <option value="专业学位博士研究生课程旁听生">专业学位博士研究生课程旁听生</option>
+                                            </select>
+                                            <div class="feature-help">学生的具体类别</div>
+                                        </div>
+                                        
+                                        <!-- 所在学院 -->
+                                        <div class="mb-3">
+                                            <label for="SZXYMC" class="form-label">所在学院</label>
+                                            <select class="form-select" id="SZXYMC" name="SZXYMC" required>
+                                                <option value="">请选择</option>
+                                                <option value="材料科学与工程学院">材料科学与工程学院</option>
+                                                <option value="大数据研究院">大数据研究院</option>
+                                                <option value="地球科学与信息物理学院">地球科学与信息物理学院</option>
+                                                <option value="电子信息学院">电子信息学院</option>
+                                                <option value="法学院">法学院</option>
+                                                <option value="粉末冶金研究院">粉末冶金研究院</option>
+                                                <option value="公共管理学院">公共管理学院</option>
+                                                <option value="航空航天技术研究院">航空航天技术研究院</option>
+                                                <option value="化学化工学院">化学化工学院</option>
+                                                <option value="机电工程学院">机电工程学院</option>
+                                                <option value="计算机学院">计算机学院</option>
+                                                <option value="建筑与艺术学院">建筑与艺术学院</option>
+                                                <option value="交通运输工程学院">交通运输工程学院</option>
+                                                <option value="马克思主义学院">马克思主义学院</option>
+                                                <option value="能源科学与工程学院">能源科学与工程学院</option>
+                                                <option value="轻合金研究院">轻合金研究院</option>
+                                                <option value="人文学院">人文学院</option>
+                                                <option value="商学院">商学院</option>
+                                                <option value="生命科学学院">生命科学学院</option>
+                                                <option value="数学与统计学院">数学与统计学院</option>
+                                                <option value="土木工程学院">土木工程学院</option>
+                                                <option value="外国语学院">外国语学院</option>
+                                                <option value="物理学院">物理学院</option>
+                                                <option value="湘雅二医院">湘雅二医院</option>
+                                                <option value="湘雅公共卫生学院">湘雅公共卫生学院</option>
+                                                <option value="湘雅护理学院">湘雅护理学院</option>
+                                                <option value="湘雅基础医学院">湘雅基础医学院</option>
+                                                <option value="湘雅口腔医学院">湘雅口腔医学院</option>
+                                                <option value="湘雅三医院">湘雅三医院</option>
+                                                <option value="湘雅药学院">湘雅药学院</option>
+                                                <option value="湘雅医院">湘雅医院</option>
+                                                <option value="冶金与环境学院">冶金与环境学院</option>
+                                                <option value="中国村落文化研究中心">中国村落文化研究中心</option>
+                                                <option value="资源加工与生物工程学院">资源加工与生物工程学院</option>
+                                                <option value="资源与安全工程学院">资源与安全工程学院</option>
+                                                <option value="自动化学院">自动化学院</option>
+                                            </select>
+                                            <div class="feature-help">学生所在的学院</div>
+                                        </div>
+
+                                        <!-- 新增：导师中招行为 -->
+                                        <h6 class="section-title mt-4"><i class="bi bi-person-check me-2"></i>导师中招行为</h6>
+                                        <div class="mb-3">
+                                            <label for="T_HIT_YEARS" class="form-label">导师中招年份数量 (T_HIT_YEARS)</label>
+                                            <select class="form-select" id="T_HIT_YEARS" name="T_HIT_YEARS" required>
+                                                <option value="">请选择</option>
+                                                <option value="0">0（导师未中招）</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                            </select>
+                                            <div class="feature-help">导师在历年演练中中招的年份总数，0表示导师从未中招</div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="T_MAX_TYPE" class="form-label">导师中招行为等级 (T_MAX_TYPE)</label>
+                                            <select class="form-select" id="T_MAX_TYPE" name="T_MAX_TYPE" required>
+                                                <option value="">请选择</option>
+                                                <option value="0">0（导师未中招）</option>
+                                                <option value="1">1（仅点击链接）</option>
+                                                <option value="2">2（点击链接并提交数据）</option>
+                                            </select>
+                                            <div class="feature-help">导师最严重的一次中招行为，0表示导师从未中招</div>
+                                        </div>
+
+                                        <div class="alert alert-warning mt-4">
+                                            <h6><i class="bi bi-exclamation-triangle me-2"></i>预测说明</h6>
+                                            <p class="mb-0">
+                                                系统将基于以上信息预测学生是否可能多次中招钓鱼邮件。预测结果仅供参考。<br>
+                                                <strong>注意：</strong>导师特征中的0值表示导师未中招，属于有效信息，请勿留空。
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 表单操作按钮 -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                <button type="button" class="btn btn-outline-secondary me-2" onclick="resetSingleForm()">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>重置表单
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="predictBtn">
+                                    <span id="predictBtnText"><i class="bi bi-calculator me-2"></i>开始预测</span>
+                                    <span id="predictBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 单例预测结果展示区域（完整保留原版代码） -->
+                <div id="singleResultContainer" class="d-none">
+                    <div class="card result-card" id="resultCard">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>预测结果</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-5 text-center">
+                                    <h3 class="mb-3">多次中招风险概率</h3>
+                                    <div class="probability-display" id="probabilityDisplay" style="color: #28a745;">--</div>
+                                    <div class="mt-3">
+                                        <span class="badge risk-badge bg-success" id="riskLevelDisplay">--</span>
+                                    </div>
+                                    <p class="text-muted small mt-3">决策阈值: <span id="thresholdDisplay">{{ config.optimal_threshold * 100 }}%</span></p>
+                                </div>
+                                <div class="col-md-7">
+                                    <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>模型信息</h5>
+                                    <div class="mb-3">
+                                        <p class="mb-1"><strong>使用模型:</strong> <span id="modelNameDisplay" class="text-primary">--</span></p>
+                                        <p class="mb-1"><strong>预测时间:</strong> <span id="predictionTime">--</span></p>
+                                        <p class="mb-1"><strong>样本ID:</strong> <span id="sampleId">--</span></p>
+                                    </div>
+                                    
+                                    <div class="alert alert-info">
+                                        <h6><i class="bi bi-lightbulb me-2"></i>结果解读</h6>
+                                        <p class="mb-0" id="resultInterpretation">
+                                            风险概率表示该学生多次中招钓鱼邮件的可能性。概率越高，风险越大。
+                                            建议高风险学生加强网络安全教育，定期参加钓鱼邮件演练。
+                                        </p>
+                                    </div>
+                                    
+                                    <p class="text-muted small mt-3">
+                                        <i class="bi bi-shield-exclamation me-1"></i>
+                                        注：本预测结果基于历史数据训练，仅供参考。实际风险需结合具体情况综合判断。
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <h5 class="mb-3"><i class="bi bi-bar-chart-line me-2"></i>特征贡献解释 (SHAP)</h5>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h6 class="text-muted mb-3"><i class="bi bi-water me-2"></i>瀑布图 (特征贡献分解)</h6>
+                                    <div class="text-center">
+                                        <img id="waterfallImg" class="shap-img" src="" alt="SHAP瀑布图" style="max-height: 500px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <h6 class="text-muted mb-3"><i class="bi bi-arrow-left-right me-2"></i>力导向图 (特征推动方向)</h6>
+                                    <div id="forcePlotContainer" class="text-center"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---------- 批量预测面板 ---------- -->
+            <div class="tab-pane fade" id="batch" role="tabpanel" aria-labelledby="batch-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-cloud-arrow-up me-2"></i>批量预测</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info" role="alert">
+                            <h6 class="alert-heading"><i class="bi bi-info-circle me-2"></i>操作说明</h6>
+                            <ol class="mb-0">
+                                <li>点击下方按钮下载预测模板CSV文件（模板已包含所有必填字段，包括新增的S_HIT_YEARS、S_MAX_TYPE、T_HIT_YEARS、T_MAX_TYPE）。</li>
+                                <li>在模板中填写待预测的学生数据（请勿修改表头）。</li>
+                                <li>保存文件后，点击"上传文件"进行批量预测。</li>
+                                <li>支持格式：.csv, .xlsx</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex mb-4">
+                            <button type="button" class="btn btn-outline-primary me-2" onclick="downloadTemplate()">
+                                <i class="bi bi-download me-2"></i>下载CSV预测模板
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="showTemplatePreview()">
+                                <i class="bi bi-eye me-2"></i>查看模板格式
+                            </button>
+                        </div>
+                        
+                        <hr>
+                        
+                        <form id="batchPredictionForm">
+                            <div class="mb-3">
+                                <label for="batchFile" class="form-label">选择预测文件</label>
+                                <input class="form-control" type="file" id="batchFile" name="file" accept=".csv,.xlsx" required>
+                                <div class="form-text">请确保文件包含所有必填字段，格式与模板一致（不包含RISK_LEVEL列）。</div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="submit" class="btn btn-primary" id="batchPredictBtn">
+                                    <span id="batchPredictBtnText"><i class="bi bi-upload me-2"></i>上传并预测</span>
+                                    <span id="batchPredictBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 批量预测结果展示区域 -->
+                <div id="batchResultContainer" class="d-none">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-check-circle me-2"></i>批量预测完成</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-success" role="alert">
+                                <h6 class="alert-heading"><i class="bi bi-check-lg me-2"></i>预测成功！</h6>
+                                <p class="mb-0">已成功处理 <strong id="sampleCountDisplay">0</strong> 个样本。</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <p class="mb-1"><strong>使用模型:</strong> <span id="batchModelNameDisplay" class="text-primary">--</span></p>
+                                <p class="mb-1"><strong>决策阈值:</strong> <span id="batchThresholdDisplay" class="text-success">{{ config.optimal_threshold * 100 }}%</span></p>
+                                <p class="mb-1"><strong>处理时间:</strong> <span id="batchProcessTime">--</span></p>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex">
+                                <button type="button" class="btn btn-success me-2" onclick="downloadBatchResults()">
+                                    <i class="bi bi-file-earmark-spreadsheet me-2"></i>下载预测结果CSV
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="resetBatchForm()">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>继续预测
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---------- 核心变量研究面板 ---------- -->
+            {% if config.core_analysis_enabled %}
+            <div class="tab-pane fade" id="core" role="tabpanel" aria-labelledby="core-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-bar-chart-steps me-2"></i>核心变量深度分析</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <h6><i class="bi bi-info-circle me-2"></i>分析说明</h6>
+                            <p class="mb-0">
+                                本模块对原始数据集中的六个核心变量进行横截面关联深度分析：<br>
+                                T_HIT_YEARS（导师中招年份）、T_MAX_TYPE（导师中招等级）、S_HIT_YEARS（学生中招年份）、S_MAX_TYPE（学生中招等级）、MULTI_HIT（学生多次中招）、RISK_LEVEL（综合风险等级）。<br>
+                                以下展示描述性统计、相关性矩阵、条件概率及流向图等结果。
+                            </p>
+                        </div>
+                        
+                        <!-- 加载状态 -->
+                        <div id="coreLoading" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">加载中...</span>
+                            </div>
+                            <p class="mt-2">正在加载核心变量分析结果...</p>
+                        </div>
+                        
+                        <!-- 分析内容容器（初始隐藏） -->
+                        <div id="coreContent" style="display: none;">
+                            <!-- 描述性统计摘要 -->
+                            <h5 class="section-title"><i class="bi bi-table me-2"></i>描述性统计摘要</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover" id="descStatsTable">
+                                    <thead class="table-light">
+                                        <tr><th>变量</th><th>水平</th><th>频数</th><th>占比(%)</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- 卡方检验与Cramér's V -->
+                            <h5 class="section-title mt-4"><i class="bi bi-calculator me-2"></i>卡方检验汇总</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover" id="chi2Table">
+                                    <thead class="table-light">
+                                        <tr><th>变量</th><th>卡方值</th><th>p值</th><th>自由度</th><th>Cramér's V</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- 相关系数矩阵 -->
+                            <h5 class="section-title mt-4"><i class="bi bi-grid-3x3-gap-fill me-2"></i>相关系数矩阵 (Spearman)</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered" id="corrMatrixTable">
+                                    <thead></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- 条件概率表 (T_MAX_TYPE) -->
+                            <h5 class="section-title mt-4"><i class="bi bi-percent me-2"></i>导师中招等级 → 学生多次中招 条件概率</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover" id="condProbTMaxTable">
+                                    <thead class="table-light">
+                                        <tr><th>T_MAX_TYPE</th><th>样本数</th><th>多次中招数</th><th>概率(%)</th><th>风险比</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+                            <!-- 条件概率表 (S_MAX_TYPE) -->
+                            <h5 class="section-title mt-4"><i class="bi bi-percent me-2"></i>学生中招等级 → 学生多次中招 条件概率</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover" id="condProbSMaxTable">
+                                    <thead class="table-light">
+                                        <tr><th>S_MAX_TYPE</th><th>样本数</th><th>多次中招数</th><th>概率(%)</th><th>风险比</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- 可视化图表 -->
+                            <h5 class="section-title mt-4"><i class="bi bi-images me-2"></i>可视化图表</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="plot-container">
+                                        <h6>相关性热力图</h6>
+                                        <img id="heatmapImg" class="img-fluid" src="" alt="相关性热力图" style="max-height: 400px;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="plot-container">
+                                        <h6>导师中招等级 vs 学生多次中招</h6>
+                                        <img id="barplotTMaxImg" class="img-fluid" src="" alt="分组柱状图" style="max-height: 400px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="plot-container">
+                                        <h6>学生中招等级 vs 学生多次中招</h6>
+                                        <img id="barplotSMaxImg" class="img-fluid" src="" alt="分组柱状图" style="max-height: 400px;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="plot-container">
+                                        <h6>风险等级 vs 学生多次中招</h6>
+                                        <img id="barplotRiskImg" class="img-fluid" src="" alt="堆叠条形图" style="max-height: 400px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="plot-container">
+                                        <h6>流向桑基图 (T_MAX_TYPE → S_MAX_TYPE → MULTI_HIT)</h6>
+                                        <div id="sankeyContainer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <p class="text-muted small mt-3">
+                                <i class="bi bi-info-circle me-1"></i>
+                                以上结果由模块08（核心变量深度分析）自动生成，基于原始数据集横截面关联分析，不涉及时间因果方向推断。
+                            </p>
+                        </div>
+                        
+                        <!-- 错误提示 -->
+                        <div id="coreError" class="alert alert-danger" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- ---------- 使用帮助面板 ---------- -->
+            <div class="tab-pane fade" id="help" role="tabpanel" aria-labelledby="help-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-question-circle me-2"></i>使用帮助</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="section-title"><i class="bi bi-book me-2"></i>系统介绍</h5>
+                                <p>本系统基于机器学习模型，用于预测研究生多次中招钓鱼邮件的风险。系统通过分析学生的背景信息、学生自身历史中招行为以及导师中招行为等多维度数据，提供科学的风险评估。</p>
+                                <p><strong class="text-danger">重要更新（V2.0）：</strong>新增学生自身中招行为（S_HIT_YEARS、S_MAX_TYPE）和导师中招行为（T_HIT_YEARS、T_MAX_TYPE）作为预测因子。导师特征中的0值表示导师未中招，属于有效信息。原风险等级(RISK_LEVEL)因存在数据泄漏风险已被排除。</p>
+                                
+                                <h5 class="section-title mt-4"><i class="bi bi-gear me-2"></i>技术特点</h5>
+                                <ul>
+                                    <li><strong>多模型比较</strong>: 集成12种机器学习算法</li>
+                                    <li><strong>科学阈值</strong>: 基于Youden指数优化决策阈值</li>
+                                    <li><strong>可解释性</strong>: 提供SHAP特征贡献分析</li>
+                                    <li><strong>批量处理</strong>: 支持大规模数据预测</li>
+                                    <li><strong>实时预测</strong>: 提供即时风险评估</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <h5 class="section-title"><i class="bi bi-lightbulb me-2"></i>使用指南</h5>
+                                
+                                <div class="accordion" id="helpAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                                单例预测操作步骤
+                                            </button>
+                                        </h2>
+                                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#helpAccordion">
+                                            <div class="accordion-body">
+                                                <ol>
+                                                    <li>在"单例预测"标签页填写学生信息（包括新增的学生行为和导师行为字段）</li>
+                                                    <li>确保所有字段填写完整准确</li>
+                                                    <li>点击"开始预测"按钮</li>
+                                                    <li>查看预测结果和SHAP特征解释</li>
+                                                    <li>根据风险等级采取相应措施</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                                批量预测操作步骤
+                                            </button>
+                                        </h2>
+                                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                            <div class="accordion-body">
+                                                <ol>
+                                                    <li>下载预测模板CSV文件（模板已包含所有必填字段）</li>
+                                                    <li>按照模板格式填写学生数据</li>
+                                                    <li>保存文件后上传到系统</li>
+                                                    <li>系统自动处理并生成预测结果</li>
+                                                    <li>下载包含预测结果的CSV文件</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                                结果解读指南
+                                            </button>
+                                        </h2>
+                                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                            <div class="accordion-body">
+                                                <p><strong>风险概率:</strong> 0-100%之间的数值，表示多次中招的可能性</p>
+                                                <p><strong>风险等级:</strong> 基于最优阈值划分的风险类别（低风险/高风险）</p>
+                                                <p><strong>SHAP解释:</strong> 展示各特征对预测结果的贡献，红色表示增加风险，蓝色表示降低风险。特征名后缀标注来源（[学生]、[导师]、[交互]）</p>
+                                                <p><strong>决策建议:</strong> 高风险学生建议加强网络安全教育，特别是针对历史中招行为较多的学生。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="section-title mt-4"><i class="bi bi-telephone me-2"></i>技术支持</h5>
+                                <p>如遇技术问题或需要进一步帮助，请联系：</p>
+                                <ul>
+                                    <li>邮箱: support@university.edu.cn</li>
+                                    <li>电话: 0731-88888888</li>
+                                    <li>办公时间: 工作日 9:00-17:00</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== 页脚 ==================== -->
+        <footer class="mt-5 pt-4 border-top">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-muted">
+                        <i class="bi bi-c-circle me-1"></i> 钓鱼邮件中招风险预测系统 V2.0
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="text-muted">
+                        版本: 2.0.0 | 最后更新: 2026-04-14
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ---------- 全局变量与辅助函数 ----------
+        let currentPredictionId = 1;
+        let batchDownloadLink = null;
+        
+        // 显示/隐藏加载遮罩
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+        
+        // ---------- 单例预测 ----------
+        function resetSingleForm() {
+            document.getElementById('singlePredictionForm').reset();
+            document.getElementById('singleResultContainer').classList.add('d-none');
+        }
+        
+        // 单例预测表单提交
+        document.getElementById('singlePredictionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const predictBtn = document.getElementById('predictBtn');
+            const predictBtnText = document.getElementById('predictBtnText');
+            const predictBtnSpinner = document.getElementById('predictBtnSpinner');
+            predictBtn.disabled = true;
+            predictBtnText.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>预测中...';
+            predictBtnSpinner.classList.remove('d-none');
+            
+            // 收集表单数据
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            data['sample_id'] = `S${Date.now()}_${currentPredictionId++}`;
+            
+            try {
+                const response = await fetch('/api/predict_single', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    // 显示结果容器
+                    document.getElementById('singleResultContainer').classList.remove('d-none');
+                    
+                    // 更新概率和风险等级
+                    const probDisplay = document.getElementById('probabilityDisplay');
+                    const riskLevelDisplay = document.getElementById('riskLevelDisplay');
+                    const resultCard = document.getElementById('resultCard');
+                    
+                    probDisplay.textContent = result.probability + '%';
+                    riskLevelDisplay.textContent = result.risk_level;
+                    
+                    // 根据风险等级更新颜色
+                    if (result.risk_level === '高风险') {
+                        probDisplay.style.color = '#dc3545';
+                        resultCard.classList.add('danger');
+                        riskLevelDisplay.className = 'badge risk-badge bg-danger';
+                    } else {
+                        probDisplay.style.color = '#28a745';
+                        resultCard.classList.remove('danger');
+                        riskLevelDisplay.className = 'badge risk-badge bg-success';
+                    }
+                    
+                    document.getElementById('modelNameDisplay').textContent = result.model_name;
+                    document.getElementById('thresholdDisplay').textContent = result.optimal_threshold + '%';
+                    document.getElementById('predictionTime').textContent = new Date().toLocaleString();
+                    document.getElementById('sampleId').textContent = data['sample_id'];
+                    
+                    // SHAP瀑布图
+                    if (result.waterfall_img) {
+                        document.getElementById('waterfallImg').src = 'data:image/png;base64,' + result.waterfall_img;
+                    }
+                    // SHAP力图
+                    if (result.force_html) {
+                        document.getElementById('forcePlotContainer').innerHTML = result.force_html;
+                    }
+                    
+                    // 更新结果解读文本
+                    const interpretation = document.getElementById('resultInterpretation');
+                    const prob = result.probability;
+                    if (prob >= 70) {
+                        interpretation.innerHTML = `<strong>高风险预警：</strong>该学生多次中招风险较高（${prob}%）。建议立即采取干预措施。`;
+                    } else if (prob >= 30) {
+                        interpretation.innerHTML = `<strong>中风险提示：</strong>该学生存在一定的多次中招风险（${prob}%）。建议加强防范意识。`;
+                    } else {
+                        interpretation.innerHTML = `<strong>低风险：</strong>该学生多次中招风险较低（${prob}%）。请继续保持良好习惯。`;
+                    }
+                    
+                    document.getElementById('singleResultContainer').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('预测失败: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('预测过程中发生错误，请检查网络连接。');
+            } finally {
+                predictBtn.disabled = false;
+                predictBtnText.innerHTML = '<i class="bi bi-calculator me-2"></i>开始预测';
+                predictBtnSpinner.classList.add('d-none');
+            }
+        });
+        
+        // ---------- 批量预测 ----------
+        function downloadTemplate() {
+            showLoading();
+            fetch('/api/download_template')
+                .then(response => response.blob())
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = '钓鱼邮件中招风险预测模板.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    hideLoading();
+                    alert('模板下载成功！请按照模板格式填写数据（包含S_HIT_YEARS、S_MAX_TYPE、T_HIT_YEARS、T_MAX_TYPE列）。');
+                })
+                .catch(error => {
+                    console.error('下载模板失败:', error);
+                    hideLoading();
+                    alert('下载模板失败，请重试。');
+                });
+        }
+        
+        function showTemplatePreview() {
+            const cols = ['SSXKMLMC','SSYJXKMC','PYCCMC','RXNF','XWLX','XSLX','XSLBMC','SZXYMC','S_HIT_YEARS','S_MAX_TYPE','T_HIT_YEARS','T_MAX_TYPE'];
+            alert('模板包含以下列（按顺序）：\n' + cols.join(', ') + '\n\n注意：RISK_LEVEL列不需要填写。');
+        }
+        
+        function resetBatchForm() {
+            document.getElementById('batchPredictionForm').reset();
+            document.getElementById('batchResultContainer').classList.add('d-none');
+            document.getElementById('batchFile').value = '';
+        }
+        
+        function downloadBatchResults() {
+            if (batchDownloadLink) {
+                batchDownloadLink.click();
+            }
+        }
+        
+        document.getElementById('batchPredictionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const batchPredictBtn = document.getElementById('batchPredictBtn');
+            const batchPredictBtnText = document.getElementById('batchPredictBtnText');
+            const batchPredictBtnSpinner = document.getElementById('batchPredictBtnSpinner');
+            batchPredictBtn.disabled = true;
+            batchPredictBtnText.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>处理中...';
+            batchPredictBtnSpinner.classList.remove('d-none');
+            
+            const formData = new FormData();
+            const fileInput = document.getElementById('batchFile');
+            formData.append('file', fileInput.files[0]);
+            
+            try {
+                const response = await fetch('/api/predict_batch', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('batchResultContainer').classList.remove('d-none');
+                    document.getElementById('sampleCountDisplay').textContent = result.sample_count;
+                    document.getElementById('batchModelNameDisplay').textContent = result.model_name;
+                    document.getElementById('batchThresholdDisplay').textContent = result.optimal_threshold + '%';
+                    document.getElementById('batchProcessTime').textContent = new Date().toLocaleString();
+                    
+                    // 创建下载链接
+                    const link = document.createElement('a');
+                    link.href = 'data:text/csv;base64,' + result.result_csv;
+                    link.download = `钓鱼邮件中招风险预测结果_${new Date().toISOString().slice(0,10)}.csv`;
+                    link.style.display = 'none';
+                    document.body.appendChild(link);
+                    batchDownloadLink = link;
+                    
+                    document.getElementById('batchResultContainer').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('批量预测失败: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('批量预测过程中发生错误，请检查文件格式。');
+            } finally {
+                batchPredictBtn.disabled = false;
+                batchPredictBtnText.innerHTML = '<i class="bi bi-upload me-2"></i>上传并预测';
+                batchPredictBtnSpinner.classList.add('d-none');
+            }
+        });
+        
+        // ---------- 核心变量分析加载 ----------
+        async function loadCoreAnalysis() {
+            const loadingDiv = document.getElementById('coreLoading');
+            const contentDiv = document.getElementById('coreContent');
+            const errorDiv = document.getElementById('coreError');
+            
+            if (!loadingDiv) return;
+            
+            loadingDiv.style.display = 'block';
+            contentDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+            
+            try {
+                const summaryResp = await fetch('/api/core_variables/summary');
+                const summaryData = await summaryResp.json();
+                if (!summaryData.success) throw new Error(summaryData.message || '获取摘要失败');
+                const data = summaryData.data;
+                
+                // 填充描述性统计表
+                const tbody = document.querySelector('#descStatsTable tbody');
+                if (tbody) {
+                    tbody.innerHTML = '';
+                    const stats = data.descriptive_stats;
+                    for (const varName in stats) {
+                        stats[varName].forEach((item, idx) => {
+                            const row = tbody.insertRow();
+                            if (idx === 0) {
+                                const varCell = row.insertCell();
+                                varCell.textContent = varName;
+                                varCell.rowSpan = stats[varName].length;
+                            }
+                            row.insertCell().textContent = item['水平'];
+                            row.insertCell().textContent = item['频数'];
+                            row.insertCell().textContent = parseFloat(item['占比(%)']).toFixed(2) + '%';
+                        });
+                    }
+                }
+                
+                // 卡方检验表
+                const chi2Tbody = document.querySelector('#chi2Table tbody');
+                if (chi2Tbody && data.chi2_summary) {
+                    chi2Tbody.innerHTML = '';
+                    data.chi2_summary.forEach(item => {
+                        const row = chi2Tbody.insertRow();
+                        row.insertCell().textContent = item['变量'];
+                        row.insertCell().textContent = parseFloat(item['卡方值']).toFixed(2);
+                        const pVal = parseFloat(item['p值']);
+                        row.insertCell().textContent = pVal < 0.001 ? pVal.toExponential(2) : pVal.toFixed(4);
+                        row.insertCell().textContent = item['自由度'];
+                        row.insertCell().textContent = parseFloat(item['Cramer_V']).toFixed(3);
+                    });
+                }
+                
+                // 相关系数矩阵
+                if (data.correlation_matrix) {
+                    const table = document.getElementById('corrMatrixTable');
+                    const thead = table.querySelector('thead');
+                    const tbodyCorr = table.querySelector('tbody');
+                    thead.innerHTML = '';
+                    tbodyCorr.innerHTML = '';
+                    const vars = Object.keys(data.correlation_matrix);
+                    const headerRow = document.createElement('tr');
+                    headerRow.appendChild(document.createElement('th')).textContent = '变量';
+                    vars.forEach(v => { const th = document.createElement('th'); th.textContent = v; headerRow.appendChild(th); });
+                    thead.appendChild(headerRow);
+                    vars.forEach(rowVar => {
+                        const row = tbodyCorr.insertRow();
+                        const th = document.createElement('th');
+                        th.textContent = rowVar;
+                        row.appendChild(th);
+                        vars.forEach(colVar => {
+                            const cell = row.insertCell();
+                            const val = data.correlation_matrix[rowVar][colVar];
+                            cell.textContent = (typeof val === 'number') ? val.toFixed(3) : (val || '');
+                        });
+                    });
+                }
+                
+                // 条件概率表 T_MAX_TYPE
+                const tmaxTbody = document.querySelector('#condProbTMaxTable tbody');
+                if (tmaxTbody && data.cond_prob_T_MAX_TYPE) {
+                    tmaxTbody.innerHTML = '';
+                    data.cond_prob_T_MAX_TYPE.forEach(item => {
+                        const row = tmaxTbody.insertRow();
+                        row.insertCell().textContent = item['T_MAX_TYPE'];
+                        row.insertCell().textContent = item['N'];
+                        row.insertCell().textContent = item['N_positive'];
+                        row.insertCell().textContent = (item['Probability'] * 100).toFixed(2) + '%';
+                        row.insertCell().textContent = item['Risk_Ratio'] ? item['Risk_Ratio'].toFixed(3) : '—';
+                    });
+                }
+                
+                // 条件概率表 S_MAX_TYPE
+                const smaxTbody = document.querySelector('#condProbSMaxTable tbody');
+                if (smaxTbody && data.cond_prob_S_MAX_TYPE) {
+                    smaxTbody.innerHTML = '';
+                    data.cond_prob_S_MAX_TYPE.forEach(item => {
+                        const row = smaxTbody.insertRow();
+                        row.insertCell().textContent = item['S_MAX_TYPE'];
+                        row.insertCell().textContent = item['N'];
+                        row.insertCell().textContent = item['N_positive'];
+                        row.insertCell().textContent = (item['Probability'] * 100).toFixed(2) + '%';
+                        row.insertCell().textContent = item['Risk_Ratio'] ? item['Risk_Ratio'].toFixed(3) : '—';
+                    });
+                }
+                
+                // 图片加载
+                const plots = data.available_plots || [];
+                if (plots.includes('correlation_heatmap.png'))
+                    document.getElementById('heatmapImg').src = '/api/core_variables/plot/correlation_heatmap.png';
+                if (plots.includes('barplot_T_MAX_TYPE_multihit.png'))
+                    document.getElementById('barplotTMaxImg').src = '/api/core_variables/plot/barplot_T_MAX_TYPE_multihit.png';
+                if (plots.includes('barplot_S_MAX_TYPE_multihit.png'))
+                    document.getElementById('barplotSMaxImg').src = '/api/core_variables/plot/barplot_S_MAX_TYPE_multihit.png';
+                if (plots.includes('barplot_RISK_LEVEL_multihit.png'))
+                    document.getElementById('barplotRiskImg').src = '/api/core_variables/plot/barplot_RISK_LEVEL_multihit.png';
+                
+                // 桑基图
+                const container = document.getElementById('sankeyContainer');
+                if (container) {
+                    container.innerHTML = '';
+                    if (plots.includes('sankey_diagram.png')) {
+                        const img = document.createElement('img');
+                        img.src = '/api/core_variables/plot/sankey_diagram.png';
+                        img.className = 'img-fluid';
+                        container.appendChild(img);
+                    } else if (plots.includes('sankey_diagram.html')) {
+                        const resp = await fetch('/api/core_variables/plot/sankey_diagram.html');
+                        const html = await resp.text();
+                        const iframe = document.createElement('iframe');
+                        iframe.style.width = '100%';
+                        iframe.style.height = '500px';
+                        iframe.style.border = 'none';
+                        container.appendChild(iframe);
+                        const doc = iframe.contentWindow.document;
+                        doc.open();
+                        doc.write(html);
+                        doc.close();
+                    } else {
+                        container.innerHTML = '<p class="text-muted">桑基图文件不存在</p>';
+                    }
+                }
+                
+                contentDiv.style.display = 'block';
+            } catch (error) {
+                console.error(error);
+                errorDiv.textContent = '加载失败：' + error.message;
+                errorDiv.style.display = 'block';
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+        
+        // ---------- 页面初始化 ----------
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('currentModel').textContent = '{{ config.best_model_name }}';
+            document.getElementById('currentThreshold').textContent = '{{ config.optimal_threshold * 100 }}%';
+            
+            // 表单验证
+            const form = document.getElementById('singlePredictionForm');
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                const requiredFields = form.querySelectorAll('[required]');
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.classList.add('is-invalid');
+                    } else {
+                        field.classList.remove('is-invalid');
+                    }
+                });
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('请填写所有必填字段！');
+                }
+            });
+            
+            const inputs = form.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() { this.classList.remove('is-invalid'); });
+            });
+            
+            // 核心变量选项卡加载
+            const coreTabBtn = document.getElementById('core-tab');
+            if (coreTabBtn) {
+                coreTabBtn.addEventListener('shown.bs.tab', function() {
+                    const contentDiv = document.getElementById('coreContent');
+                    const loadingDiv = document.getElementById('coreLoading');
+                    if (contentDiv && contentDiv.style.display === 'none' && loadingDiv.style.display !== 'none') {
+                        loadCoreAnalysis();
+                    }
+                });
+                if (window.location.hash === '#core') {
+                    setTimeout(() => loadCoreAnalysis(), 100);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+# 研究生钓鱼邮件风险数据探索性与验证性分析（EDA & CDA）系统 V1.0 全功能指南手册
+
+本手册详细描述一套**全解耦模块化Python程序组**，专用于对“研究生钓鱼邮件中招风险数据集”进行**探索性数据分析（EDA）与验证性数据分析（CDA）**。系统设计遵循以下原则：
+- 严格模块化：各功能模块单向依赖，可独立运行或串联执行。
+- 无图形界面适配：所有绘图采用`Agg`后端，适配Ubuntu服务器后台运行。
+- 新手友好：代码注释详尽，配置文件集中管理，运行日志完善。
+- 多核并行优化：充分利用36核CPU资源，关键步骤支持多进程加速。
+
+---
+
+## 一、系统架构与模块依赖
+
+### 1.1 整体架构
+系统包含6个核心文件，按依赖顺序排列：
+
+| 序号 | 文件名                         | 功能描述                                           | 依赖关系                       |
+|------|--------------------------------|----------------------------------------------------|--------------------------------|
+| 0    | `config.py`                    | 全局配置中枢（路径、变量定义、分析参数）           | 无                             |
+| 0    | `utils.py`                     | 公共工具函数（日志、绘图后端、统计检验封装）       | 依赖`config.py`                |
+| 1    | `01_data_preprocessing.py`     | 数据清洗、编码、质量报告生成                       | 依赖`config.py`, `utils.py`    |
+| 2    | `02_univariate_analysis.py`    | 单变量描述统计与分布可视化                         | 依赖模块1输出、`utils.py`      |
+| 3    | `03_bivariate_correlation.py`  | 双变量相关性分析与显著性检验（Q1-Q4核心模块）      | 依赖模块1输出、`utils.py`      |
+| 4    | `04_multivariate_exploration.py`| 多变量交互探索（相关矩阵、MCA）                    | 依赖模块1输出、`utils.py`      |
+| 5    | `05_hypothesis_report.py`      | 整合所有检验结果，生成综合报告                     | 依赖模块2-4输出、`utils.py`    |
+| 主控 | `run_all.py`                   | 全流程调度，支持断点续跑、指定起始模块             | 调用上述所有模块               |
+
+### 1.2 数据流向
+原始CSV → 模块1(清洗编码) → 预处理数据(parquet) → 模块2/3/4(分析) → 统计结果 → 模块5(报告整合)
+
+---
+
+## 二、运行环境与前置准备
+
+### 2.1 服务器环境要求
+- 操作系统：Ubuntu 20.04/22.04 LTS
+- Python：3.9（Anaconda虚拟环境 `zhulei`）
+- CPU：36核，内存192G（本系统限制使用9核）
+- 依赖库：`numpy, pandas, scipy, matplotlib, seaborn, statsmodels, scikit-learn, prince`（MCA用），`openpyxl`
+- 激活虚拟环境命令：
+  ```bash
+  source activate zhulei
+
+  2.2 目录结构
+  phishing_eda_cda/
+├── input/
+│   └── risk_data_example_01.csv    # 原始数据
+├── config.py
+├── utils.py
+├── run_all.py
+├── 01_data_preprocessing.py
+├── 02_univariate_analysis.py
+├── 03_bivariate_correlation.py
+├── 04_multivariate_exploration.py
+├── 05_hypothesis_report.py
+└── output/                         # 运行后自动生成
+    ├── logs/                        # 运行日志
+    ├── 01_cleaned_data/             # 清洗后数据
+    ├── 02_univariate/               # 单变量分析图表与表格
+    ├── 03_bivariate/                # 双变量相关性结果
+    ├── 04_multivariate/             # 多变量分析结果
+    └── 05_final_report/             # 综合分析报告
+
+三、全局配置文件详解（config.py）
+config.py是系统的唯一配置入口，所有路径、变量定义、分析参数均在此修改。
+
+3.1 基础路径配置
+CSV_PATH = "./input/risk_data_example_01.csv"
+OUTPUT_BASE = "./output"
+
+3.2 变量类型定义（严格对齐数据字典）
+VAR_TYPES = {
+    # 背景特征
+    'SSXKMLMC': 'nominal',
+    'SSYJXKMC': 'nominal',
+    'PYCCMC': 'ordinal',
+    'RXNF': 'nominal',
+    'XWLX': 'nominal',
+    'XSLX': 'nominal',
+    'XSLBMC': 'nominal',
+    'SZXYMC': 'nominal',
+    # 学生行为特征
+    'S_HIT_YEARS': 'numeric',
+    'S_MAX_TYPE': 'ordinal',
+    # 导师行为特征
+    'T_HIT_YEARS': 'numeric',
+    'T_MAX_TYPE': 'ordinal',
+    # 结局/风险变量
+    'MULTI_HIT': 'binary',
+    'RISK_LEVEL': 'ordinal'
+}
+
+ORDINAL_MAPPINGS = {
+    'PYCCMC': {'硕士': 0, '博士': 1},
+    'S_MAX_TYPE': {1: 0, 2: 1},
+    'T_MAX_TYPE': {0: 0, 1: 1, 2: 2},
+    'RISK_LEVEL': {'低风险': 0, '中风险': 1, '较高风险': 2, '高风险': 3, '极高风险': 4}
+}
+
+BINARY_MAPPINGS = {
+    'MULTI_HIT': {'N': 0, 'Y': 1}
+}
+
+3.3 分析参数配置
+# 缺失值处理策略
+MISSING_STRATEGY = {
+    'numeric': 'median',
+    'nominal': 'most_frequent',
+    'ordinal': 'most_frequent',
+    'binary': 'most_frequent'
+}
+
+# 相关性分析方法
+CORRELATION_CONFIG = {
+    'numeric_vs_numeric': 'spearman',    # spearman或pearson
+    'ordinal_vs_ordinal': 'kendall',
+    'cat_vs_cat_effect_size': 'cramers_v'
+}
+
+# 显著性水平
+ALPHA = 0.05
+# 多重检验校正方法（'bonferroni', 'fdr', None）
+MULTITEST_CORRECTION = 'fdr'
+
+# 并行计算核心数
+N_JOBS = 9
+
+3.4 绘图全局设置
+import matplotlib
+matplotlib.use('Agg')  # 强制无后端
+import matplotlib.pyplot as plt
+plt.rcParams['font.sans-serif'] = ['DejaVu Sans']  # 服务器无中文字体，使用英文标签
+plt.rcParams['axes.unicode_minus'] = False
+FIG_DPI = 300
+
+四、公共工具函数库（utils.py）
+该模块提供所有分析脚本共用的基础功能，避免代码重复。
+
+4.1 核心函数列表
+函数名	功能描述
+setup_logger(name)	创建标准格式的logger，同时输出到文件和控制台
+ensure_dir(path)	确保目录存在，不存在则创建
+load_data(csv_path)	加载CSV，自动处理编码，返回DataFrame
+save_table(df, filename)	将DataFrame保存为CSV和Excel双格式（便于查看）
+cramers_v(confusion_matrix)	计算分类变量关联的Cramér's V效应量
+corr_test(x, y, type_x, type_y)	根据变量类型自动选择统计检验方法，返回(p值, 统计量, 效应量)
+plot_correlation_heatmap(corr_matrix, title, save_path)	绘制相关性热图
+
+4.2 自动统计检验调度逻辑（corr_test函数）
+def corr_test(x, y, type_x, type_y):
+    """
+    根据变量类型组合执行合适检验：
+    - numeric vs numeric → Spearman/Pearson相关系数及p值
+    - numeric vs ordinal → Spearman秩相关
+    - nominal vs nominal → 卡方检验 + Cramér's V
+    - nominal vs numeric → Kruskal-Wallis H检验 + eta-squared
+    - ordinal vs ordinal → Kendall's tau-b
+    - binary vs * → 视情况用点二列相关或卡方
+    返回 (p_value, statistic, effect_size, method_used)
+    """
+
+五、模块详细功能说明
+模块1：数据预处理 (01_data_preprocessing.py)
+功能：
+
+加载原始CSV，根据VAR_TYPES定义进行变量类型校验
+
+检测并报告缺失值，按策略填补
+
+有序变量和二分类变量按映射表编码为数值
+
+检测异常值（数值变量超出3倍IQR），生成报告但不剔除（保留原始信息）
+
+保存清洗后的数据为cleaned_data.parquet和variable_info.csv
+
+输出：
+
+output/01_cleaned_data/cleaned_data.parquet
+
+output/01_cleaned_data/data_quality_report.txt
+
+模块2：单变量描述性分析 (02_univariate_analysis.py)
+功能：
+
+对每个变量生成描述统计表：
+
+数值变量：count, mean, std, min, 25%, 50%, 75%, max, skewness, kurtosis
+
+分类变量：频数、百分比、累积百分比
+
+绘制可视化图表：
+
+数值变量：直方图+密度曲线、箱线图
+
+分类变量：条形图（按频数降序）
+
+特别输出结局变量MULTI_HIT和RISK_LEVEL的详细分布
+
+输出目录：output/02_univariate/
+
+descriptive_stats_numeric.csv
+
+descriptive_stats_categorical.csv
+
+各变量分布图PNG文件
+
+模块3：双变量相关性分析 (03_bivariate_correlation.py)
+核心模块，直接回答研究问题Q1-Q4
+
+分析内容：
+
+Q1：学生多次中招(MULTI_HIT)与其他变量的关联
+
+分别计算MULTI_HIT与每个特征变量的相关性/关联性，输出检验表格（p值、效应量、显著性标记）
+
+按效应量大小排序，识别最强关联因素
+
+Q2：学生中招特征 vs 导师中招特征
+
+两两配对检验：S_HIT_YEARS ↔ T_HIT_YEARS, S_MAX_TYPE ↔ T_MAX_TYPE等
+
+输出Spearman/Kendall相关矩阵及显著性
+
+Q3：风险等级(RISK_LEVEL)与导师中招特征的关联
+
+计算RISK_LEVEL与T_HIT_YEARS、T_MAX_TYPE的Kendall's τ-b系数
+
+分组箱线图展示不同风险等级下导师中招年份数量的分布
+
+Q4：其他探索性关联
+
+学科门类、学院与中招次数的卡方检验
+
+入学年份与中招风险的变化趋势（Cochran-Armitage趋势检验）
+
+输出目录：output/03_bivariate/
+
+multi_hit_associations.csv（Q1结果）
+
+student_tutor_correlations.csv（Q2结果）
+
+risk_level_tutor_correlations.csv（Q3结果）
+
+各类关联可视化图表（热图、分组箱线图）
+
+模块4：多变量交互探索 (04_multivariate_exploration.py)
+功能：
+
+相关性矩阵热图：对全部数值/有序变量计算Spearman相关矩阵，绘制聚类热图，直观展示变量群组结构
+
+多重对应分析（MCA）：选取关键分类变量（如学科门类、学位类型、风险等级）进行MCA降维，绘制二维投影图，观察类别间的亲疏关系
+
+分层比较：按RISK_LEVEL分层，绘制各背景特征的堆叠百分比条形图
+
+输出目录：output/04_multivariate/
+
+correlation_matrix_heatmap.png
+
+mca_coordinates.csv, mca_plot.png
+
+stratified_barplots/ 各特征分层图
+
+模块5：假设检验综合报告 (05_hypothesis_report.py)
+功能：
+
+汇总模块2、3、4的所有统计检验结果
+
+自动生成一份结构化文本报告（final_analysis_report.txt），包含：
+
+数据概览
+
+单变量发现摘要
+
+研究问题Q1-Q4的详细回答（表格+结论语句）
+
+多变量探索发现
+
+分析局限性说明
+
+将所有关键表格整合为Excel工作簿（key_results.xlsx），便于后续撰写论文
+
+六、主控脚本使用说明 (run_all.py)
+6.1 运行命令
+全流程运行（从模块1开始）：python run_all.py
+
+从指定模块开始（例如从模块3开始，索引从0计，模块3索引为2）：python run_all.py --start 2
+
+后台运行并记录日志：nohup python run_all.py > eda_cda.log 2>&1 &
+
+6.2 断点续跑机制
+每个模块运行成功后在output/logs/下生成.done标志文件（如01_preprocess.done）。主控检测到标志文件会询问是否跳过（后台模式下自动跳过）。
+
+七、结果解读指南（简表）
+分析内容	关键统计量	解读要点
+分类变量关联（卡方检验）	p值、Cramér's V	V值0.1小效应，0.3中效应，0.5大效应；p<0.05视为统计显著
+数值相关（Spearman）	ρ (rho)、p值	ρ绝对值<0.2弱相关，0.2-0.5中等，>0.5强相关
+有序相关（Kendall's τ）	τ (tau)、p值	解释同Spearman，对异常值更稳健
+多组比较（Kruskal-Wallis）	H统计量、p值、η²	η²<0.01小效应，0.01-0.06中效应，>0.14大效应
+八、常见问题排查
+Q1：运行时报错 ModuleNotFoundError: No module named 'prince'
+A1：MCA分析需要prince库，执行 pip install prince 安装。若不需要MCA，可在config.py中设置 DO_MCA = False。
+
+Q2：绘图中文字体显示为方块
+A2：服务器无中文字体，系统已设置使用英文标签，不影响分析。若需中文，需自行安装中文字体并修改plt.rcParams['font.sans-serif']。
+
+Q3：卡方检验出现“期望频数<5”警告
+A3：自动采用Fisher精确检验替代，结果文件中会标注所用方法。
+
+Q4：内存不足导致运行缓慢
+A4：可降低N_JOBS至4-6，或在corr_test中减少bootstrap次数。
+
+九、附录：变量编码速查表
+原始值（示例）	编码后数值	变量名
+硕士	0	PYCCMC
+博士	1	PYCCMC
+N	0	MULTI_HIT
+Y	1	MULTI_HIT
+低风险	0	RISK_LEVEL
+中风险	1	RISK_LEVEL
+较高风险	2	RISK_LEVEL
+高风险	3	RISK_LEVEL
+极高风险	4	RISK_LEVEL
